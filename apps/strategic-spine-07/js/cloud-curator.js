@@ -55,16 +55,23 @@
     return feedItems.filter(i => i.curation_status === 'approved');
   }
 
+  const menuCuratorBtn = document.getElementById('menu-btn-curator');
+
   function syncTopPill() {
     const pCount = proposedList().length;
     const aCount = approvedList().length;
-    pillBtn.hidden = false;
     if (pCount > 0) {
+      pillBtn.hidden = false;
       pillBtn.classList.add('has-proposals');
-      pillTxt.textContent = `مقترحات أمين العصب (${toAr(pCount)})`;
+      pillTxt.textContent = `مقترحات (${toAr(pCount)})`;
     } else {
+      pillBtn.hidden = true;
       pillBtn.classList.remove('has-proposals');
-      pillTxt.textContent = aCount > 0 ? `أمين العصب (${toAr(aCount)})` : 'أمين العصب ✦';
+    }
+    if (menuCuratorBtn) {
+      menuCuratorBtn.textContent = pCount > 0
+        ? `غرفة أمين العصب (${toAr(pCount)} مقترح) ✦`
+        : (aCount > 0 ? `غرفة أمين العصب (${toAr(aCount)} معتمد) ✦` : 'غرفة أمين العصب السحابي ✦');
     }
 
     if (tabProposedBtn) tabProposedBtn.textContent = `بانتظار الاعتماد (${toAr(pCount)})`;
@@ -334,6 +341,13 @@
   }
 
   pillBtn.addEventListener('click', () => openModal(proposedList().length ? 'proposed' : 'approved'));
+  if (menuCuratorBtn) {
+    menuCuratorBtn.addEventListener('click', () => {
+      const dm = document.getElementById('dock-more-menu');
+      if (dm) dm.classList.remove('open');
+      openModal(proposedList().length ? 'proposed' : 'approved');
+    });
+  }
   closeBtn.addEventListener('click', closeModal);
   backdropEl.addEventListener('click', e => { if (e.target === backdropEl) closeModal(); });
   tabProposedBtn.addEventListener('click', () => { activeTab = 'proposed'; editingMode = false; renderModal(); });

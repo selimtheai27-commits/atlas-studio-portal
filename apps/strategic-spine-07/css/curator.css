@@ -768,3 +768,136 @@ body.network-active .minimal-topbar {
     justify-content: center;
   }
 }
+
+
+/* ==========================================================================
+   تصفية وتبسيط واجهة المستخدم جذرياً (التخلص من تكدس الأزرار العلوية والسفلية)
+   ========================================================================== */
+
+.top-unified-capsule.calm-capsule {
+  top: 18px;
+  gap: 4px;
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.unified-nav-dropdown {
+  width: min(510px, 94vw);
+  padding: 16px;
+}
+
+.und-stations-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.und-stations-grid .sjs-pill {
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 5px 11px;
+  font-size: 11px;
+}
+
+.und-stations-grid .sjs-pill:hover {
+  background: #ffffff;
+  border-color: #0284c7;
+}
+
+.und-stations-grid .sjs-pill.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.und-stations-grid .sjs-pill.is-ref {
+  background: rgba(15, 118, 110, 0.08);
+  border-color: rgba(15, 118, 110, 0.25);
+  color: #0f766e;
+}
+
+.und-stations-grid .sjs-pill.is-ref:hover,
+.und-stations-grid .sjs-pill.is-ref.active {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+/* القائمة المنسدلة الهادئة للعدسات */
+.lenses-dropdown {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px) scale(0.97);
+  z-index: 66;
+  width: min(290px, 90vw);
+  padding: 8px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 54px -16px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lenses-dropdown.open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.lenses-dropdown:not(.open),
+.lenses-dropdown:not(.open) * {
+  pointer-events: none !important;
+}
+
+.lenses-vertical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lenses-vertical-list .cap-pill-btn {
+  width: 100%;
+  justify-content: flex-start;
+  border-radius: 11px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+/* الشريط السفلي الهادئ المختصر */
+.spatial-whisper-dock.calm-dock {
+  bottom: 20px;
+  padding: 4px 8px;
+  gap: 4px;
+}
+
+.dock-more-wrap {
+  position: relative;
+}
+
+.dock-more-menu {
+  left: 0;
+  right: auto;
+  min-width: 215px;
+}
+
+/* شريط التحرير العائم المستقل يظهر فقط عند تشغيل وضع التحرير */
+.edit-floating-strip {
+  position: fixed;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 46;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  box-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.2);
+  gap: 4px;
+  align-items: center;
+}

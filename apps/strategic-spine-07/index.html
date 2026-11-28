@@ -54,30 +54,42 @@
     <div id="neural-dom-layer"></div>
     <div id="marquee-select-box" class="marquee-select-box" hidden></div>
 
-    <!-- الشريط العلوي الزجاجي الموحد -->
-    <nav id="top-unified-capsule" class="top-unified-capsule" aria-label="أدوات التوجيه والعدسات">
-      <button id="btn-open-full-journey" class="cap-pill-btn electric-pill" type="button" title="قراءة منظمة متسلسلة لكافة محطات العصب وركائزها الاستراتيجية وخططها التشغيلية">القراءة المتسلسلة 📖</button>
-      <button id="btn-open-onboarding" class="cap-pill-btn" type="button" title="بطاقات تعريفية سريعة ببنية الطبقات الثلاث وطريقة القراءة">مدخل المنظومة</button>
-      <button id="btn-toggle-pathways" class="cap-pill-btn" type="button" title="مسارات القراءة الموجهة حسب الطبقة أو الموضوع">المسارات الذهنية ▾</button>
-      <button id="btn-open-search" class="cap-pill-btn cap-search-btn" type="button" title="بحث فوري في كافة البطاقات والمحاضر والوثائق">بحث <kbd>/</kbd></button>
-      <button id="btn-open-curator" class="cap-pill-btn curator-pill-btn" type="button" title="غرفة مراجعة واعتماد مقترحات أمين العصب السحابي">
-        <span class="curator-pulse-dot"></span>
-        <span id="curator-pill-txt">أمين العصب ✦</span>
+    <!-- الشريط العلوي المختصر الهادئ (٤ عناصر صافية فقط) -->
+    <nav id="top-unified-capsule" class="top-unified-capsule calm-capsule" aria-label="أدوات التصفح الرئيسية">
+      <button id="btn-open-full-journey" class="cap-pill-btn electric-pill" type="button" title="قراءة متسلسلة منظمة لكافة محطات العصب وركائزها الاستراتيجية وخططها التشغيلية">القراءة المتسلسلة</button>
+      <button id="btn-toggle-pathways" class="cap-pill-btn" type="button" title="الانتقال السريع للمحطات أو اختيار مسار قراءة موجه">المحطات والمسارات ▾</button>
+      <button id="btn-toggle-lenses" class="cap-pill-btn" type="button" title="تصفية الطبقات والروابط على الخريطة">
+        <span id="lens-trigger-dot" class="lens-dot" style="background:#0f172a;"></span>
+        <span id="lens-trigger-label">العدسة: الكل</span>
+        <span style="opacity:0.55;font-size:10px;">▾</span>
       </button>
-      <span class="cap-sep" aria-hidden="true"></span>
-      <div id="lens-inline-group" class="lens-inline-group"></div>
+      <button id="btn-open-search" class="cap-pill-btn cap-search-btn" type="button" title="بحث فوري في كافة البطاقات والمحاضر والوثائق">⌕ بحث</button>
+      <button id="btn-open-curator" class="cap-pill-btn curator-pill-btn" type="button" hidden title="مقترحات أمين العصب السحابي بانتظار الاعتماد">
+        <span class="curator-pulse-dot"></span>
+        <span id="curator-pill-txt">أمين العصب</span>
+      </button>
     </nav>
 
-    <!-- شريط القفز السريع بين المحطات التسع وركن المراجع -->
-    <div id="station-jump-strip" class="station-jump-strip" aria-label="الانتقال السريع بين المحطات"></div>
-
-    <!-- القائمة المنسدلة للمسارات الذهنية -->
-    <div id="pathways-dropdown" class="pathways-dropdown" role="menu">
-      <div class="pw-drop-head">
-        <span class="pw-drop-title">رزم ومسارات القراءة المتراكبة</span>
-        <button id="pw-new-btn" class="pw-new-btn" type="button">+ مسار مخصص</button>
+    <!-- القائمة المنسدلة الموحدة: المحطات التسع + مسارات القراءة -->
+    <div id="pathways-dropdown" class="pathways-dropdown unified-nav-dropdown" role="menu">
+      <div class="und-section">
+        <div class="pw-drop-head" style="margin-bottom:8px;padding-bottom:7px;">
+          <span class="pw-drop-title">الانتقال السريع إلى محطة على الخريطة</span>
+        </div>
+        <div id="station-jump-strip" class="und-stations-grid"></div>
       </div>
-      <div id="pw-list" class="pw-list"></div>
+      <div class="und-section" style="margin-top:12px;">
+        <div class="pw-drop-head">
+          <span class="pw-drop-title">مسارات ورزم القراءة المتراكبة</span>
+          <button id="pw-new-btn" class="pw-new-btn" type="button">+ مسار مخصص</button>
+        </div>
+        <div id="pw-list" class="pw-list"></div>
+      </div>
+    </div>
+
+    <!-- القائمة المنسدلة الهادئة للعدسات -->
+    <div id="lenses-dropdown" class="lenses-dropdown" role="menu">
+      <div id="lens-inline-group" class="lenses-vertical-list"></div>
     </div>
 
     <!-- شريط بناء مسار ذهني مخصص -->
@@ -125,22 +137,22 @@
       <div class="tl-sep"></div>
       <div class="tl-keys">
         ضغطة واحدة: كشف عائلة العقدة وبوصلتها<br />
-        ضغطة ثانية أو على العنوان: فتح البطاقة الزجاجية<br />
+        ضغطة على العنوان أو ضغطة ثانية: فتح البطاقة<br />
         الأسهم ⇄ داخل البطاقة: قراءة متسلسلة منظمة
       </div>
     </aside>
 
     <div id="spatial-hint-whisper" class="spatial-hint-whisper"></div>
 
-    <!-- الشريط السفلي الهادئ -->
-    <div class="spatial-whisper-dock" role="toolbar" aria-label="أدوات التحكم بالمشهد">
-      <button id="dock-btn-edit" class="dock-action-btn dock-edit-toggle" type="button">وضع التحرير ✎</button>
-      <button id="dock-btn-add-node" class="dock-action-btn edit-only" type="button">+ عقدة</button>
-      <button id="dock-btn-box-select" class="dock-action-btn edit-only" type="button">تحديد جماعي</button>
-      <button id="dock-btn-move-branch" class="dock-action-btn edit-only" type="button">تحريك بالفروع</button>
-      <button id="dock-btn-link-mode" class="dock-action-btn edit-only" type="button">ربط عصب</button>
-      <button id="dock-btn-tidy-layout" class="dock-action-btn edit-only" type="button">ترتيب بصري ✦</button>
-      <div class="dock-backup-wrap edit-only">
+    <!-- شريط أدوات التحرير العائم (يظهر فقط عند تفعيل وضع التحرير) -->
+    <div class="edit-floating-strip edit-only" role="toolbar" aria-label="أدوات التحرير">
+      <button id="dock-btn-edit-exit" class="dock-action-btn active" type="button">إنهاء التحرير ✓</button>
+      <button id="dock-btn-add-node" class="dock-action-btn" type="button">+ عقدة</button>
+      <button id="dock-btn-box-select" class="dock-action-btn" type="button">تحديد جماعي</button>
+      <button id="dock-btn-move-branch" class="dock-action-btn" type="button">تحريك بالفروع</button>
+      <button id="dock-btn-link-mode" class="dock-action-btn" type="button">ربط عصب</button>
+      <button id="dock-btn-tidy-layout" class="dock-action-btn" type="button">ترتيب بصري ✦</button>
+      <div class="dock-backup-wrap">
         <button id="dock-btn-backup" class="dock-action-btn" type="button">نسخ احتياطي ▾</button>
         <div id="backup-menu" class="backup-menu">
           <button id="bk-export" type="button">تصدير نسخة احتياطية</button>
@@ -149,15 +161,27 @@
           <button id="bk-reset" class="danger" type="button">استعادة الوضع الأصلي</button>
         </div>
       </div>
-      <span class="dock-sep" aria-hidden="true"></span>
-      <button id="dock-btn-legend" class="dock-action-btn" type="button">دليل الطبقات</button>
-      <button id="dock-btn-launch-horizon" class="dock-action-btn" type="button" title="تركيز الكاميرا بوضوح مقروء على محطات الانطلاق الأولى">أفق الانطلاق</button>
+    </div>
+
+    <!-- الشريط السفلي المصغّر فائق الهدوء -->
+    <div class="spatial-whisper-dock calm-dock" role="toolbar" aria-label="التحكم بالكاميرا">
+      <button id="dock-btn-launch-horizon" class="dock-action-btn" type="button" title="تركيز الكاميرا بوضوح مقروء على محطات الانطلاق">أفق القراءة</button>
       <button id="dock-btn-center" class="dock-action-btn" type="button" title="إظهار بانوراما المحطات التسع وركن المراجع كاملة">المشهد العام</button>
-      <button id="dock-btn-zoom-in" class="dock-action-btn dock-icon" type="button" title="تكبير">+</button>
-      <span id="semantic-zoom-pill" class="semantic-zoom-pill">الطبقات الثلاث والمراجع</span>
-      <button id="dock-btn-zoom-out" class="dock-action-btn dock-icon" type="button" title="تصغير">−</button>
       <span class="dock-sep" aria-hidden="true"></span>
-      <button id="dock-btn-replay-intro" class="dock-action-btn" type="button" title="إعادة تشغيل مشهد المدخل البلوري">مشهد المدخل ↻</button>
+      <button id="dock-btn-zoom-in" class="dock-action-btn dock-icon" type="button" title="تكبير">+</button>
+      <button id="dock-btn-zoom-out" class="dock-action-btn dock-icon" type="button" title="تصغير">−</button>
+      <span id="semantic-zoom-pill" class="semantic-zoom-pill" hidden></span>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <div class="dock-more-wrap">
+        <button id="dock-btn-more" class="dock-action-btn" type="button" title="المزيد من الأدوات والخيارات">خيارات ⋯</button>
+        <div id="dock-more-menu" class="backup-menu dock-more-menu">
+          <button id="btn-open-onboarding" type="button">مدخل المنظومة التعريفي</button>
+          <button id="dock-btn-legend" type="button">دليل الطبقات والرموز</button>
+          <button id="menu-btn-curator" type="button">غرفة أمين العصب السحابي ✦</button>
+          <button id="dock-btn-edit" type="button">وضع التحرير والتعديل ✎</button>
+          <button id="dock-btn-replay-intro" type="button">إعادة مشهد المدخل البلوري ↻</button>
+        </div>
+      </div>
     </div>
 
     <!-- ٣. وضع الغوص العميق: البطاقات الزجاجية المتراكبة -->
@@ -174,12 +198,12 @@
             <span class="dd-context-dot"></span>
             <span id="dd-context-label">العصب الناظم</span>
           </div>
-          <button id="dd-back-btn" class="dd-close-btn dd-back-btn" type="button" hidden>↩ رجوع للبطاقة السابقة</button>
+          <button id="dd-back-btn" class="dd-close-btn dd-back-btn" type="button" hidden>↩ رجوع للسابقة</button>
         </div>
         <div class="dd-top-actions">
-          <button id="dd-edit-btn" class="dd-close-btn dd-edit-btn" type="button" hidden>تحرير البطاقة ✎</button>
-          <button id="dd-locate-btn" class="dd-close-btn" type="button">موقعها على الخريطة ◎</button>
-          <button id="dd-close-btn" class="dd-close-btn" type="button">إغلاق والعودة للفضاء ✕</button>
+          <button id="dd-edit-btn" class="dd-close-btn dd-edit-btn" type="button" hidden>تحرير ✎</button>
+          <button id="dd-locate-btn" class="dd-close-btn" type="button">موقعها بالفضاء ◎</button>
+          <button id="dd-close-btn" class="dd-close-btn" type="button">إغلاق ✕</button>
         </div>
       </div>
 
@@ -188,7 +212,7 @@
           <div id="dd-card-body" class="dd-card-body"></div>
           <footer class="dd-card-footer">
             <div id="dd-dots" class="dd-dots"></div>
-            <span class="dd-key-hint">استخدم الأسهم ⇄ للتنقل المتسلسل بين البطاقات • أو مرّر لأسفل للانتقال للتالية</span>
+            <span class="dd-key-hint">الأسهم ⇄ أو التمرير للتنقل المتسلسل</span>
             <div class="dd-footer-btns">
               <button id="dd-prev-btn" class="dd-nav-btn" type="button">⟶ السابقة</button>
               <button id="dd-next-btn" class="dd-nav-btn primary" type="button">التالية ⟵</button>
@@ -265,7 +289,7 @@
   <!-- لوحة البحث الفوري -->
   <div id="search-palette" class="search-palette-backdrop" role="dialog" aria-modal="true">
     <div class="search-palette">
-      <div id="sp-mode-title" class="sp-mode-title">ابحث في العصب الناظم (المحطات، الركائز الاستراتيجية، الخطط التشغيلية، والمحاضر)</div>
+      <div id="sp-mode-title" class="sp-mode-title">ابحث في العصب الناظم (المحطات، أجنحة التأصيل، الخطط التشغيلية، والمحاضر)</div>
       <div class="sp-input-wrap">
         <span class="sp-input-ico">⌕</span>
         <input id="sp-input" class="sp-input" type="text" placeholder="اكتب اسم محطة، مفهوم، قرار، أو اجتماع…" autocomplete="off" />

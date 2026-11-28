@@ -10,8 +10,8 @@
 window.SpineNeuralNetwork = (function () {
   const DATA = window.SPINE_DATA;
   const ENGINE = window.SpineEngine3D;
-  const STORAGE_KEY = 'strategic_spine_network_v07_crystal_v6';
-  const UI_KEY = 'strategic_spine_ui_v07_crystal_v6';
+  const STORAGE_KEY = 'strategic_spine_network_v07_crystal_v9';
+  const UI_KEY = 'strategic_spine_ui_v07_crystal_v9';
   const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ==========================================================================
@@ -544,13 +544,13 @@ ${facets}${dots}</svg>`;
 
   // أفق الانطلاق المقروء: يعرض المحطات الأربع الأولى من اليمين بكامل عُقدها الاستراتيجية العلوية والتشغيلية السفلية بوضوح مقروء تماماً
   function frameLaunchHorizon(immediate) {
-    const spanW = 2680;
-    const spanH = 1140;
-    const zW = (W - 76) / spanW;
-    const zH = (H - 190) / spanH;
-    cam.targetX = 1440;
-    cam.targetY = 8;
-    cam.targetZoom = clamp(Math.min(zW, zH), 0.41, 0.70);
+    const spanW = 3060;
+    const spanH = 1260;
+    const zW = (W - 92) / spanW;
+    const zH = (H - 164) / spanH;
+    cam.targetX = 1580;
+    cam.targetY = -6;
+    cam.targetZoom = clamp(Math.min(zW, zH), 0.37, 0.68);
     cam.targetOffsetX = sideDrawerOpen && W > 960 ? 195 : 0;
     if (immediate) {
       cam.x = cam.targetX;
@@ -563,8 +563,8 @@ ${facets}${dots}</svg>`;
 
   function frameStationColumn(stationId, immediate) {
     if (stationId === 'ref-pavilion') {
-      const z = clamp(Math.min((W - 120) / 1180, (H - 210) / 1100), 0.50, 0.80);
-      cam.targetX = 3510;
+      const z = clamp(Math.min((W - 120) / 1180, (H - 180) / 1140), 0.48, 0.78);
+      cam.targetX = 3720;
       cam.targetY = 0;
       cam.targetZoom = z;
       cam.targetOffsetX = 0;
@@ -1007,12 +1007,32 @@ ${facets}${dots}</svg>`;
   // ==========================================================================
   function renderLensBar() {
     if (!lensGroupEl) return;
-    const html = [`<button class="cap-pill-btn${activeLens === 'all' ? ' active' : ''}" data-lens="all" type="button" title="إظهار كافة الروابط">الكل</button>`];
+    const html = [`<button class="cap-pill-btn${activeLens === 'all' ? ' active' : ''}" data-lens="all" type="button"><span class="lens-dot" style="background:#0f172a;"></span><span>كل الطبقات والروابط</span></button>`];
     DATA.linkCategories.forEach(cat => {
-      html.push(`<button class="cap-pill-btn${activeLens === cat.id ? ' active' : ''}" data-lens="${cat.id}" type="button" title="${escapeHtml(cat.label + ' — ' + cat.desc)}"><span class="lens-dot" style="background:${cat.color};"></span><span>${escapeHtml(cat.shortLabel || cat.label)}</span></button>`);
+      html.push(`<button class="cap-pill-btn${activeLens === cat.id ? ' active' : ''}" data-lens="${cat.id}" type="button" title="${escapeHtml(cat.desc)}"><span class="lens-dot" style="background:${cat.color};"></span><span>${escapeHtml(cat.shortLabel || cat.label)}</span></button>`);
     });
     lensGroupEl.innerHTML = html.join('');
-    lensGroupEl.querySelectorAll('[data-lens]').forEach(btn => btn.addEventListener('click', () => setLens(btn.getAttribute('data-lens'))));
+    lensGroupEl.querySelectorAll('[data-lens]').forEach(btn => btn.addEventListener('click', () => {
+      setLens(btn.getAttribute('data-lens'));
+      const ld = document.getElementById('lenses-dropdown');
+      if (ld) ld.classList.remove('open');
+    }));
+
+    const trigLbl = document.getElementById('lens-trigger-label');
+    const trigDot = document.getElementById('lens-trigger-dot');
+    const trigBtn = document.getElementById('btn-toggle-lenses');
+    if (trigLbl && trigDot) {
+      if (activeLens === 'all') {
+        trigLbl.textContent = 'العدسة: الكل';
+        trigDot.style.background = '#0f172a';
+        if (trigBtn) trigBtn.classList.remove('active');
+      } else {
+        const cat = getCategory(activeLens);
+        trigLbl.textContent = cat.shortLabel || cat.label;
+        trigDot.style.background = cat.color;
+        if (trigBtn) trigBtn.classList.add('active');
+      }
+    }
   }
 
   function pathwayCardCount(pw) {
@@ -1478,10 +1498,11 @@ ${facets}${dots}</svg>`;
         <span class="sjs-code">${escapeHtml(c.code)}</span>
         <span>${escapeHtml(c.shortLabel)}</span>
       </button>`).join('');
-    strip.innerHTML = colsHtml + `<button type="button" class="sjs-pill is-ref" data-jump-col="ref-pavilion">▣ المحاضر والمراجع (٢٤ ملفاً)</button>`;
+    strip.innerHTML = colsHtml + `<button type="button" class="sjs-pill is-ref" data-jump-col="ref-pavilion">▣ المحاضر والمراجع (٢٧ ملفاً)</button>`;
     strip.querySelectorAll('[data-jump-col]').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-jump-col');
+        closePathwaysDropdown();
         clearSelection();
         frameStationColumn(target, false);
       });
@@ -3500,14 +3521,14 @@ ${facets}${dots}</svg>`;
     const spineY = worldToScreen(0, 0).y;
     const upperBandY = worldToScreen(0, -165).y;
     const lowerBandY = worldToScreen(0, 175).y;
-    const upperLabelY = worldToScreen(0, -535).y;
-    const lowerLabelY = worldToScreen(0, 560).y;
-    const spineLeftX = worldToScreen(-3520, 0).x;
-    const spineRightX = worldToScreen(2920, 0).x;
-    const refLeftX = worldToScreen(3100, 0).x;
-    const refRightX = worldToScreen(3920, 0).x;
-    const refTopY = worldToScreen(0, -525).y;
-    const refBotY = worldToScreen(0, 535).y;
+    const upperLabelY = worldToScreen(0, -595).y;
+    const lowerLabelY = worldToScreen(0, 575).y;
+    const spineLeftX = worldToScreen(-3600, 0).x;
+    const spineRightX = worldToScreen(3140, 0).x;
+    const refLeftX = worldToScreen(3300, 0).x;
+    const refRightX = worldToScreen(4140, 0).x;
+    const refTopY = worldToScreen(0, -555).y;
+    const refBotY = worldToScreen(0, 565).y;
 
     ctx.save();
     // خط المحور الأوسط
@@ -4022,6 +4043,9 @@ ${facets}${dots}</svg>`;
       const rm = rankMetaOf(c.n);
       let show = true;
       if (c.dimmed && !c.isHover) show = false;
+      if (show && c.isPole && !c.isHover && !c.isSel && cam.zoom < 0.26) {
+        show = false;
+      }
       if (show && !c.isPole && !c.isHover && !c.isSel && !c.isPeer && !showAllRanks && !(c.isPlanned && showPlannedAll)) {
         if (cam.zoom < (rm.minLabelZoom || 0.36)) show = false;
       }
@@ -4248,9 +4272,24 @@ ${facets}${dots}</svg>`;
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
 
     on('btn-open-full-journey', 'click', () => openPathwayDeck('path-full-book', 0));
-    on('btn-open-onboarding', 'click', () => openOnboardingDeck(0));
+    on('btn-open-onboarding', 'click', () => {
+      const dm = document.getElementById('dock-more-menu');
+      if (dm) dm.classList.remove('open');
+      openOnboardingDeck(0);
+    });
     on('btn-open-search', 'click', () => openSearchPalette());
-    if (pathwaysBtnEl) pathwaysBtnEl.addEventListener('click', e => { e.stopPropagation(); togglePathwaysDropdown(); });
+    if (pathwaysBtnEl) pathwaysBtnEl.addEventListener('click', e => {
+      e.stopPropagation();
+      const ld = document.getElementById('lenses-dropdown');
+      if (ld) ld.classList.remove('open');
+      togglePathwaysDropdown();
+    });
+    on('btn-toggle-lenses', 'click', e => {
+      e.stopPropagation();
+      closePathwaysDropdown();
+      const ld = document.getElementById('lenses-dropdown');
+      if (ld) ld.classList.toggle('open');
+    });
     on('pw-new-btn', 'click', startPathwayBuilder);
     on('pbb-save-btn', 'click', commitCustomPathway);
     on('pbb-cancel-btn', 'click', cancelPathwayBuilder);
@@ -4318,7 +4357,16 @@ ${facets}${dots}</svg>`;
     pickerEl.querySelector('#lp-close-btn').addEventListener('click', closeLinkCategoryPicker);
 
     // شريط التحكم السفلي وأدوات التحريك الجماعي والترتيب المعماري
-    on('dock-btn-edit', 'click', () => setEditMode(!editMode));
+    on('dock-btn-edit', 'click', () => {
+      const dm = document.getElementById('dock-more-menu');
+      if (dm) dm.classList.remove('open');
+      setEditMode(!editMode);
+    });
+    on('dock-btn-edit-exit', 'click', () => setEditMode(false));
+    on('dock-btn-more', 'click', e => {
+      e.stopPropagation();
+      document.getElementById('dock-more-menu').classList.toggle('open');
+    });
     on('dock-btn-add-node', 'click', () => openNewNodeModal());
     on('dock-btn-box-select', 'click', () => toggleBoxSelectMode());
     on('dock-btn-move-branch', 'click', () => toggleMoveWithBranches());
@@ -4335,6 +4383,8 @@ ${facets}${dots}</svg>`;
     on('dock-btn-planned', 'click', () => setShowPlannedAll(!showPlannedAll));
     on('dock-btn-all-ranks', 'click', () => setShowAllRanks(!showAllRanks));
     on('dock-btn-legend', 'click', () => {
+      const dm = document.getElementById('dock-more-menu');
+      if (dm) dm.classList.remove('open');
       const lg = document.getElementById('tier-legend');
       const open = !lg.classList.contains('open');
       lg.classList.toggle('open', open);
@@ -4352,6 +4402,10 @@ ${facets}${dots}</svg>`;
     document.addEventListener('click', e => {
       const menu = document.getElementById('backup-menu');
       if (menu && menu.classList.contains('open') && !e.target.closest('#backup-menu') && !e.target.closest('#dock-btn-backup')) menu.classList.remove('open');
+      const moreMenu = document.getElementById('dock-more-menu');
+      if (moreMenu && moreMenu.classList.contains('open') && !e.target.closest('#dock-more-menu') && !e.target.closest('#dock-btn-more')) moreMenu.classList.remove('open');
+      const lensesDrop = document.getElementById('lenses-dropdown');
+      if (lensesDrop && lensesDrop.classList.contains('open') && !e.target.closest('#lenses-dropdown') && !e.target.closest('#btn-toggle-lenses')) lensesDrop.classList.remove('open');
       if (pathwaysDropEl && pathwaysDropEl.classList.contains('open') && !e.target.closest('#pathways-dropdown') && !e.target.closest('#btn-toggle-pathways')) closePathwaysDropdown();
     });
 
