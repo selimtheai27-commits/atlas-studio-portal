@@ -266,6 +266,7 @@
   function enterUnifiedWorkspace(opts) {
     const options = opts || {};
     mode = 'network';
+    document.body.classList.add('network-active');
     introStage.classList.add('exiting');
     const shouldOpenOnboarding = Boolean(options.openOnboarding);
 
@@ -279,6 +280,7 @@
       pathwayId: options.pathwayId || null,
       focusNodeId: options.focusNodeId || null,
       openCardId: options.openCardId || null,
+      fullOverview: Boolean(options.fullOverview),
       showPlanned: Boolean(options.showPlanned),
       showAllRanks: Boolean(options.showAllRanks)
     });
@@ -288,12 +290,13 @@
 
   function replayIntro() {
     mode = 'intro';
+    document.body.classList.remove('network-active');
     autoTransitionFrozen = false;
     animTime = 0;
     NETWORK.deactivate();
     settledLayer.classList.remove('visible');
     introStage.classList.remove('exiting');
-    cornerBtn.textContent = 'تخطي ⟵';
+    cornerBtn.textContent = 'تخطي إلى الفضاء العصبي ⟵';
   }
 
   function loop(now) {
@@ -328,6 +331,13 @@
         enterUnifiedWorkspace({ openOnboarding: false });
       });
     }
+
+    const dockReplayBtn = document.getElementById('dock-btn-replay-intro');
+    if (dockReplayBtn) {
+      dockReplayBtn.addEventListener('click', () => {
+        replayIntro();
+      });
+    }
   }
 
   window.addEventListener('resize', resize);
@@ -335,6 +345,24 @@
 
   NETWORK.init();
   bindEvents();
+
+  // دعم الدخول المباشر عبر معاملات الرابط عند الحاجة للفحص أو المشاركة المباشرة
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'network' || params.get('openCard') || params.get('select') || params.get('pathway')) {
+      document.body.classList.add('no-transitions');
+      enterUnifiedWorkspace({
+        instant: true,
+        openOnboarding: params.get('deck') === 'onboarding',
+        pathwayId: params.get('pathway') || null,
+        focusNodeId: params.get('select') || null,
+        openCardId: params.get('openCard') || null,
+        fullOverview: params.get('view') === 'full'
+      });
+      if (params.get('lens')) NETWORK.setLens(params.get('lens'));
+    }
+  } catch (_) {}
+
   requestAnimationFrame(loop);
 
   // أداة فحص وضبط مباشر للمعاينة الدقيقة

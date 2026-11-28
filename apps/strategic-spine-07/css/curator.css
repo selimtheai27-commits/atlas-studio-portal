@@ -339,3 +339,432 @@
 .curator-edit-form textarea {
   min-height: 130px;
 }
+
+
+/* ==========================================================================
+   تنسيقات إضافية متجانسة مع الخزف والزجاج (٠.٧):
+   أزرار التحميل المباشر، شريط المحطات، وخريطة عائلة المحطة داخل البطاقة الزجاجية
+   ========================================================================== */
+
+/* ١. إخفاء شريط المدخل العلوي فور دخول الفضاء العصبي لمنع أي تداخل مع الكبسولة العلوية */
+#intro-stage.exiting ~ .minimal-topbar,
+body.network-active .minimal-topbar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(-10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.top-unified-capsule {
+  max-width: calc(100vw - 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.top-unified-capsule::-webkit-scrollbar {
+  display: none;
+}
+
+/* ٢. شريط القفز السريع الهادئ بين المحطات التسع وركن المراجع */
+.station-jump-strip {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 56;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  max-width: calc(100vw - 28px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.35s ease;
+}
+.station-jump-strip::-webkit-scrollbar {
+  display: none;
+}
+
+#neural-workspace.active:not(.deep-dive-open) .station-jump-strip {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sjs-pill {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 10.8px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+.sjs-pill:hover {
+  background: rgba(15, 23, 42, 0.055);
+  color: #0f172a;
+}
+.sjs-pill.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+.sjs-pill.is-ref {
+  color: #0f766e;
+  background: rgba(15, 118, 110, 0.07);
+}
+.sjs-pill.is-ref:hover,
+.sjs-pill.is-ref.active {
+  background: #0f766e;
+  color: #ffffff;
+}
+.sjs-code {
+  font-size: 9.8px;
+  opacity: 0.72;
+}
+
+/* ٣. تمييز لوني خزفي رفيع لطبقات العُقد مع الحفاظ الكامل على شكلها الدائري المجرّد */
+.neural-node.zone-strategic:not(.tier-central-crystal) .n-core {
+  border-color: rgba(30, 58, 95, 0.36);
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #f4f7fb 68%, #e3ebf6 100%);
+}
+.neural-node.zone-strategic:not(.tier-central-crystal) .n-core-nucleus {
+  background: #1e3a5f;
+}
+.neural-node.zone-strategic .n-tag {
+  color: #1e3a5f;
+}
+
+.neural-node.zone-operational:not(.tier-central-crystal) .n-core {
+  border-color: rgba(194, 65, 12, 0.36);
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #fff8f3 68%, #fdebd9 100%);
+}
+.neural-node.zone-operational:not(.tier-central-crystal) .n-core-nucleus {
+  background: #c2410c;
+}
+.neural-node.zone-operational .n-tag {
+  color: #c2410c;
+}
+
+.neural-node.zone-reference:not(.tier-central-crystal) .n-core {
+  border-color: rgba(15, 118, 110, 0.4);
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #f1fcf9 68%, #dcf5ef 100%);
+}
+.neural-node.zone-reference:not(.tier-central-crystal) .n-core-nucleus {
+  background: #0f766e;
+}
+.neural-node.zone-reference .n-tag {
+  color: #0f766e;
+}
+
+/* نقاط دليل الطبقات */
+.zone-dot-strategic,
+.zone-dot-operational,
+.zone-dot-reference {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.zone-dot-strategic {
+  background: radial-gradient(circle, #1e3a5f 0 30%, #ffffff 34%);
+  box-shadow: 0 0 0 1.3px rgba(30, 58, 95, 0.45), 0 0 0 4px rgba(30, 58, 95, 0.08);
+}
+.zone-dot-operational {
+  background: radial-gradient(circle, #c2410c 0 30%, #ffffff 34%);
+  box-shadow: 0 0 0 1.3px rgba(194, 65, 12, 0.45), 0 0 0 4px rgba(194, 65, 12, 0.08);
+}
+.zone-dot-reference {
+  background: radial-gradient(circle, #0f766e 0 30%, #ffffff 34%);
+  box-shadow: 0 0 0 1.3px rgba(15, 118, 110, 0.45), 0 0 0 4px rgba(15, 118, 110, 0.08);
+}
+
+/* ضبط عرض التسميات لمنع التلاصق الأفقي مع إتاحة النقر المباشر على العنوان لفتح البطاقة */
+.neural-node .n-caption {
+  max-width: 166px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.neural-node.tier-central-crystal .n-caption {
+  max-width: 196px;
+}
+.neural-node .n-caption:hover .n-title {
+  color: #0284c7;
+}
+
+/* ٤. ترقية رحلة قراءة البطاقات داخل الرزمة الزجاجية المتراكبة */
+.deep-dive-overlay {
+  padding-top: clamp(28px, 4.2vh, 52px);
+}
+
+.dd-topbar,
+.dd-deck-stage {
+  width: min(1150px, 95vw);
+}
+
+.dd-primary-card {
+  max-height: min(76vh, 710px);
+}
+
+.dd-card-body {
+  grid-template-columns: minmax(0, 1.56fr) minmax(250px, 0.62fr);
+}
+
+.dd-card-body .dd-card-scroll {
+  padding: clamp(22px, 2.6vw, 32px) clamp(24px, 3vw, 38px) 26px;
+}
+
+/* شارة الطبقة (استراتيجي علوي / محور أوسط / تشغيلي سفلي / مرجع موثق) أعلى البطاقة */
+.dd-zone-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.dd-zone-banner.zn-spine {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+}
+.dd-zone-banner.zn-strategic {
+  background: rgba(30, 58, 95, 0.09);
+  color: #1e3a5f;
+  border: 1px solid rgba(30, 58, 95, 0.22);
+}
+.dd-zone-banner.zn-operational {
+  background: rgba(194, 65, 12, 0.09);
+  color: #b45309;
+  border: 1px solid rgba(194, 65, 12, 0.22);
+}
+.dd-zone-banner.zn-reference {
+  background: rgba(15, 118, 110, 0.1);
+  color: #0f766e;
+  border: 1px solid rgba(15, 118, 110, 0.24);
+}
+
+/* خريطة عائلة المحطة التفاعلية أعلى البطاقة لتوجيه القارئ بلمحة واحدة */
+.dd-family-nav {
+  margin: 4px 0 18px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(248, 250, 252, 0.78);
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dd-fam-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dd-fam-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  min-width: 112px;
+  flex-shrink: 0;
+}
+.dd-fam-lbl.st { color: #1e3a5f; }
+.dd-fam-lbl.sp { color: #0369a1; }
+.dd-fam-lbl.op { color: #c2410c; }
+.dd-fam-lbl.rf { color: #0f766e; }
+
+.dd-fam-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: 1;
+}
+
+.dd-fam-pill {
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.88);
+  color: #334155;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.dd-fam-pill:hover {
+  border-color: #0284c7;
+  color: #0f172a;
+  background: #ffffff;
+}
+.dd-fam-pill.current {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  cursor: default;
+}
+
+/* فقرة المدخل التأسيسي والأقسام الفرعية المرقمة داخل البطاقة الزجاجية */
+.dd-lead-callout {
+  padding: 14px 17px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  border-right: 3.5px solid #0284c7;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.92;
+  margin-bottom: 18px;
+}
+
+.dd-editorial-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.dd-ed-sec {
+  padding: 14px 17px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 18px -14px rgba(15, 23, 42, 0.16);
+}
+
+.dd-ed-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 7px;
+}
+
+.dd-ed-sec-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(2, 132, 199, 0.11);
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dd-ed-sec-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+.dd-ed-sec-text {
+  font-size: 14.3px;
+  color: #1e293b;
+  line-height: 1.94;
+}
+
+/* ٥. أزرار الاستعراض والتحميل المباشر للملفات المرجعية والمحاضر */
+.dd-attachments-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dd-att-card-dual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(15, 118, 110, 0.2);
+}
+
+.dd-att-card-dual .dd-att-pill {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 10px;
+}
+
+.dd-att-dl-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.dd-att-dl-btn:hover {
+  background: #115e59;
+  transform: translateY(-1px);
+}
+
+.att-row-dual {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.att-row-dual .attachment-row {
+  flex: 1;
+}
+.att-dl-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border-radius: 11px;
+  background: rgba(15, 118, 110, 0.1);
+  border: 1px solid rgba(15, 118, 110, 0.25);
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.att-dl-mini:hover {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .dd-card-body {
+    grid-template-columns: 1fr;
+  }
+  .station-jump-strip {
+    top: 60px;
+  }
+  .dd-att-card-dual {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dd-att-dl-btn {
+    justify-content: center;
+  }
+}

@@ -10,8 +10,8 @@
 window.SpineNeuralNetwork = (function () {
   const DATA = window.SPINE_DATA;
   const ENGINE = window.SpineEngine3D;
-  const STORAGE_KEY = 'strategic_spine_network_v07_polar_v2';
-  const UI_KEY = 'strategic_spine_ui_v07_polar_v2';
+  const STORAGE_KEY = 'strategic_spine_network_v07_crystal_v6';
+  const UI_KEY = 'strategic_spine_ui_v07_crystal_v6';
   const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ==========================================================================
@@ -276,14 +276,14 @@ ${facets}${dots}</svg>`;
         if (parsed && Array.isArray(parsed.links)) links = parsed.links;
         if (parsed && Array.isArray(parsed.pathways) && parsed.pathways.length) pathways = parsed.pathways;
       }
-      if (!loadUi().tidyLayoutAppliedV7Final && DATA.structuredCoords) {
+      if (!loadUi().tidyLayoutAppliedV7CrystalV5 && DATA.structuredCoords) {
         nodes.forEach(n => {
           if (DATA.structuredCoords[n.id]) {
             n.x = DATA.structuredCoords[n.id][0];
             n.y = DATA.structuredCoords[n.id][1];
           }
         });
-        saveUi({ tidyLayoutAppliedV7Final: true });
+        saveUi({ tidyLayoutAppliedV7CrystalV5: true });
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ nodes, links, pathways }));
       }
     } catch (_) {}
@@ -505,32 +505,32 @@ ${facets}${dots}</svg>`;
   function computeWorldBounds(onlyVisible) {
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     nodes.forEach(n => {
-      if (onlyVisible && rankOf(n) > 2 && !(showPlannedAll && statusOf(n) === 'planned') && !showAllRanks) return;
+      if (onlyVisible && rankOf(n) > 3 && !(showPlannedAll && statusOf(n) === 'planned') && !showAllRanks) return;
       if (n.x < minX) minX = n.x;
       if (n.x > maxX) maxX = n.x;
       if (n.y < minY) minY = n.y;
       if (n.y > maxY) maxY = n.y;
     });
-    if (!isFinite(minX)) return { cx: -230, cy: -10, spanW: 2100, spanH: 1100 };
+    if (!isFinite(minX)) return { cx: 200, cy: 0, spanW: 6400, spanH: 1120 };
     return {
       cx: (minX + maxX) * 0.5,
       cy: (minY + maxY) * 0.5,
-      spanW: Math.max(1500, (maxX - minX) + 340),
-      spanH: Math.max(860, (maxY - minY) + 300)
+      spanW: Math.max(1800, (maxX - minX) + 540),
+      spanH: Math.max(980, (maxY - minY) + 380)
     };
   }
 
   function computeFitZoom() {
     const b = computeWorldBounds(true);
-    const zW = (W - 150) / b.spanW;
-    const zH = (H - 185) / b.spanH;
-    return clamp(Math.min(zW, zH), 0.40, 0.86);
+    const zW = (W - 96) / b.spanW;
+    const zH = (H - 205) / b.spanH;
+    return clamp(Math.min(zW, zH), 0.18, 0.84);
   }
 
   function fitCamera(immediate) {
     const b = computeWorldBounds(true);
     cam.targetX = b.cx;
-    cam.targetY = b.cy;
+    cam.targetY = b.cy - 10;
     cam.targetZoom = computeFitZoom();
     cam.targetOffsetX = sideDrawerOpen && W > 960 ? 195 : 0;
     if (immediate) {
@@ -539,6 +539,48 @@ ${facets}${dots}</svg>`;
       cam.zoom = cam.targetZoom;
       cam.offsetX = cam.targetOffsetX;
     }
+    syncStationJumpStrip(null);
+  }
+
+  // أفق الانطلاق المقروء: يعرض المحطات الأربع الأولى من اليمين بكامل عُقدها الاستراتيجية العلوية والتشغيلية السفلية بوضوح مقروء تماماً
+  function frameLaunchHorizon(immediate) {
+    const spanW = 2680;
+    const spanH = 1140;
+    const zW = (W - 76) / spanW;
+    const zH = (H - 190) / spanH;
+    cam.targetX = 1440;
+    cam.targetY = 8;
+    cam.targetZoom = clamp(Math.min(zW, zH), 0.41, 0.70);
+    cam.targetOffsetX = sideDrawerOpen && W > 960 ? 195 : 0;
+    if (immediate) {
+      cam.x = cam.targetX;
+      cam.y = cam.targetY;
+      cam.zoom = cam.targetZoom;
+      cam.offsetX = cam.targetOffsetX;
+    }
+    syncStationJumpStrip('launch');
+  }
+
+  function frameStationColumn(stationId, immediate) {
+    if (stationId === 'ref-pavilion') {
+      const z = clamp(Math.min((W - 120) / 1180, (H - 210) / 1100), 0.50, 0.80);
+      cam.targetX = 3510;
+      cam.targetY = 0;
+      cam.targetZoom = z;
+      cam.targetOffsetX = 0;
+      if (immediate) { cam.x = cam.targetX; cam.y = cam.targetY; cam.zoom = cam.targetZoom; cam.offsetX = 0; }
+      syncStationJumpStrip('ref-pavilion');
+      return;
+    }
+    const st = nodeById(stationId);
+    if (!st) return;
+    const z = clamp(Math.min((W - 120) / 1380, (H - 210) / 1040), 0.50, 0.78);
+    cam.targetX = st.x;
+    cam.targetY = 0;
+    cam.targetZoom = z;
+    cam.targetOffsetX = 0;
+    if (immediate) { cam.x = cam.targetX; cam.y = cam.targetY; cam.zoom = cam.targetZoom; cam.offsetX = 0; }
+    syncStationJumpStrip(stationId);
   }
 
   function flyTo(node, zoom) {
@@ -1135,6 +1177,7 @@ ${facets}${dots}</svg>`;
         'neural-node',
         `tier-${tier}`,
         `rank-${rk}`,
+        n.zone ? `zone-${n.zone}` : '',
         n.locked ? 'is-locked' : '',
         st === 'planned' ? 'is-planned' : '',
         st === 'draft' ? 'is-draft' : ''
@@ -1142,7 +1185,9 @@ ${facets}${dots}</svg>`;
       el.dataset.nodeId = n.id;
 
       const hasVideo = (n.attachments || []).some(a => a.type === 'video');
-      const chip = isCentral && n.stageNumber ? `<div class="n-chip">المرحلة ${escapeHtml(n.stageNumber)}</div>` : '';
+      const chip = (n.zone === 'spine' && n.stageNumber)
+        ? `<div class="n-chip">${n.stageNumber === 'الأصل' ? 'ركيزة الأصل' : 'المرحلة ' + escapeHtml(n.stageNumber)}</div>`
+        : '';
       const openPillLabel = (tier === 'pathway-hub' && n.pathwayId)
         ? 'تشغيل رزمة المسار المتراكبة ⟵'
         : 'قراءة البطاقة الكاملة ⤢';
@@ -1154,7 +1199,7 @@ ${facets}${dots}</svg>`;
           <button class="n-port" type="button" title="اسحب لربط هذه العقدة بأخرى">+</button>
           ${hasVideo ? '<span class="n-media-spark" title="تتضمن عروضاً مرئية"></span>' : ''}
         </div>
-        <div class="n-caption">
+        <div class="n-caption" title="اضغط لقراءة البطاقة الكاملة">
           ${chip}
           <div class="n-title">${escapeHtml(displayTitle(n))}</div>
           ${n.tag ? `<div class="n-tag">${escapeHtml(n.tag)}</div>` : ''}
@@ -1166,6 +1211,17 @@ ${facets}${dots}</svg>`;
         openPill.addEventListener('pointerdown', e => e.stopPropagation());
         openPill.addEventListener('click', e => {
           e.stopPropagation();
+          openPrimaryViewForNode(n);
+        });
+      }
+
+      const capEl = el.querySelector('.n-caption');
+      if (capEl && !editMode) {
+        capEl.addEventListener('pointerdown', e => e.stopPropagation());
+        capEl.addEventListener('click', e => {
+          if (editMode || pathwayBuilder.active) return;
+          e.stopPropagation();
+          hideHoverCard();
           openPrimaryViewForNode(n);
         });
       }
@@ -1414,6 +1470,33 @@ ${facets}${dots}</svg>`;
   // ==========================================================================
   // 7. CLICK = GENTLE ZOOM + ORBITAL COMPASS (بدون فتح تلقائي للبطاقة أبداً)
   // ==========================================================================
+  function renderStationJumpStrip() {
+    const strip = document.getElementById('station-jump-strip');
+    if (!strip || !Array.isArray(DATA.columns)) return;
+    const colsHtml = DATA.columns.map(c => `
+      <button type="button" class="sjs-pill" data-jump-col="${escapeHtml(c.stationId)}">
+        <span class="sjs-code">${escapeHtml(c.code)}</span>
+        <span>${escapeHtml(c.shortLabel)}</span>
+      </button>`).join('');
+    strip.innerHTML = colsHtml + `<button type="button" class="sjs-pill is-ref" data-jump-col="ref-pavilion">▣ المحاضر والمراجع (٢٤ ملفاً)</button>`;
+    strip.querySelectorAll('[data-jump-col]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-jump-col');
+        clearSelection();
+        frameStationColumn(target, false);
+      });
+    });
+  }
+
+  function syncStationJumpStrip(activeId) {
+    const strip = document.getElementById('station-jump-strip');
+    if (!strip) return;
+    strip.querySelectorAll('[data-jump-col]').forEach(btn => {
+      const id = btn.getAttribute('data-jump-col');
+      btn.classList.toggle('active', Boolean(activeId && id === activeId));
+    });
+  }
+
   function handleNodeClick(node) {
     if (!node) return;
     closePathwaysDropdown();
@@ -1421,6 +1504,12 @@ ${facets}${dots}</svg>`;
 
     if (pathwayBuilder.active) {
       toggleNodeInPathwayBuilder(node);
+      return;
+    }
+
+    // إذا كانت العقدة محددة بالفعل فالنقرة الثانية تفتح بطاقتها الزجاجية فوراً بسلاسة
+    if (!editMode && selectedNodeId === node.id) {
+      openPrimaryViewForNode(node);
       return;
     }
 
@@ -1497,10 +1586,15 @@ ${facets}${dots}</svg>`;
 
   function renderFocusInspector(node) {
     if (!focusInspectorEl || !node) return;
-    const rk = rankOf(node);
     const rm = rankMetaOf(node);
     const st = statusOf(node);
-    const cleanSummary = stripInlineMarkup(node.summary || '').replace(/\s+/g, ' ').trim();
+    const cleanSummary = stripInlineMarkup(node.preview || node.lead || node.summary || '').replace(/\s+/g, ' ').trim();
+
+    if (typeof node.col === 'number' && DATA.columns && DATA.columns[node.col]) {
+      syncStationJumpStrip(DATA.columns[node.col].stationId);
+    } else if (node.zone === 'reference') {
+      syncStationJumpStrip('ref-pavilion');
+    }
 
     const incoming = [];
     const outgoing = [];
@@ -1655,29 +1749,30 @@ ${facets}${dots}</svg>`;
   let hoverNodeId = null;
 
   function clickHintFor(n) {
-    if (n.tier === 'pathway-hub') return 'ضغطة = معاينة موقع المسار • نقر مزدوج = تشغيل الرزمة';
+    if (n.tier === 'pathway-hub') return 'ضغطة = معاينة المسار • ضغطة ثانية أو على العنوان = تشغيل الرزمة';
     if (statusOf(n) === 'planned') return 'وعاء محجوز قيد البناء • ضغطة لكشف موقعه وروابطه';
     if (editMode) return 'ضغطة = بوصلة الارتباط • نقر مزدوج = تحرير • اسحب للتحريك';
-    return 'ضغطة = تكبير وبوصلة الارتباط • نقر مزدوج = قراءة البطاقة';
+    return 'ضغطة = كشف عائلة العقدة • ضغطة على العنوان = قراءة البطاقة كاملة';
   }
 
   function scheduleHoverCard(n) {
     clearTimeout(hoverTimer);
     if (deepDiveOpen || panDrag || nodeDrag || linkDrag || window.innerWidth < 760) return;
     if (n.id === selectedNodeId) return;
-    hoverTimer = setTimeout(() => showHoverCard(n), 360);
+    hoverTimer = setTimeout(() => showHoverCard(n), 320);
   }
 
   function showHoverCard(n) {
     if (!hoverCardEl || deepDiveOpen || nodeDrag || panDrag || n.id === selectedNodeId) return;
     hoverNodeId = n.id;
     const rm = rankMetaOf(n);
-    const summary = stripInlineMarkup(n.summary || '').trim();
-    const snippet = summary.length > 145 ? summary.slice(0, 143) + '…' : summary;
+    const rawPreview = n.preview || n.lead || n.summary || '';
+    const summary = stripInlineMarkup(rawPreview).trim();
+    const snippet = summary.length > 160 ? summary.slice(0, 158) + '…' : summary;
     hoverCardEl.innerHTML = `
       <div class="nhc-thumb">${coverImgTag(n, '', '')}</div>
       <div class="nhc-body">
-        <div class="nhc-meta"><span class="nhc-tier tier-dot-${tierOf(n)}"></span><span>${escapeHtml(rm.short + ' • ' + statusLabelAr(statusOf(n)))}</span></div>
+        <div class="nhc-meta"><span class="nhc-tier tier-dot-${tierOf(n)}"></span><span>${escapeHtml(n.tag || rm.short)}</span></div>
         <div class="nhc-title">${escapeHtml(n.title)}</div>
         ${snippet ? `<div class="nhc-summary">${escapeHtml(snippet)}</div>` : ''}
         <div class="nhc-hint">${escapeHtml(clickHintFor(n))}</div>
@@ -1703,25 +1798,144 @@ ${facets}${dots}</svg>`;
   }
 
   // ==========================================================================
-  // 9. DEEP-DIVE MODE & STACKED FROSTED GLASS DECK (بشرائح روابط وسط الكلام)
+  // 9. DEEP-DIVE MODE & STACKED FROSTED GLASS DECK (رحلة القراءة المتسلسلة السلسة)
   // ==========================================================================
+  function zoneBannerMeta(node) {
+    const z = node && node.zone;
+    if (z === 'strategic') {
+      const p = node.parentId && nodeById(node.parentId);
+      return {
+        cls: 'zn-strategic',
+        txt: `▲ تأصيل استراتيجي علوي${p ? ' • يغذّي «' + displayTitle(p) + '»' : ''} (بلا تفاصيل تشغيلية)`
+      };
+    }
+    if (z === 'operational') {
+      const p = node.parentId && nodeById(node.parentId);
+      return {
+        cls: 'zn-operational',
+        txt: `▼ تصور تشغيلي سفلي${p ? ' • يتفرع من «' + displayTitle(p) + '»' : ''} (تنفيذ مباشر بلا تنظير)`
+      };
+    }
+    if (z === 'reference') {
+      return {
+        cls: 'zn-reference',
+        txt: '▣ سجل محضر أو وثيقة مرجعية موثقة قابلة للتحميل المباشر'
+      };
+    }
+    return {
+      cls: 'zn-spine',
+      txt: `◆ محطة محورية في العمود الفقري الأوسط${node && node.stageNumber ? ' • المرحلة ' + node.stageNumber : ''}`
+    };
+  }
+
+  function getMasterReadingOrder() {
+    const orderedIds = [];
+    const seen = new Set();
+    const pushId = id => {
+      if (!id || seen.has(id) || !nodeById(id)) return;
+      seen.add(id);
+      orderedIds.push(id);
+    };
+    const fullPw = pathways.find(p => p.id === 'path-full-book');
+    const refPw = pathways.find(p => p.id === 'path-meetings-archive');
+    if (fullPw && Array.isArray(fullPw.nodeIds)) fullPw.nodeIds.forEach(pushId);
+    if (refPw && Array.isArray(refPw.nodeIds)) refPw.nodeIds.forEach(pushId);
+    nodes.forEach(n => {
+      if (n.tier !== 'pathway-hub' || n.id === 'ref-hub-library') pushId(n.id);
+    });
+    return orderedIds.map(nodeById).filter(Boolean);
+  }
+
+  function buildStationFamilyHtml(node) {
+    if (!node) return '';
+    let station = null;
+    if (node.zone === 'spine') {
+      station = node;
+    } else if (typeof node.col === 'number') {
+      station = nodes.find(n => n.zone === 'spine' && n.col === node.col) || null;
+    } else if (node.parentId) {
+      const p = nodeById(node.parentId);
+      if (p && p.zone === 'spine') station = p;
+    }
+
+    // في حالة بطاقات المراجع والمحاضر: نعرض القرارات والعُقد التي يوثقها هذا المحضر مباشرة
+    if (!station && node.zone === 'reference') {
+      const backed = [];
+      links.forEach(lk => {
+        if (lk.cat !== 'evidence') return;
+        const peerId = peerNodeIdFor(lk, node.id);
+        const peer = peerId && nodeById(peerId);
+        if (peer && peer.zone !== 'reference' && !backed.includes(peer)) backed.push(peer);
+      });
+      if (!backed.length) return '';
+      return `
+        <div class="dd-family-nav">
+          <div class="dd-fam-row">
+            <span class="dd-fam-lbl rf">▣ يوثق القرارات في:</span>
+            <div class="dd-fam-pills">
+              ${backed.map(b => `<button type="button" class="dd-fam-pill" data-inline-node="${escapeHtml(b.id)}">${escapeHtml(displayTitle(b))}</button>`).join('')}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    if (!station) return '';
+
+    const upper = nodes.filter(n => n.zone === 'strategic' && (n.col === station.col || n.parentId === station.id));
+    const lower = nodes.filter(n => n.zone === 'operational' && (n.col === station.col || n.parentId === station.id));
+
+    const familyIds = new Set([station.id].concat(upper.map(u => u.id), lower.map(l => l.id)));
+    const refs = [];
+    const seenRefs = new Set();
+    links.forEach(lk => {
+      if (lk.cat !== 'evidence') return;
+      if (familyIds.has(lk.to) && !seenRefs.has(lk.from)) {
+        const r = nodeById(lk.from);
+        if (r && r.zone === 'reference') { seenRefs.add(r.id); refs.push(r); }
+      } else if (familyIds.has(lk.from) && !seenRefs.has(lk.to)) {
+        const r = nodeById(lk.to);
+        if (r && r.zone === 'reference') { seenRefs.add(r.id); refs.push(r); }
+      }
+    });
+
+    const pillFor = n => `<button type="button" class="dd-fam-pill${n.id === node.id ? ' current' : ''}" ${n.id === node.id ? '' : `data-inline-node="${escapeHtml(n.id)}"`}>${escapeHtml(displayTitle(n))}</button>`;
+
+    return `
+      <div class="dd-family-nav" aria-label="خريطة عائلة المحطة">
+        <div class="dd-fam-row">
+          <span class="dd-fam-lbl sp">◆ المحطة المحورية:</span>
+          <div class="dd-fam-pills">${pillFor(station)}</div>
+        </div>
+        ${upper.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl st">▲ يغذيها استراتيجياً:</span><div class="dd-fam-pills">${upper.map(pillFor).join('')}</div></div>` : ''}
+        ${lower.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl op">▼ ينفذها تشغيلياً:</span><div class="dd-fam-pills">${lower.map(pillFor).join('')}</div></div>` : ''}
+        ${refs.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl rf">▣ محاضرها ومراجعها:</span><div class="dd-fam-pills">${refs.map(pillFor).join('')}</div></div>` : ''}
+      </div>`;
+  }
+
   function nodeToDeckCard(node, index, total, kickerPrefix) {
+    const hasStructuredSections = Array.isArray(node.sections) && node.sections.length > 0;
     const paras = String(node.summary || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
     const chips = [];
-    chips.push(rankMetaOf(node).short);
-    chips.push(statusLabelAr(statusOf(node)));
-    if ((node.subnodes || []).length) chips.push(`${toAr(node.subnodes.length)} تفريعات`);
-    if ((node.attachments || []).length) chips.push(`${toAr(node.attachments.length)} مرفقات`);
+    if (node.tag) chips.push(node.tag);
+    else chips.push(rankMetaOf(node).short);
+    if ((node.attachments || []).length) chips.push(`${toAr(node.attachments.length)} ملفات للتحميل`);
+    else if ((node.sections || []).length) chips.push(`${toAr(node.sections.length)} محاور منظمة`);
+
+    const zb = zoneBannerMeta(node);
     return {
       id: 'dc-' + node.id,
       nodeId: node.id,
+      shortTitle: displayTitle(node),
+      zoneCls: zb.cls,
+      zoneTxt: zb.txt,
       cover: node.cover,
       coverSeed: node.id,
       chips,
       kicker: kickerPrefix || node.kind || TIER_META[tierOf(node)].label,
       title: node.title,
-      lead: paras[0] || '',
-      body: paras.slice(1),
+      lead: node.lead || paras[0] || '',
+      sections: hasStructuredSections ? clone(node.sections) : [],
+      body: hasStructuredSections ? [] : paras.slice(1),
       axiom: node.axiom || '',
       subnodes: clone(node.subnodes || []),
       attachments: clone(node.attachments || [])
@@ -1732,16 +1946,20 @@ ${facets}${dots}</svg>`;
     closePathwaysDropdown();
     closeDrawerOnly();
     ddHistory = [];
-    const anchors = ['st-foundation', 'm-01-map', 'm-02-missions', 'm-06-zerohour', 'ref-hub-library'];
+    const anchors = ['st-foundation', 'm-01-map', 'ref-hub-library'];
     const cards = DATA.onboardingDeck.cards.map((c, idx) => ({
       id: c.id,
       nodeId: anchors[idx] || HEART_ID,
+      shortTitle: c.title,
+      zoneCls: 'zn-spine',
+      zoneTxt: '◆ مدخل تعريفي لمنظومة العصب الناظم',
       cover: c.cover,
       coverSeed: c.id,
       chips: c.chips || [],
       kicker: c.kicker,
       title: c.title,
       lead: c.lead,
+      sections: [],
       body: c.body || [],
       axiom: c.axiom || '',
       subnodes: [],
@@ -1761,7 +1979,7 @@ ${facets}${dots}</svg>`;
     ddHistory = [];
     const list = (pw.nodeIds || []).map(nodeById).filter(Boolean);
     if (!list.length) return;
-    const cards = list.map((n, i) => nodeToDeckCard(n, i, list.length, `المحطة ${toAr(i + 1)} من ${toAr(list.length)} • ${n.kind || TIER_META[tierOf(n)].label}`));
+    const cards = list.map((n, i) => nodeToDeckCard(n, i, list.length, `البطاقة ${toAr(i + 1)} من ${toAr(list.length)} • ${n.kind || TIER_META[tierOf(n)].label}`));
     activeDeck = { title: pw.title, originNodeId: list[0].id, pathwayId: pw.id, cards, index: clamp(startIndex || 0, 0, cards.length - 1), isOnboarding: false };
     presentActiveDeck();
   }
@@ -1773,15 +1991,20 @@ ${facets}${dots}</svg>`;
     if (!o.keepHistory) ddHistory = [];
     closePathwaysDropdown();
     closeDrawerOnly();
-    const deckNodes = [main];
-    links.forEach(lk => {
-      const peerId = peerNodeIdFor(lk, main.id);
-      const peer = peerId && nodeById(peerId);
-      if (!peer || peer.tier === 'pathway-hub') return;
-      if (!deckNodes.includes(peer) && deckNodes.length < 6) deckNodes.push(peer);
-    });
-    const cards = deckNodes.map((n, i) => nodeToDeckCard(n, i, deckNodes.length, i === 0 ? (n.kind || 'العقدة المختارة') : `امتداد مرتبط • ${n.kind || TIER_META[tierOf(n)].label}`));
-    activeDeck = { title: main.title, originNodeId: main.id, pathwayId: null, cards, index: 0, isOnboarding: false };
+
+    // بناء رزمة القراءة بالتسلسل المنطقي الكامل للعصب الناظم بدءاً من البطاقة المختارة
+    const masterList = getMasterReadingOrder();
+    const deckNodes = masterList.includes(main) ? masterList : [main].concat(masterList);
+    const startIdx = Math.max(0, deckNodes.indexOf(main));
+    const cards = deckNodes.map((n, i) => nodeToDeckCard(n, i, deckNodes.length, n.kind || TIER_META[tierOf(n)].label));
+    activeDeck = {
+      title: 'رحلة القراءة المتسلسلة للعصب الناظم',
+      originNodeId: main.id,
+      pathwayId: 'path-master-sequence',
+      cards,
+      index: startIdx,
+      isOnboarding: false
+    };
     presentActiveDeck();
   }
 
@@ -1827,7 +2050,8 @@ ${facets}${dots}</svg>`;
   }
 
   function readingMinutes(card) {
-    const raw = [card.lead, card.axiom].concat(card.body || []).concat((card.subnodes || []).map(s => s.title + ' ' + (s.note || ''))).join(' ');
+    const secTxt = (card.sections || []).map(s => (s.heading || '') + ' ' + (s.text || '')).join(' ');
+    const raw = [card.lead, secTxt, card.axiom].concat(card.body || []).concat((card.subnodes || []).map(s => s.title + ' ' + (s.note || ''))).join(' ');
     const words = stripInlineMarkup(raw).split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(words / 170));
   }
@@ -1937,9 +2161,22 @@ ${facets}${dots}</svg>`;
       }
     }
 
-    const leadHtml = card.lead ? `<p class="dd-lead">${renderRichText(card.lead, curNodeId)}</p>` : '';
+    const bgNode = (!card.isOnboarding && card.nodeId) ? nodeById(card.nodeId) : null;
+    const zoneBannerHtml = card.zoneTxt
+      ? `<div class="dd-zone-banner ${escapeHtml(card.zoneCls || 'zn-spine')}">${escapeHtml(card.zoneTxt)}</div>`
+      : '';
+    const familyNavHtml = bgNode ? buildStationFamilyHtml(bgNode) : '';
+
+    const leadHtml = card.lead ? `<div class="dd-lead-callout">${renderRichText(card.lead, curNodeId)}</div>` : '';
+    const sectionsHtml = (card.sections && card.sections.length)
+      ? `<div class="dd-editorial-sections">${card.sections.map((sec, idx) => `
+          <section class="dd-ed-sec">
+            ${sec.heading ? `<div class="dd-ed-sec-head"><span class="dd-ed-sec-num">${toAr(idx + 1)}</span><h3 class="dd-ed-sec-title">${escapeHtml(sec.heading)}</h3></div>` : ''}
+            <div class="dd-ed-sec-text">${renderRichText(sec.text || '', curNodeId)}</div>
+          </section>`).join('')}</div>`
+      : '';
     const bodyHtml = (card.body || []).map(p => `<p class="dd-body-p">${renderRichText(p, curNodeId)}</p>`).join('');
-    const axiomHtml = card.axiom ? `<div class="dd-axiom-box"><span class="dd-axiom-label">الضابط الحاكم</span>${renderRichText(card.axiom, curNodeId)}</div>` : '';
+    const axiomHtml = card.axiom ? `<div class="dd-axiom-box"><span class="dd-axiom-label">القاعدة الحاكمة المستخلصة</span>${renderRichText(card.axiom, curNodeId)}</div>` : '';
 
     const subsHtml = (card.subnodes || []).length ? `
       <div class="dd-section-label">التفريعات المحورية (${toAr(card.subnodes.length)})</div>
@@ -1955,7 +2192,14 @@ ${facets}${dots}</svg>`;
       return `<div class="video-card"><video controls preload="metadata" playsinline src="${r}"></video><div class="video-card-cap"><span>${escapeHtml(v.label)}</span><a href="${r}" target="_blank" rel="noopener">فتح ↗</a></div></div>`;
     }).join('')}</div>` : '';
 
-    const docsHtml = docs.length ? `<div class="dd-section-label">ملفات المحاضر والوثائق الكاملة القابلة للتحميل (${toAr(docs.length)})</div><div class="dd-attachments-row">${docs.map(d => {
+    const docsQuickTopHtml = (bgNode && bgNode.zone === 'reference' && docs.length)
+      ? `<div class="dd-attachments-row" style="margin:0 0 16px;">${docs.map(d => {
+          const r = resolveAssetPath(d.path);
+          const dlAttr = d.downloadName ? escapeHtml(d.downloadName) : '';
+          return `<div class="dd-att-card-dual"><a class="dd-att-pill" href="${r}" target="_blank" rel="noopener"><span class="dd-att-type">${attachmentTypeLabel(d.type)}</span><span>${escapeHtml(d.label)}</span><span class="dd-att-arrow">استعراض ↗</span></a><a class="dd-att-dl-btn" href="${r}" download="${dlAttr}">تحميل مباشر ⬇</a></div>`;
+        }).join('')}</div>`
+      : '';
+    const docsHtml = (docs.length && !(bgNode && bgNode.zone === 'reference')) ? `<div class="dd-section-label">ملفات المحاضر والوثائق الكاملة القابلة للتحميل (${toAr(docs.length)})</div><div class="dd-attachments-row">${docs.map(d => {
       const r = resolveAssetPath(d.path);
       const dlAttr = d.downloadName ? escapeHtml(d.downloadName) : '';
       return `<div class="dd-att-card-dual"><a class="dd-att-pill" href="${r}" target="_blank" rel="noopener"><span class="dd-att-type">${attachmentTypeLabel(d.type)}</span><span>${escapeHtml(d.label)}</span><span class="dd-att-arrow">استعراض ↗</span></a><a class="dd-att-dl-btn" href="${r}" download="${dlAttr}">تحميل مباشر ⬇</a></div>`;
@@ -1966,10 +2210,14 @@ ${facets}${dots}</svg>`;
 
     ddCardBodyEl.innerHTML = `
       <div class="dd-card-scroll" id="dd-card-scroll">
+        ${zoneBannerHtml}
         <div class="dd-kicker">${escapeHtml(card.kicker)}</div>
         <h2 class="dd-title">${escapeHtml(card.title)}</h2>
-        <div class="dd-meta-row"><span>بطاقة ${toAr(activeDeck.index + 1)} من ${toAr(total)}</span><span class="dd-meta-sep"></span><span>قراءة ${toAr(readingMinutes(card))} د</span></div>
+        <div class="dd-meta-row"><span>بطاقة ${toAr(activeDeck.index + 1)} من ${toAr(total)}</span><span class="dd-meta-sep"></span><span>وقت القراءة: ${toAr(readingMinutes(card))} د</span></div>
+        ${familyNavHtml}
+        ${docsQuickTopHtml}
         ${leadHtml}
+        ${sectionsHtml}
         ${bodyHtml}
         ${axiomHtml}
         ${subsHtml}${videosHtml}${docsHtml}${connsHtml}
@@ -1991,15 +2239,30 @@ ${facets}${dots}</svg>`;
       ddPrimaryCardEl.classList.add(direction > 0 ? 'step-forward' : 'step-back');
     }
 
-    ddDotsEl.innerHTML = activeDeck.cards.map((_, i) => `<button class="dd-dot${i === activeDeck.index ? ' active' : ''}${i < activeDeck.index ? ' done' : ''}" data-dd-idx="${i}" type="button" aria-label="بطاقة ${toAr(i + 1)}"></button>`).join('');
-    ddDotsEl.querySelectorAll('[data-dd-idx]').forEach(dot => dot.addEventListener('click', () => goToDeckIndex(parseInt(dot.getAttribute('data-dd-idx'), 10))));
+    // إظهار شريط نقاط رشيق دون تزاحم عندما تكون الرزمة كبيرة
+    if (total <= 14) {
+      ddDotsEl.innerHTML = activeDeck.cards.map((_, i) => `<button class="dd-dot${i === activeDeck.index ? ' active' : ''}${i < activeDeck.index ? ' done' : ''}" data-dd-idx="${i}" type="button" aria-label="بطاقة ${toAr(i + 1)}"></button>`).join('');
+      ddDotsEl.querySelectorAll('[data-dd-idx]').forEach(dot => dot.addEventListener('click', () => goToDeckIndex(parseInt(dot.getAttribute('data-dd-idx'), 10))));
+    } else {
+      const winStart = Math.max(0, Math.min(total - 9, activeDeck.index - 4));
+      const winEnd = Math.min(total, winStart + 9);
+      const dotsSlice = [];
+      for (let i = winStart; i < winEnd; i++) {
+        dotsSlice.push(`<button class="dd-dot${i === activeDeck.index ? ' active' : ''}${i < activeDeck.index ? ' done' : ''}" data-dd-idx="${i}" type="button" title="${escapeHtml(activeDeck.cards[i].shortTitle || activeDeck.cards[i].title)}"></button>`);
+      }
+      ddDotsEl.innerHTML = dotsSlice.join('');
+      ddDotsEl.querySelectorAll('[data-dd-idx]').forEach(dot => dot.addEventListener('click', () => goToDeckIndex(parseInt(dot.getAttribute('data-dd-idx'), 10))));
+    }
 
     ddPrevBtnEl.disabled = activeDeck.index <= 0;
     if (activeDeck.index < total - 1) {
-      ddNextBtnEl.textContent = 'التالية ⟵';
+      const nxt = activeDeck.cards[activeDeck.index + 1];
+      const nxtShort = (nxt.shortTitle || nxt.title || '').trim();
+      const trimmedNext = nxtShort.length > 22 ? nxtShort.slice(0, 20) + '…' : nxtShort;
+      ddNextBtnEl.textContent = `التالية: ${trimmedNext} ⟵`;
       ddNextBtnEl.onclick = () => stepDeck(1);
     } else {
-      ddNextBtnEl.textContent = activeDeck.isOnboarding ? 'ابدأ التجول في الفضاء ✓' : 'إنهاء والعودة للعُقد ✓';
+      ddNextBtnEl.textContent = activeDeck.isOnboarding ? 'ابدأ التجول في الفضاء ✓' : 'إنهاء القراءة والعودة للفضاء ✓';
       ddNextBtnEl.onclick = () => closeDeepDive();
     }
 
@@ -3197,13 +3460,9 @@ ${facets}${dots}</svg>`;
   function updateSemanticZoomPill() {
     if (!zoomPillEl) return;
     let txt = '';
-    if (showAllRanks) txt = 'كل الرتب ١–٥ • عصف شامل';
-    else if (cam.zoom < 0.58) txt = 'الرتب ١–٢ • الأقطاب والمحاور';
-    else if (cam.zoom < 0.76) txt = 'الرتب ١–٣ • هيكل المرتكزات';
-    else if (cam.zoom < 1.02) txt = 'الرتب ١–٣ • المرتكزات والوثائق';
-    else if (cam.zoom < 1.22) txt = 'الرتب ١–٤ • التفصيلات والشواهد';
-    else txt = 'الرتب ١–٥ • المشهد التفصيلي';
-    if (showPlannedAll && !showAllRanks) txt += ' + قيد البناء';
+    if (cam.zoom < 0.36) txt = 'بانوراما العصب الكاملة';
+    else if (cam.zoom < 0.78) txt = 'أفق القراءة • الطبقات الثلاث';
+    else txt = 'تركيز تفصيلي على العقدة';
     if (txt !== lastZoomPillTxt) {
       lastZoomPillTxt = txt;
       zoomPillEl.textContent = txt;
@@ -3237,20 +3496,22 @@ ${facets}${dots}</svg>`;
     const beatIndex = Math.floor(wallSec / BEAT_PERIOD);
     ctx.clearRect(0, 0, W, H);
 
-    // ١. الخيط الناظم الأفقي ونطاقات القطبية الثلاثية وركن المراجع والمحاضر
+    // ١. الخيط الناظم الأفقي ونطاقات القطبية الثلاثية وركن المراجع والمحاضر (بإحداثيات رحبة خالية من أي تصادم نصي)
     const spineY = worldToScreen(0, 0).y;
-    const upperBandY = worldToScreen(0, -155).y;
-    const lowerBandY = worldToScreen(0, 155).y;
-    const spineLeftX = worldToScreen(-1840, 0).x;
-    const spineRightX = worldToScreen(1260, 0).x;
-    const refLeftX = worldToScreen(1340, 0).x;
-    const refRightX = worldToScreen(1910, 0).x;
-    const refTopY = worldToScreen(0, -455).y;
-    const refBotY = worldToScreen(0, 465).y;
+    const upperBandY = worldToScreen(0, -165).y;
+    const lowerBandY = worldToScreen(0, 175).y;
+    const upperLabelY = worldToScreen(0, -535).y;
+    const lowerLabelY = worldToScreen(0, 560).y;
+    const spineLeftX = worldToScreen(-3520, 0).x;
+    const spineRightX = worldToScreen(2920, 0).x;
+    const refLeftX = worldToScreen(3100, 0).x;
+    const refRightX = worldToScreen(3920, 0).x;
+    const refTopY = worldToScreen(0, -525).y;
+    const refBotY = worldToScreen(0, 535).y;
 
     ctx.save();
     // خط المحور الأوسط
-    ctx.strokeStyle = 'rgba(2, 132, 199, 0.12)';
+    ctx.strokeStyle = 'rgba(2, 132, 199, 0.13)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(spineLeftX, spineY);
@@ -3258,44 +3519,44 @@ ${facets}${dots}</svg>`;
     ctx.stroke();
 
     // الفاصلان المعماريان الهادئان بين الاستراتيجي بالأعلى والتشغيلي بالأسفل
-    ctx.setLineDash([5, 6]);
+    ctx.setLineDash([5, 7]);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.08)';
+    ctx.strokeStyle = 'rgba(30, 58, 95, 0.08)';
     ctx.beginPath();
     ctx.moveTo(spineLeftX, upperBandY);
     ctx.lineTo(spineRightX, upperBandY);
     ctx.stroke();
 
-    ctx.strokeStyle = 'rgba(234, 88, 12, 0.11)';
+    ctx.strokeStyle = 'rgba(194, 65, 12, 0.09)';
     ctx.beginPath();
     ctx.moveTo(spineLeftX, lowerBandY);
     ctx.lineTo(spineRightX, lowerBandY);
     ctx.stroke();
 
     // إطار ركن الكروت المرجعية والمحاضر القابلة للتحميل على يمين اللوحة
-    ctx.strokeStyle = 'rgba(15, 118, 110, 0.16)';
-    ctx.fillStyle = 'rgba(15, 118, 110, 0.018)';
+    ctx.strokeStyle = 'rgba(15, 118, 110, 0.18)';
+    ctx.fillStyle = 'rgba(15, 118, 110, 0.02)';
     const refW = Math.max(40, refRightX - refLeftX);
     const refH = Math.max(40, refBotY - refTopY);
     if (ctx.roundRect) {
       ctx.beginPath();
-      ctx.roundRect(refLeftX, refTopY, refW, refH, 18 * cam.zoom);
+      ctx.roundRect(refLeftX, refTopY, refW, refH, Math.max(10, 22 * cam.zoom));
       ctx.fill();
       ctx.stroke();
     }
     ctx.setLineDash([]);
 
-    if (cam.zoom >= 0.36) {
-      ctx.font = '700 11.5px "IBM Plex Sans Arabic", sans-serif';
+    if (cam.zoom >= 0.34) {
+      ctx.font = '700 11.5px "Readex Pro", "IBM Plex Sans Arabic", "TajawalLocal", sans-serif';
       ctx.textAlign = 'right';
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.42)';
-      ctx.fillText('▲ الفضاء العلوي: العُقد والتصورات الاستراتيجية المغذّية (فلسفة وسنن حاكمة بلا تفاصيل تشغيلية)', spineRightX - 8, upperBandY - 10);
-      ctx.fillStyle = 'rgba(2, 132, 199, 0.50)';
-      ctx.fillText('◆ المحور الأوسط: محطات المسار الحركي المتتابعة', spineRightX - 8, spineY - 10);
-      ctx.fillStyle = 'rgba(194, 65, 12, 0.48)';
-      ctx.fillText('▼ الفضاء السفلي: عُقد التصورات والقرارات والأدوات التشغيلية (تنفيذ مباشر بلا تنظير)', spineRightX - 8, lowerBandY + 18);
-      ctx.fillStyle = 'rgba(15, 118, 110, 0.58)';
-      ctx.fillText('▣ ركن المحاضر والمراجع الكاملة (قابلة للتحميل)', refRightX - 14, refTopY + 22);
+      const rightAnchor = Math.min(W - 36, spineRightX - 14);
+      ctx.fillStyle = 'rgba(30, 58, 95, 0.48)';
+      ctx.fillText('▲ الفضاء العلوي: العُقد والتصورات الاستراتيجية المغذّية (فلسفة وسنن حاكمة بلا تفاصيل تشغيلية)', rightAnchor, upperLabelY);
+      ctx.fillStyle = 'rgba(194, 65, 12, 0.50)';
+      ctx.fillText('▼ الفضاء السفلي: عُقد التصورات والقرارات والأدوات التشغيلية (تنفيذ مباشر بلا تنظير)', rightAnchor, lowerLabelY);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(15, 118, 110, 0.65)';
+      ctx.fillText('▣ ركن المحاضر والمراجع الكاملة (قابلة للتحميل)', (refLeftX + refRightX) * 0.5, refTopY + 24);
     }
     ctx.restore();
 
@@ -3354,6 +3615,11 @@ ${facets}${dots}</svg>`;
       const touchesSel = selectedNodeId ? (pa === selectedNodeId || pb === selectedNodeId) : false;
       const isHoveredLink = hoveredLinkId && lk.id === hoveredLinkId;
       const touchesHover = isHoveredLink || (hoveredEndpointId && (lk.from === hoveredEndpointId || lk.to === hoveredEndpointId || linkTouchesNode(lk, hoveredEndpointId)));
+
+      // منع ازدحام الخطوط الطويلة العابرة للوحة بين ركن المراجع وبقية الأعمدة أثناء المشهد الهادئ، وإضاءتها فوراً عند التمرير أو التحديد أو اختيار عدسة المراجع
+      if (lk.cat === 'evidence' && lk.from !== 'ref-hub-library' && !touchesSel && !touchesHover && activeLens !== 'evidence') {
+        continue;
+      }
 
       let alpha = bothUnlocked ? 0.16 : 0.095;
       let width = bothUnlocked ? 1 : 0.85;
@@ -3470,7 +3736,8 @@ ${facets}${dots}</svg>`;
       }
 
       if (showMidTag && midTagText && (touchesSel || cam.zoom > 0.68)) {
-        const mid = quadPoint(s1.x, s1.y, cp.cx, cp.cy, s2.x, s2.y, 0.50);
+        const tBadge = (lk.cat === 'operational' && s2.y > s1.y) ? 0.68 : ((lk.cat === 'foundational' && s2.y > s1.y) ? 0.42 : 0.50);
+        const mid = quadPoint(s1.x, s1.y, cp.cx, cp.cy, s2.x, s2.y, tBadge);
         const chordLen = Math.hypot(s2.x - s1.x, s2.y - s1.y);
         // لا نرسم الشارة النصية على الخيوط القصيرة جداً إلا عند التمرير المباشر لمنع ازدحام محيط العقدة
         if (isHoveredLink || chordLen > 165) {
@@ -3485,13 +3752,19 @@ ${facets}${dots}</svg>`;
       }
     }
 
-    // رسم شارات منتصف الأعصاب بعد الخطوط مع منع تداخلها مع بعضها أو مع التفريعات المدارية
+    // رسم شارات منتصف الأعصاب بعد الخطوط مع منع تداخلها مع أي عنوان عقدة مرئي أو تفريع مداري
     const placedBadgeRects = subnodeEls
       .filter(it => it.sx != null)
       .map(it => ({ x: it.sx - 80, y: it.sy - 16, w: 160, h: 32 }));
-    if (selScreenPos) {
-      placedBadgeRects.push({ x: selScreenPos.x - 95, y: selScreenPos.y - 58, w: 190, h: 115 });
-    }
+    visibleNodeIds.forEach(vid => {
+      const vn = nodeById(vid);
+      if (!vn) return;
+      const vsp = worldToScreen(vn.x, vn.y);
+      const vsz = labelSize.get(vid) || { w: 140, h: 36 };
+      const vHalf = coreHalfScreen(vn);
+      placedBadgeRects.push({ x: vsp.x - vHalf - 10, y: vsp.y - vHalf - 28, w: (vHalf + 10) * 2, h: vHalf * 2 + 34 });
+      placedBadgeRects.push({ x: vsp.x - vsz.w / 2 - 8, y: vsp.y + vHalf + 2, w: vsz.w + 16, h: vsz.h + 14 });
+    });
     deferredBadges.sort((a, b) => (b.hi ? 1 : 0) - (a.hi ? 1 : 0));
     deferredBadges.forEach(b => {
       ctx.save();
@@ -3748,16 +4021,13 @@ ${facets}${dots}</svg>`;
     cand.forEach(c => {
       const rm = rankMetaOf(c.n);
       let show = true;
-      // الأقطاب الأربعة (الرتبة ١) تظل عناوينها مرئية دائماً لبناء الخريطة الذهنية
-      if (!c.isPole) {
-        if (c.dimmed && !c.isHover) show = false;
-        if (show && !c.isHover && !c.isSel && !c.isPeer && !showAllRanks && !(c.isPlanned && showPlannedAll)) {
-          if (cam.zoom < (rm.minLabelZoom || 0.54)) show = false;
-        }
-        if (show && !c.isHover && !c.isSel) {
-          if (overlaps(c.rect)) show = false;
-          else if (cores.some(k => k.id !== c.n.id && c.rect.x < k.x + k.w && c.rect.x + c.rect.w > k.x && c.rect.y < k.y + k.h && c.rect.y + c.rect.h > k.y)) show = false;
-        }
+      if (c.dimmed && !c.isHover) show = false;
+      if (show && !c.isPole && !c.isHover && !c.isSel && !c.isPeer && !showAllRanks && !(c.isPlanned && showPlannedAll)) {
+        if (cam.zoom < (rm.minLabelZoom || 0.36)) show = false;
+      }
+      if (show && !c.isHover && !c.isSel) {
+        if (overlaps(c.rect)) show = false;
+        else if (!c.isPole && cores.some(k => k.id !== c.n.id && c.rect.x < k.x + k.w && c.rect.x + c.rect.w > k.x && c.rect.y < k.y + k.h && c.rect.y + c.rect.h > k.y)) show = false;
       }
       if (show) placed.push(c.rect);
       const cap = nodeParts.get(c.n.id).caption;
@@ -3800,12 +4070,11 @@ ${facets}${dots}</svg>`;
     canvasEl.width = Math.round(W * dpr);
     canvasEl.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!selectedNodeId) cam.targetZoom = computeFitZoom();
-    else cam.targetOffsetX = sideDrawerOpen ? (W > 960 ? 195 : 0) : (W > 1040 ? -155 : 0);
+    if (selectedNodeId) cam.targetOffsetX = sideDrawerOpen ? (W > 960 ? 195 : 0) : (W > 1040 ? -155 : 0);
   }
 
   function zoomBy(factor) {
-    cam.targetZoom = clamp(cam.targetZoom * factor, 0.38, 1.85);
+    cam.targetZoom = clamp(cam.targetZoom * factor, 0.18, 1.85);
   }
 
   function bindWorkspaceEvents() {
@@ -3978,6 +4247,7 @@ ${facets}${dots}</svg>`;
 
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
 
+    on('btn-open-full-journey', 'click', () => openPathwayDeck('path-full-book', 0));
     on('btn-open-onboarding', 'click', () => openOnboardingDeck(0));
     on('btn-open-search', 'click', () => openSearchPalette());
     if (pathwaysBtnEl) pathwaysBtnEl.addEventListener('click', e => { e.stopPropagation(); togglePathwaysDropdown(); });
@@ -4058,6 +4328,7 @@ ${facets}${dots}</svg>`;
     on('msb-align-v', 'click', () => alignMultiSelected('v'));
     on('msb-distribute', 'click', () => distributeMultiSelected());
     on('msb-clear', 'click', () => clearMultiSelect());
+    on('dock-btn-launch-horizon', 'click', () => { clearSelection(); frameLaunchHorizon(false); });
     on('dock-btn-center', 'click', () => { clearSelection(); fitCamera(false); });
     on('dock-btn-zoom-in', 'click', () => zoomBy(1.15));
     on('dock-btn-zoom-out', 'click', () => zoomBy(0.87));
@@ -4142,7 +4413,8 @@ ${facets}${dots}</svg>`;
     mediaLightboxEl = document.getElementById('media-lightbox');
 
     resize();
-    fitCamera(true);
+    renderStationJumpStrip();
+    frameLaunchHorizon(true);
     renderLensBar();
     renderPathwaysMenu();
     buildAutoPhraseCache();
@@ -4171,7 +4443,10 @@ ${facets}${dots}</svg>`;
     workspaceEl.classList.add('active');
     if (typeof o.showPlanned === 'boolean') setShowPlannedAll(o.showPlanned);
     if (typeof o.showAllRanks === 'boolean') setShowAllRanks(o.showAllRanks);
-    if (!selectedNodeId && !o.focusNodeId && !o.openCardId) fitCamera(Boolean(o.instant));
+    if (!selectedNodeId && !o.focusNodeId && !o.openCardId) {
+      if (o.fullOverview) fitCamera(Boolean(o.instant));
+      else frameLaunchHorizon(Boolean(o.instant));
+    }
     syncNodeVisualClasses();
     setTimeout(measureLabels, 60);
 
