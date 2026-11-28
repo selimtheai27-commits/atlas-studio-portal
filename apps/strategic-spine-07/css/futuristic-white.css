@@ -202,12 +202,22 @@ button, input, textarea, select {
   position: absolute;
   top: 0;
   left: 0;
+  right: auto;
+  direction: rtl;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   white-space: nowrap;
   will-change: transform, opacity, filter;
   pointer-events: none;
+}
+
+.floating-term.term-side-right {
+  flex-direction: row-reverse;
+}
+
+.floating-term.term-side-vertical {
+  gap: 8px;
 }
 
 .term-pin {

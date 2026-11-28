@@ -16,8 +16,8 @@
 
   // إيقاع شاشة المدخل المعتمدة بنقائها الكامل
   const T0 = 0.45;
-  const WAVE_DUR = 3.25;
-  const ITEM_STAGGER = 0.28;
+  const WAVE_DUR = 3.45;
+  const ITEM_STAGGER = 0.22;
   const NUM_WAVES = DATA.waves.length;
   const DISSOLVE_LAST = T0 + NUM_WAVES * WAVE_DUR;
   const CONV_PULL = DISSOLVE_LAST + 0.65;
@@ -52,28 +52,43 @@
     targetMy = (e.clientY / Math.max(1, H) - 0.5) * 2;
   });
 
-  // بناء المصطلحات الطافية لست موجات دون تداخل
+  // بناء المصطلحات الطافية لست موجات موزعة دائرياً ٣٦٠ درجة بالكامل حول البلورة المركزية
   const nodesLayer = document.getElementById('nodes-layer');
   const rng = ENGINE.createRng(3319);
   const items = [];
 
-  const evenDegs = [16, 68, 146, 196, 248, 326];
-  const oddDegs  = [42, 114, 170, 222, 294, 350];
+  // توزيع دائري كامل ومتوازن يحيط بالعقدة من الأعلى واليمين والأسفل واليسار (٣٦٠ درجة) دون تداخل بين الموجات
+  const evenDegs = [270, 330, 30, 90, 150, 210];
+  const oddDegs  = [306, 0, 54, 126, 180, 234];
+
+  function anglesForWave(count, isOddWave) {
+    if (count === 6) return isOddWave ? oddDegs : evenDegs;
+    const startDeg = isOddWave ? 305 : 270;
+    const step = 360 / Math.max(1, count);
+    const out = [];
+    for (let k = 0; k < count; k++) out.push((startDeg + k * step) % 360);
+    return out;
+  }
 
   DATA.waves.forEach((wave, wi) => {
-    const degSet = (wi % 2 === 0) ? evenDegs : oddDegs;
+    const isOdd = wi % 2 === 1;
+    const degSet = anglesForWave(wave.items.length, isOdd);
     wave.items.forEach((it, idx) => {
       const deg = degSet[idx % degSet.length];
       const rad = (deg * Math.PI) / 180;
-      const distTier = (idx % 2 === 0) ? 0.84 : 0.96;
-      const rxFrac = 0.34 * distTier;
+      const cosA = Math.cos(rad);
+      const sinA = Math.sin(rad);
+      const isVerticalPole = Math.abs(cosA) < 0.15;
+      const distTier = isVerticalPole ? 1.04 : (isOdd ? 0.87 : 0.95);
+      const rxFrac = 0.35 * distTier;
       const ryFrac = 0.31 * distTier;
 
-      const fx = 0.50 + Math.cos(rad) * rxFrac;
-      const fy = 0.47 + Math.sin(rad) * ryFrac;
+      const fx = 0.50 + cosA * rxFrac;
+      const fy = 0.48 + sinA * ryFrac;
 
       const el = document.createElement('div');
-      el.className = 'floating-term';
+      const sideCls = cosA > 0.25 ? ' term-side-right' : (Math.abs(cosA) <= 0.25 ? ' term-side-vertical' : ' term-side-left');
+      el.className = 'floating-term' + sideCls;
       el.innerHTML = `<span class="term-pin"></span><span class="term-label">${it.txt}</span>`;
       el.style.opacity = '0';
       nodesLayer.appendChild(el);
@@ -195,7 +210,9 @@
           it.el.style.filter = st.blur > 0.08 ? `blur(${st.blur.toFixed(2)}px)` : 'none';
           it.el.style.transform = `translate3d(${px}px, ${dispY}px, 0) translate(-50%, -50%) scale(${st.scale.toFixed(3)})`;
           if (st.callout) {
-            callouts.push({ x: px, y: dispY, alpha: st.textAlpha });
+            const halfW = (it.el.offsetWidth || 210) * 0.5;
+            const pinX = it.fx > 0.56 ? (px - halfW + 8) : (it.fx < 0.44 ? (px + halfW - 8) : px);
+            callouts.push({ x: pinX, y: dispY, alpha: st.textAlpha });
           }
         }
         if (st.traceAlpha > 0.02) {
@@ -349,7 +366,13 @@
   // دعم الدخول المباشر عبر معاملات الرابط عند الحاجة للفحص أو المشاركة المباشرة
   try {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('mode') === 'network' || params.get('openCard') || params.get('select') || params.get('pathway')) {
+    if (params.get('introSec')) {
+      autoTransitionFrozen = true;
+      mode = 'intro';
+      const s = parseFloat(params.get('introSec')) || 2.4;
+      animTime = s;
+      renderIntro(s, s);
+    } else if (params.get('mode') === 'network' || params.get('openCard') || params.get('select') || params.get('pathway')) {
       document.body.classList.add('no-transitions');
       enterUnifiedWorkspace({
         instant: true,

@@ -558,13 +558,67 @@ body.network-active .minimal-topbar {
   border: 1px solid rgba(15, 118, 110, 0.24);
 }
 
-/* خريطة عائلة المحطة التفاعلية أعلى البطاقة لتوجيه القارئ بلمحة واحدة */
-.dd-family-nav {
-  margin: 4px 0 18px;
-  padding: 11px 14px;
-  border-radius: 16px;
-  background: rgba(248, 250, 252, 0.78);
+/* خريطة عائلة المحطة المنسدلة الهادئة (مغلقة افتراضياً لمنع تشتيت القارئ عند فتح البطاقة) */
+.dd-family-dropdown {
+  margin: 0 0 16px;
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.62);
   border: 1px solid rgba(15, 23, 42, 0.075);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dd-family-dropdown[open] {
+  background: rgba(248, 250, 252, 0.9);
+  border-color: rgba(2, 132, 199, 0.22);
+}
+
+.dd-family-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+  user-select: none;
+}
+
+.dd-family-summary::-webkit-details-marker {
+  display: none;
+}
+
+.dd-family-summary:hover {
+  color: #0f172a;
+}
+
+.dd-fam-sum-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dd-fam-sum-ico {
+  color: #0284c7;
+  font-size: 13px;
+}
+
+.dd-fam-sum-caret {
+  font-size: 10px;
+  color: #64748b;
+  transition: transform 0.2s ease;
+}
+
+.dd-family-dropdown[open] .dd-fam-sum-caret {
+  transform: rotate(180deg);
+}
+
+.dd-family-nav {
+  margin: 0;
+  padding: 10px 13px 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.065);
   display: flex;
   flex-direction: column;
   gap: 7px;

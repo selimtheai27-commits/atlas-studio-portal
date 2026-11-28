@@ -10,8 +10,8 @@
 window.SpineNeuralNetwork = (function () {
   const DATA = window.SPINE_DATA;
   const ENGINE = window.SpineEngine3D;
-  const STORAGE_KEY = 'strategic_spine_network_v07_crystal_v9';
-  const UI_KEY = 'strategic_spine_ui_v07_crystal_v9';
+  const STORAGE_KEY = 'strategic_spine_network_v07_crystal_v10';
+  const UI_KEY = 'strategic_spine_ui_v07_crystal_v10';
   const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ==========================================================================
@@ -392,19 +392,16 @@ ${facets}${dots}</svg>`;
   const SUBNODE_ORBIT_R = 128;
 
   function getSubnodeAngles(count, isCentral) {
-    if (isCentral) {
-      if (count === 1) return [0];
-      if (count === 2) return [-14, -166];
-      if (count === 3) return [-18, -162, 26];
-      if (count === 4) return [-18, -162, 24, 156];
-    }
+    if (count <= 0) return [];
     if (count === 1) return [-90];
-    if (count === 2) return [-36, -144];
-    if (count === 3) return [-32, -148, 16];
-    if (count === 4) return [-36, -144, 18, 162];
-    if (count === 5) return [-30, -90, -150, 18, 162];
+    if (count === 2) return [-90, 90];
+    if (count === 3) return [-90, 30, 150];
+    if (count === 4) return [-45, 45, 135, -135];
+    const start = isCentral ? -60 : -90;
     const arr = [];
-    for (let i = 0; i < count; i++) arr.push(-165 + (190 * i) / Math.max(1, count - 1));
+    for (let i = 0; i < count; i++) {
+      arr.push(start + (360 * i) / count);
+    }
     return arr;
   }
 
@@ -1879,7 +1876,7 @@ ${facets}${dots}</svg>`;
       if (p && p.zone === 'spine') station = p;
     }
 
-    // في حالة بطاقات المراجع والمحاضر: نعرض القرارات والعُقد التي يوثقها هذا المحضر مباشرة
+    // في حالة بطاقات المراجع والمحاضر: نعرض القرارات والعُقد التي يوثقها هذا المحضر في قائمة منسدلة هادئة
     if (!station && node.zone === 'reference') {
       const backed = [];
       links.forEach(lk => {
@@ -1890,14 +1887,20 @@ ${facets}${dots}</svg>`;
       });
       if (!backed.length) return '';
       return `
-        <div class="dd-family-nav">
-          <div class="dd-fam-row">
-            <span class="dd-fam-lbl rf">▣ يوثق القرارات في:</span>
-            <div class="dd-fam-pills">
-              ${backed.map(b => `<button type="button" class="dd-fam-pill" data-inline-node="${escapeHtml(b.id)}">${escapeHtml(displayTitle(b))}</button>`).join('')}
+        <details class="dd-family-dropdown">
+          <summary class="dd-family-summary">
+            <span class="dd-fam-sum-right"><span class="dd-fam-sum-ico">☍</span><span>العُقد والقرارات الموثقة بهذا المرجع (${toAr(backed.length)})</span></span>
+            <span class="dd-fam-sum-caret">▾</span>
+          </summary>
+          <div class="dd-family-nav">
+            <div class="dd-fam-row">
+              <span class="dd-fam-lbl rf">▣ يوثق القرارات في:</span>
+              <div class="dd-fam-pills">
+                ${backed.map(b => `<button type="button" class="dd-fam-pill" data-inline-node="${escapeHtml(b.id)}">${escapeHtml(displayTitle(b))}</button>`).join('')}
+              </div>
             </div>
           </div>
-        </div>`;
+        </details>`;
     }
 
     if (!station) return '';
@@ -1920,17 +1923,24 @@ ${facets}${dots}</svg>`;
     });
 
     const pillFor = n => `<button type="button" class="dd-fam-pill${n.id === node.id ? ' current' : ''}" ${n.id === node.id ? '' : `data-inline-node="${escapeHtml(n.id)}"`}>${escapeHtml(displayTitle(n))}</button>`;
+    const totalRelated = 1 + upper.length + lower.length + refs.length;
 
     return `
-      <div class="dd-family-nav" aria-label="خريطة عائلة المحطة">
-        <div class="dd-fam-row">
-          <span class="dd-fam-lbl sp">◆ المحطة المحورية:</span>
-          <div class="dd-fam-pills">${pillFor(station)}</div>
+      <details class="dd-family-dropdown" aria-label="خريطة عائلة المحطة">
+        <summary class="dd-family-summary">
+          <span class="dd-fam-sum-right"><span class="dd-fam-sum-ico">☍</span><span>خريطة ارتباطات المحطة ومراجعها (${toAr(totalRelated)} عُقد متصلة)</span></span>
+          <span class="dd-fam-sum-caret">▾</span>
+        </summary>
+        <div class="dd-family-nav">
+          <div class="dd-fam-row">
+            <span class="dd-fam-lbl sp">◆ المحطة المحورية:</span>
+            <div class="dd-fam-pills">${pillFor(station)}</div>
+          </div>
+          ${upper.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl st">▲ يغذيها استراتيجياً:</span><div class="dd-fam-pills">${upper.map(pillFor).join('')}</div></div>` : ''}
+          ${lower.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl op">▼ ينفذها تشغيلياً:</span><div class="dd-fam-pills">${lower.map(pillFor).join('')}</div></div>` : ''}
+          ${refs.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl rf">▣ محاضرها ومراجعها:</span><div class="dd-fam-pills">${refs.map(pillFor).join('')}</div></div>` : ''}
         </div>
-        ${upper.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl st">▲ يغذيها استراتيجياً:</span><div class="dd-fam-pills">${upper.map(pillFor).join('')}</div></div>` : ''}
-        ${lower.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl op">▼ ينفذها تشغيلياً:</span><div class="dd-fam-pills">${lower.map(pillFor).join('')}</div></div>` : ''}
-        ${refs.length ? `<div class="dd-fam-row"><span class="dd-fam-lbl rf">▣ محاضرها ومراجعها:</span><div class="dd-fam-pills">${refs.map(pillFor).join('')}</div></div>` : ''}
-      </div>`;
+      </details>`;
   }
 
   function nodeToDeckCard(node, index, total, kickerPrefix) {
@@ -2454,12 +2464,14 @@ ${facets}${dots}</svg>`;
   function renderDrawerRead(node) {
     const atts = node.attachments || [];
     const subs = node.subnodes || [];
-    const summaryParas = String(node.summary || '')
-      .split(/\n+/)
-      .map(s => s.trim())
-      .filter(Boolean)
-      .map(p => `<p class="drawer-summary-text">${renderRichText(p, node.id)}</p>`)
-      .join('');
+    const summaryParas = (node.sections && node.sections.length)
+      ? `${node.lead ? `<p class="drawer-summary-text" style="font-weight:600;color:#0f172a;">${renderRichText(node.lead, node.id)}</p>` : ''}${node.sections.map((sec, idx) => `<div style="margin-top:11px;"><div style="font-size:12.8px;font-weight:800;color:#0f172a;margin-bottom:3px;">${toAr(idx + 1)}. ${escapeHtml(sec.heading || '')}</div><p class="drawer-summary-text" style="margin:0;">${renderRichText(sec.text || '', node.id)}</p></div>`).join('')}`
+      : String(node.summary || '')
+          .split(/\n+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .map(p => `<p class="drawer-summary-text">${renderRichText(p, node.id)}</p>`)
+          .join('');
 
     const backBtn = drawerHistory.length
       ? `<button id="drawer-btn-back" class="drawer-mini-btn" type="button">↩ رجوع</button>`
