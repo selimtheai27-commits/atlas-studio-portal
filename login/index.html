@@ -1,0 +1,424 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>تسجيل الدخول — البوابة القيادية الموحدة</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F3EE;
+      --surface: #FFFFFF;
+      --ink: #0E0E0E;
+      --ink-soft: #4E4942;
+      --ink-muted: #7C756B;
+      --border: #DFDAD0;
+      --accent: #FF441A;
+      --accent-hover: #E0350E;
+      --danger-bg: #FFF1EE;
+      --danger-border: #F5B7AA;
+      --danger-ink: #A6260C;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 68, 26, 0.06), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(14, 14, 14, 0.05), transparent 45%),
+        linear-gradient(to left, rgba(14, 14, 14, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 14, 14, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: var(--ink);
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 40px 36px 34px;
+      box-shadow: 0 24px 60px rgba(14, 14, 14, 0.07), 0 2px 8px rgba(14, 14, 14, 0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 68%, var(--accent) 68%, var(--accent) 100%);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--ink);
+      display: grid;
+      grid-template-columns: repeat(2, 11px);
+      gap: 4px;
+      align-content: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark span {
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      background: var(--bg);
+    }
+
+    .brand-mark span:first-child {
+      background: var(--accent);
+    }
+
+    .brand-mark span:nth-child(3) {
+      opacity: 0.35;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(255, 68, 26, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: "Readex Pro", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      margin-bottom: 26px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #FAF8F5;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .field input.has-toggle {
+      padding-left: 74px;
+    }
+
+    .field input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(14, 14, 14, 0.07);
+    }
+
+    .toggle-pass {
+      position: absolute;
+      left: 10px;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-pass:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .error-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: "Readex Pro", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--accent);
+    }
+
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .security-foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #EFECE6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .dot-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #127A52;
+    }
+
+    .dot-live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #127A52;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-shell">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div>
+        <div class="brand-tag">بوابة وصول مركزية مؤمّنة</div>
+        <h1>البوابة القيادية الموحدة</h1>
+      </div>
+    </div>
+
+    <p class="lead">
+      أدخل بيانات الاعتماد للوصول إلى كافة المواقع والمنصات الحية وسجل الإصدارات المتعاقبة من نقطة تحكم واحدة.
+    </p>
+
+    <div id="error-box" class="error-box" role="alert"></div>
+
+    <form id="login-form" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="username">اسم المستخدم</label>
+        <div class="input-wrap">
+          <input id="username" name="username" type="text" autocomplete="username" required autofocus />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <div class="input-wrap">
+          <input id="password" name="password" class="has-toggle" type="password" autocomplete="current-password" required />
+          <button type="button" id="toggle-pass" class="toggle-pass">إظهار</button>
+        </div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="submit-btn">
+        <span id="submit-label">دخول إلى البوابة</span>
+      </button>
+    </form>
+
+    <div class="security-foot">
+      <span class="dot-live">تحقق سحابي مشفر</span>
+      <span>جميع المسارات محمية عند الحافة</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const AUTH_ENDPOINT = "https://qvmfaaudskpxiacaxbpn.supabase.co/functions/v1/portal-auth";
+      const TOKEN_KEY = "atlas_portal_token";
+      const USER_KEY = "atlas_portal_user";
+
+      const form = document.getElementById("login-form");
+      const userEl = document.getElementById("username");
+      const passEl = document.getElementById("password");
+      const toggleBtn = document.getElementById("toggle-pass");
+      const submitBtn = document.getElementById("submit-btn");
+      const submitLabel = document.getElementById("submit-label");
+      const errorBox = document.getElementById("error-box");
+
+      function resolveSafeNext() {
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get("next");
+        if (next && next.startsWith("/atlas-studio-portal/") && !next.startsWith("//")) {
+          return next;
+        }
+        return "../";
+      }
+
+      (function checkExistingSession() {
+        try {
+          const tok = localStorage.getItem(TOKEN_KEY) || "";
+          const b64 = tok.split(".")[0];
+          if (!b64) return;
+          let pad = b64.replace(/-/g, "+").replace(/_/g, "/");
+          while (pad.length % 4) pad += "=";
+          const bytes = Uint8Array.from(atob(pad), function (c) { return c.charCodeAt(0); });
+          const payload = JSON.parse(new TextDecoder().decode(bytes));
+          if (!payload || typeof payload.exp !== "number" || payload.exp <= Math.floor(Date.now() / 1000)) return;
+          fetch(AUTH_ENDPOINT + "?action=session", {
+            headers: { Authorization: "Bearer " + tok }
+          }).then(function (r) {
+            if (r.ok) window.location.replace(resolveSafeNext());
+          }).catch(function () {});
+        } catch (_) {}
+      })();
+
+      toggleBtn.addEventListener("click", function () {
+        const showing = passEl.type === "text";
+        passEl.type = showing ? "password" : "text";
+        toggleBtn.textContent = showing ? "إظهار" : "إخفاء";
+      });
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add("visible");
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        errorBox.classList.remove("visible");
+
+        const username = userEl.value.trim();
+        const password = passEl.value;
+
+        if (!username || !password) {
+          showError("يرجى إدخال اسم المستخدم وكلمة المرور.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = "جاري التحقق السحابي...";
+
+        try {
+          const res = await fetch(AUTH_ENDPOINT + "?action=login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+          });
+
+          const data = await res.json().catch(function () { return {}; });
+
+          if (res.ok && data.ok && data.token) {
+            try {
+              localStorage.setItem(TOKEN_KEY, data.token);
+              localStorage.setItem(USER_KEY, JSON.stringify({
+                username: data.username,
+                displayName: data.displayName,
+                exp: data.exp
+              }));
+            } catch (_) {}
+            submitLabel.textContent = "تم التحقق — جاري الفتح...";
+            window.location.replace(resolveSafeNext());
+            return;
+          }
+
+          showError(data.message || "اسم المستخدم أو كلمة المرور غير صحيحة.");
+        } catch {
+          showError("تعذر الاتصال بالخادم، يرجى التحقق من الشبكة والمحاولة مجدداً.");
+        } finally {
+          submitBtn.disabled = false;
+          if (submitLabel.textContent === "جاري التحقق السحابي...") {
+            submitLabel.textContent = "دخول إلى البوابة";
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

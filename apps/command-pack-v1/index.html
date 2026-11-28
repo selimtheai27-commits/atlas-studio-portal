@@ -1,0 +1,1423 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حزمة القيادة والتنفيذ المتوازي — العصب الناظم وخريطة الحرية</title>
+  <style>
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('assets/fonts/Tajawal-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('assets/fonts/Tajawal-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('assets/fonts/Tajawal-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-canvas: #f6f8fc;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-card: #ffffff;
+      --ink-main: #0f172a;
+      --ink-body: #334155;
+      --ink-muted: #64748b;
+      --accent-blue: #0284c7;
+      --accent-deep: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-amber: #b45309;
+      --accent-amber-soft: #fef3c7;
+      --accent-emerald: #047857;
+      --accent-emerald-soft: #d1fae5;
+      --accent-rose: #be123c;
+      --accent-rose-soft: #ffe4e6;
+      --border-soft: rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 12px 32px -12px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.03);
+      --shadow-pill: 0 8px 24px -6px rgba(2, 132, 199, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--ink-main);
+      line-height: 1.75;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(30, 64, 175, 0.06) 0%, transparent 40%),
+        linear-gradient(to left, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(246, 248, 252, 0.86);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .brand-sub {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--ink-body);
+    }
+
+    .pill-badge.urgent {
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      border-color: rgba(2, 132, 199, 0.25);
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink-body);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      background: #ffffff;
+      border-color: rgba(2, 132, 199, 0.35);
+      color: var(--ink-main);
+    }
+
+    .tab-btn.active {
+      background: var(--ink-main);
+      color: #ffffff;
+      border-color: var(--ink-main);
+      box-shadow: var(--shadow-pill);
+    }
+
+    .tab-timing {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-timing {
+      background: rgba(255, 255, 255, 0.18);
+      color: #e0f2fe;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 22px auto 64px;
+      padding: 0 24px;
+    }
+
+    .hero-banner {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .hero-banner h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 4px;
+    }
+
+    .hero-banner p {
+      font-size: 0.95rem;
+      color: var(--ink-body);
+      max-width: 780px;
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-deep);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .action-btn.primary:hover {
+      color: #ffffff;
+      filter: brightness(1.06);
+    }
+
+    .visual-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .v-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .v-card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+    }
+
+    .v-card-tag.amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .v-card-tag.emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .v-card-tag.rose { background: var(--accent-rose-soft); color: var(--accent-rose); }
+
+    .v-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink-main);
+    }
+
+    .v-card p {
+      font-size: 0.87rem;
+      color: var(--ink-body);
+      line-height: 1.65;
+    }
+
+    /* مخطط الاثنتي عشرة مرحلة */
+    .timeline-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .timeline-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-head h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1024px) {
+      .stages-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .stages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stage-node {
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      font-size: 0.8rem;
+    }
+
+    .stage-node.active-now {
+      background: #f0f9ff;
+      border-color: #0284c7;
+      box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.25);
+    }
+
+    .stage-node.beacon {
+      background: #fffbeb;
+      border-color: #d97706;
+      box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.25);
+    }
+
+    .stage-num {
+      font-weight: 800;
+      font-size: 0.74rem;
+      color: var(--accent-deep);
+      margin-bottom: 3px;
+    }
+
+    .stage-node.beacon .stage-num { color: var(--accent-amber); }
+
+    .stage-name {
+      font-weight: 700;
+      color: var(--ink-main);
+      line-height: 1.45;
+    }
+
+    /* مسار المتفاعل وقائمة الفحص */
+    .flow-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .flow-step {
+      flex: 1 1 170px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .flow-step strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--accent-deep);
+      margin-bottom: 4px;
+    }
+
+    .flow-step span {
+      font-size: 0.82rem;
+      color: var(--ink-body);
+    }
+
+    .checklist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #f8fafc;
+      border-color: var(--border-soft);
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* جسم الوثيقة الكاملة المقروءة */
+    .doc-paper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 32px 38px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 720px) {
+      .doc-paper { padding: 22px 18px; }
+    }
+
+    .doc-paper h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent-soft);
+      margin-bottom: 14px;
+    }
+
+    .doc-paper h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--accent-deep);
+      margin: 26px 0 10px;
+    }
+
+    .doc-paper h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin: 18px 0 8px;
+    }
+
+    .doc-paper h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent-deep);
+      margin: 14px 0 6px;
+    }
+
+    .doc-paper p {
+      font-size: 0.96rem;
+      color: var(--ink-body);
+      margin-bottom: 10px;
+    }
+
+    .doc-paper ul, .doc-paper ol {
+      padding-right: 22px;
+      margin: 8px 0 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .doc-paper li {
+      font-size: 0.94rem;
+      color: var(--ink-body);
+    }
+
+    .doc-paper blockquote {
+      background: #f0f9ff;
+      border-right: 4px solid var(--accent-blue);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin: 14px 0;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .doc-paper table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 0.88rem;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .doc-paper th {
+      background: var(--ink-main);
+      color: #ffffff;
+      font-weight: 700;
+      text-align: right;
+      padding: 11px 14px;
+    }
+
+    .doc-paper td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--ink-body);
+      vertical-align: top;
+    }
+
+    .doc-paper tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .doc-paper pre {
+      direction: ltr;
+      text-align: left;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: var(--ink-main);
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      .topbar, .actions-row, .visual-deck, .timeline-box, .flow-strip, .checklist-card, .toast {
+        display: none !important;
+      }
+      body { background: #ffffff; }
+      .doc-paper { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand-title-wrap">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <div class="brand-title">مركز القيادة والتنفيذ المتوازي — العصب الناظم وخريطة الحرية</div>
+            <div class="brand-sub">حزمة العمل المرتبة زمنياً: لقاء المبرمج الليلة، حزمة الفريق غداً، وخطة إدارة الإطلاق</div>
+          </div>
+        </div>
+        <div class="status-strip">
+          <span class="pill-badge urgent">الليلة ١٨ نوفمبر: لقاء المبرمج</span>
+          <span class="pill-badge">غداً ١٩ نوفمبر: تسليم حزمة الفريق</span>
+          <span class="pill-badge">٢٤ نوفمبر: جاهزية التشغيل</span>
+          <span class="pill-badge">١ ديسمبر: الإطلاق العام</span>
+        </div>
+      </div>
+
+      <nav class="tabs-bar" id="tabs-bar" aria-label="أقسام حزمة القيادة"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner" id="hero-banner"></section>
+    <section id="visual-area"></section>
+    <article class="doc-paper" id="doc-paper"></article>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DOCS = [
+      {
+        id: 'dev',
+        tabLabel: '١. لقاء المبرمج',
+        timing: 'الليلة ١٨ نوفمبر',
+        title: 'خطة لقاء المبرمج الليلة والمهام الفورية',
+        subtitle: 'فصل «المحرك البرمجي الثابت» عن «المحتوى الاستراتيجي المتغير» لتسليم النسخة التشغيلية يوم ٢٤ نوفمبر دون أي هدم مستقبلي.',
+        docxFile: 'pack-file-01.docx',
+        cards: [
+          { tag: 'التعديل الأول', tagClass: '', title: 'إلغاء تحويلة التليجرام نهائياً', text: 'إزالة صندوق تنبيه التليجرام والانتقال فورياً من نافذة تأكيد التسجيل إلى بوابة المهمات داخل الحساب الرمزي نفسه.' },
+          { tag: 'التعديل الثاني', tagClass: '', title: 'تفعيل نافذة دخول الحساب + مسح الأثر', text: 'إضافة زر دخول المتفاعل بالمعرف وكلمة المرور في الشريط العلوي مع زر إغلاق الجلسة الفوري لحماية الهاتف.' },
+          { tag: 'التعديل الثالث', tagClass: 'amber', title: 'محرك المهمات والتقييم الذكي بالخادم', text: 'عزل مفتاح الذكاء الاصطناعي داخل دالة خادمية محمية ومنع تعديل النقاط والمستويات من متصفح الزائر.' },
+          { tag: 'التعديل الرابع', tagClass: 'emerald', title: 'تفعيل لوحة الإدارة والرصد المزدوج', text: 'إضافة وإيقاف المهمات من لوحة الإدارة بلا مبرمج، وفصل عداد المسجلين العام عن الفاعلين المنجزين.' }
+        ],
+        md: `# الخطة التنفيذية الفورية للقاء المبرمج الليلة: تعديلات منصة خريطة الحرية وتسليم ٢٤ نوفمبر
+**الإطار الهندسي الحاكم: فصل «المحرك البرمجي الثابت» عن «المحتوى الاستراتيجي المتغير» لضمان الانطلاق الليلة دون أي هدم مستقبلي**
+
+---
+
+## أولاً: هدف لقاء الليلة ومبدأ العمل المتوازي
+
+ينعقد هذا اللقاء لتسليم فريق البرمجة حزمة التعديلات المطلوبة فورياً حتى تكون النسخة التشغيلية الكاملة جاهزةً يوم الرابع والعشرين من نوفمبر لبدء أسبوع الاختبار الجاف المغلق قبل النشر للجمهور العام.
+
+يرتكز هذا التكليف على قاعدة هندسية صارمة تحمي وقت الفريق البرمجي من أي إعادة بناء لاحقاً:
+- **يبني المبرمج من الليلة «المحرك البرمجي الثابت المحايد»**؛ أي البنية التفاعلية وقواعد البيانات وبوابة المهمات وآلية التقييم الذكي ولوحة التحكم الإدارية.
+- **يُحقن المحتوى الاستراتيجي (نصوص المهمات المتتابعة ومعايير تقييمها الأسبوعية)** من لوحة الإدارة كمدخلات مرنة تُحدَّث وتُعايَر في أي وقت دون تعديل سطر برمجي واحد.
+
+---
+
+## ثانياً: تشخيص الوضع البرمجي القائم حالياً في منصة الخريطة
+
+استناداً إلى مراجعة النسخة القائمة حالياً في مستودع المنصة:
+
+### ١. الأصول البرمجية الجاهزة التي نُبقيها كما هي دون هدم:
+- واجهة العرض العامة وخريطة المحافظات السبع والعشرين والمراكز والأقسام الموزونة بالتعداد السكاني.
+- نظام تسجيل المشاركين بمعرف رمزي مستعار وكلمة مرور ورمز استرداد سري في قاعدة البيانات السحابية دون طلب رقم هاتف أو بريد إلكتروني.
+- دالة تسجيل الدخول واستعادة كلمة المرور الموجودة بالفعل في طبقة الاتصال بقاعدة البيانات.
+- مستودع غرفة العمليات المعزول عن واجهة الزوار العامة.
+
+### ٢. التعديلات الجوهرية الأربعة المطلوبة من المبرمج ابتداءً من الليلة:
+
+#### التعديل الأول: إلغاء تحويلة التليجرام نهائياً من نافذة ما بعد التسجيل
+- إزالة صندوق التنبيهات الخاص بإعدادات خصوصية التليجرام وزر الانتقال الخارجي من نافذة تأكيد التسجيل.
+- الإبقاء على عرض **«رمز الاسترداد السري الخاص بالمشارك»** بوضوح مع تنبيه واضح بضرورة حفظه لاستعادة الحساب أو مسح الجلسة عند الخطر.
+- تحويل الزر الرئيسي في تلك النافذة إلى زر مباشر بعنوان **«ادخل إلى بوابة مهماتك الأولى الآن»** ينقل المشارك فورياً داخل الصفحة نفسها إلى مساحة حسابه الشخصية دون مغادرة الموقع.
+
+#### التعديل الثاني: تفعيل واجهة «تسجيل الدخول للمشاركين» في الشريط العلوي
+- دالة التحقق من دخول المشارك برمجياً موجودة بالفعل في طبقة الاتصال بقاعدة البيانات، ولكن تنقصها نافذة واجهة في الصفحة العامة.
+- يُضاف زر واضح بعنوان **«دخول حسابي»** في الشريط العلوي وبجوار أزرار التسجيل، يفتح نافذة مبسطة لإدخال المعرف الرمزي وكلمة المرور للعودة السريعة إلى بوابة المهمات متى شاء العضو على مدار الأسابيع التالية.
+- يُضاف في صفحة الحساب الشخصي زر طوارئ باسم **«إغلاق الجلسة ومسح الأثر المحلي»** لمسح حالة المتصفح في لحظة واحدة عند التفتيش العشوائي، على أن يعود العضو لاحقاً بمعرفه أو برمز الاسترداد.
+
+#### التعديل الثالث: بناء «محرك المهمات المصغرة الديناميكي» والتقييم الذكي المعزول خادمياً
+- داخل لوحة المتفاعل الشخصية، يُعرض للمشارك فور دخوله:
+  - بطاقة مؤشر المستوى الحالي *(المستوى الأول، الثاني، الثالث...)* وشريط تقدمه ونقاط التزامه.
+  - بطاقة **«المهمة المتاحة لك الآن»** وتُجلب ديناميكياً من جدول المهمات وفق مستوى المشارك ومحافظته والنافذة الزمنية النشطة.
+  - نموذج إرسال الإنجاز المرن الذي يدعم ثلاثة أنماط حسب نوع المهمة: **اختيار من متعدد**، أو **إجابة نصية وصفية قصيرة**، أو **زر توثيق حضور متزامن في نافذة زمنية محددة**.
+  - صندوق **التغذية الراجعة الفورية** الذي يظهر للمشارك رد التقييم وتأكيد قبول المهمة أو توجيه تحسينها وترقيته فورياً إلى الخطوة التالية.
+- **شرط أمني غير قابل للتفاوض:** يجب حفظ مفتاح الربط مع نموذج الذكاء الاصطناعي المقيِّم للإجابات حصراً داخل **دالة خادمية خلفية معزولة**، ويُحظر كلياً وضع أي مفتاح لنموذج الذكاء الاصطناعي في كود المتصفح العام. كما يجب تنفيذ حساب النقاط وترقية المستوى عبر **دالة محمية داخل قاعدة البيانات** وليس بتحديث مباشر من متصفح المستخدم.
+
+#### التعديل الرابع: تحويل «غرفة العمليات المعزولة (بوابة الإدارة)» إلى لوحة تشغيل حقيقية
+- **قسم إدارة قوالب المهمات (صناعة وتحديث المهمات بلا مطوّر):**
+  - نموذج لإضافة أي مهمة جديدة أو تعديلها أو تفعيلها وإيقافها فوراً، ويشمل: العنوان، الوصف الموجز للمشارك، نوع الإدخال المطلوب، المستوى المطلوب لظهورها، المحافظة المستهدفة أو عموم الجمهورية، وقت الفتح والإغلاق، ونص **موجه التقييم الخاص بالذكاء الاصطناعي** وشروط القبول.
+- **قسم الرصد المزدوج المضاد للتزييف:**
+  - فصل الإحصاءات في غرفة العمليات إلى مؤشرين واضحين لكل محافظة ومركز: **«عداد المسجلين العام»** في مقابل **«عداد الفاعلين الموثقين الذين أنجزوا المهمات»**، لتمييز الحشد الحقيقي الصادق عن أي إغراق آلي أو تسجيلات وهمية عابرة.
+
+---
+
+## ثالثاً: الجدول الزمني الإلزامي لتسليمات المبرمج (١٨ – ٢٤ نوفمبر)
+
+| الفترة الزمنية | حزمة العمل المطلوبة من المبرمج | مخرج التسليم القابل للفحص |
+| :--- | :--- | :--- |
+| **الأربعاء ١٩ – الخميس ٢٠ نوفمبر** | إلغاء مسار التليجرام + تفعيل نافذة تسجيل الدخول ومسح الجلسة + تطبيق تعديلات جداول المهمات والإنجازات في قاعدة البيانات مع صلاحيات الأمان. | نسخة محدثة تقبل التسجيل والدخول الفوري وتقرأ المهمات من قاعدة البيانات. |
+| **الجمعة ٢١ – السبت ٢٢ نوفمبر** | بناء واجهة «بوابة المهمات المصغرة» داخل حساب المتفاعل + برمجة الدالة الخادمية الخلفية للتقييم التلقائي بالذكاء الاصطناعي وتحديث النقاط والمستوى آلياً. | إمكانية إكمال مهمة تجريبية والحصول على رد ذكي فوري وترقية تلقائية للمستوى التالي. |
+| **الأحد ٢٣ – الاثنين ٢٤ نوفمبر** | تفعيل لوحة إدارة المهمات والرصد المزدوج في البوابة الإدارية المعزولة + ضبط الحماية ضد الإغراق الآلي + مراجعة النطاقات البديلة وتسليم نسخة الاختبار الجاف. | نسخة متكاملة جاهزة للتشغيل الفعلي تبدأ فيها التجربة المعملية الجافة من يوم ٢٥ نوفمبر. |
+
+---
+
+## رابعاً: خمس نقاط حاسمة تراجعها كمدير مشروع مع المبرمج في جلسة الليلة
+
+١. **صلاحيات الجداول وإغلاق الاستعلام المكشوف:** التأكد من أن سياسات قاعدة البيانات تمنع أي شخص يفحص كود المتصفح من قراءة جدول المشاركين أو سحب قوائم المعرفات المستعارة أو قائمة المهمات الموجهة لغير مستواه؛ فالوصول للبيانات يتم حصراً عبر دوال خادمية محددة الغرض.
+٢. **صد الإغراق الآلي وتضخيم العدادات:** وضع حد أقصى لمعدل طلبات التسجيل وإرسال المهمات المتكررة خلال فترة قصيرة، وربط الإحصاء الأهم داخلياً بإنجاز المهمات لا بمجرد إنشاء حساب جديد.
+٣. **التطهير الصارم للمدخلات وعدم جمع أثر تقني:** التأكد من عدم تخزين أي بيانات تحديد موقع دقيق من المتصفح، وعدم طلب أي بريد أو هاتف، وتطهير مدخلات النصوص قبل تمريرها لنموذج التقييم الذكي لمنع محاولات حقن الأوامر في الذكاء الاصطناعي.
+٤. **جاهزية النطاقات البديلة ومقاومة الحجب:** الاتفاق منذ الليلة على آلية النشر السريع على أكثر من مسار أو نطاق احتياطي مع التحديث الآلي لقواعد البيانات الموحدة في حالة تعرض النطاق الأساسي للحجب.
+٥. **إيقاع المتابعة اليومي (١٥ دقيقة فقط):** الاتفاق الليلة على مراجعة سريعة عند الثامنة مساء كل يوم لفحص مخرجات الدفعة المطلوبة في ذلك اليوم، دون انتظار تراكم الأخطاء ليوم ٢٤ نوفمبر.
+
+---
+
+## خامساً: ملحق تقني للمبرمج — مقترح توسيع قاعدة البيانات السحابية
+
+\`\`\`sql
+-- ١. ترقية جدول المشاركين لدعم مستويات المهمات المصغرة ومؤشر الفاعلية
+alter table public.participants
+  add column if not exists current_level integer not null default 1,
+  add column if not exists readiness_points integer not null default 0,
+  add column if not exists verified_tasks_count integer not null default 0,
+  add column if not exists last_active_at timestamptz not null default now();
+
+-- ٢. جدول قوالب المهمات المصغرة القابل للتحديث الفوري من لوحة الإدارة دون تعديل الكود
+create table if not exists public.micro_missions (
+  id uuid primary key default gen_random_uuid(),
+  mission_code text unique not null,
+  title_ar text not null,
+  description_ar text not null,
+  target_level integer not null default 1,
+  week_number integer not null default 1,
+  governorate_id text references public.governorates(id),
+  input_type text not null check (input_type in ('choice', 'short_text', 'sync_pulse')),
+  options_json jsonb default '[]'::jsonb,
+  ai_evaluator_prompt text not null,
+  points_reward integer not null default 10,
+  window_start timestamptz,
+  window_end timestamptz,
+  is_active boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+-- ٣. جدول تسليمات المهمات وتقييمها الآلي بالذكاء الاصطناعي
+create table if not exists public.mission_submissions (
+  id uuid primary key default gen_random_uuid(),
+  participant_id uuid not null references public.participants(id) on delete cascade,
+  mission_id uuid not null references public.micro_missions(id) on delete cascade,
+  submission_payload jsonb not null,
+  ai_score integer not null default 0,
+  ai_status text not null check (ai_status in ('pending', 'approved', 'retry_needed', 'flagged_spam')),
+  ai_feedback_ar text,
+  evaluated_at timestamptz,
+  created_at timestamptz not null default now(),
+  unique (participant_id, mission_id)
+);
+
+-- ٤. تفعيل أمان الصفوف ومنع أي قراءة مباشرة للجداول الحساسة من المتصفح العام
+alter table public.micro_missions enable row level security;
+alter table public.mission_submissions enable row level security;
+\`\`\``
+      },
+      {
+        id: 'strategy',
+        tabLabel: '٢. الورقة الاستراتيجية',
+        timing: 'للفريق غداً',
+        title: 'العصب الناظم، المنهجية، والمراحل الاثنتا عشرة',
+        subtitle: 'الرؤية المرجعية الجامعة لتوحيد الصف، وبرهان عجز المسار المنفرد وتزمين الفعل الملهم، وآلية استكمال العصب أثناء التنفيذ.',
+        docxFile: 'pack-file-03.docx',
+        showStages: true,
+        cards: [
+          { tag: 'العصب الناظم', tagClass: '', title: 'التأسيس لمرة واحدة بلا بناء أعمى', text: 'كل أداة تفرض على الناس عقيدة ومستوى مخاطرة؛ لذا يحسم العصب قواعد اللعبة قبل تفصيل الأدوات.' },
+          { tag: 'التقطير الفوري', tagClass: 'emerald', title: 'ثلاثة فلاتر لكل فكرة معرفية', text: 'أثر هندسي حقيقي + عمل بأقل كادر وبلا متابعة فردية واحد لواحد + صمود أمام الضربة المضادة.' },
+          { tag: 'تزمين الفعل الملهم', tagClass: 'amber', title: 'صون الشرارة بوضعها في المرحلة الثامنة', text: 'لا إلغاء للفعل الملهم، بل بناء حاضنة التلقف أولاً في المراحل ١ إلى ٧ كي لا يتبدد الإلهام كطوفان الأقصى.' },
+          { tag: 'الاستكمال الحي', tagClass: '', title: 'الكتابة الكاملة مواكبة للتنفيذ الفعلي', text: 'استثمار نبض المستويين ١ و٢ لتغذية وإنضاج تفصيلات المراحل ٣ إلى ١٢ واقعياً أولاً بأول.' }
+        ],
+        md: `# الورقة الاستراتيجية الجامعة: تصور «العصب الناظم»، منهجيته، المراحل الاثنتا عشرة، وخريطة الاستكمال المواكب للتنفيذ
+**وثيقة المرجعية الكلية المشتركة لتوحيد الرؤية الاستراتيجية داخل دائرة العمل**
+
+---
+
+## أولاً: ما هو «العصب الناظم»؟ (تعريف موجز وحاكم)
+
+**«العصب الناظم»** هو العقل المرجعي والمصفاة الهندسية الواحدة التي تضبط إيقاع التخطيط والتحرك الميداني من الفكرة الكلية حتى المهمة الميدانية الجزئية؛ لم يُبنَ ليكون بحثاً نظرياً معلقاً، بل ليمنع خطيئة **«بناء الأدوات والمشاريع في الفراغ»**.
+
+تقوم وظيفته الجوهرية على حقيقة أمنية وسلوكية قاطعة: في بيئة الصراع القمعية، لا توجد أداة تواصل محايدة؛ فكل واجهة رقمية، وكل تكليف ميداني، وكل قناة اتصال تفرض على الجمهور عقيدة حركة ومستوى مخاطرة محددين. ومن هنا يقوم العصب الناظم بتحويل السنن الحاكمة والخبرة الميدانية وموازين القوى إلى **محددات تصميم ملزمة** تُفصَّل على مقاسها المشاريع التنفيذية لمرة واحدة محكمة دون الحاجة لإعادة التفكير التأسيسي مع كل أداة جديدة.
+
+---
+
+## ثانياً: منهجية بناء العصب الناظم وضوابطه الهندسية
+
+تستند منهجية بناء العصب الناظم إلى ثلاثة مرتكزات متماسكة تمنع الغرق في التنظير المفتوح وتضمن صمود المخرجات تحت الضغط:
+
+### ١. التتابع الرباعي المنضبط (المراحل التخطيطية الأربع):
+١. **المرحلة الأولى — تأصيل السنن والسياسات الحاكمة:** استقراء المرجعيات الشرعية وميزان المآلات جنباً إلى جنب مع خلاصة النظريات العسكرية والحركية العالمية والتجارب الثورية المقارنة، واستخراج القواعد الصالحة للتطبيق.
+٢. **المرحلة الثانية — تشريح الواقع وموازين القوى:** حساب قوة الخصم وثغراته وتضارب قطاعاته، في مقابل شرائح الشارع وتحدياته النفسية والتنظيمية، ورصد الضربات المضادة المحتملة.
+٣. **المرحلة الثالثة — هندسة المسارات ومؤشرات التحول:** مفاضلة بدائل التحريك وتركيب المزيج المرحلي عبر **«مصفوفة المتغيرات الميدانية الستة»** *(الاتصال، التوقيت، الكتلة، السلوك الأمني، التهديد الموازي، والجغرافيا)* بديلاً عن إضاعة الوقت في كتابة مئات السيناريوهات السردية.
+٤. **المرحلة الرابعة — التجسيد العملياتي والتجربة الجافة:** صياغة «العقيدة الذهنية المحفورة» للعمل الميداني حتى عند انقطاع الشبكة، وإخضاع كل آلية لـ**تجربة معملية جافة وآمنة** قبل التعميم، ثم إسقاط العصب على المشاريع التنفيذية.
+
+### ٢. منهجية «التقطير الفوري المتزامن»:
+لضمان عدم تحول التأصيل إلى قراءة ممتدة بلا نهاية، تمر كل فكرة أو مصدر معرفي فوراً عبر ثلاثة فلاتر قبول صارمة:
+- هل تُنتج **أثراً هندسياً ملموساً** يغيّر شكل المسار أو الأداة؟
+- هل تتوافق مع **القدرة التشغيلية الراهنة** وتلغي عبء الإدارة البشرية الفردية واحد لواحد؟
+- هل **تصمد أمام الضربة المضادة للخصم**؟
+
+---
+
+## ثالثاً: الفرضية المرجعية الأولية للحراك (عقيدة المراحل الاثنتي عشرة)
+
+تنطلق خطتنا المرجعية من مسار تصاعدي متصل يتكون من **اثنتي عشرة مرحلة** مقسمة إلى شطرين متكاملين يسبق أولهما الآخر ويمهّد له:
+
+### الشطر الأول: مرحلة ما قبل ساعة الصفر (البناء، التدرج، الرصد، والفرز)
+١. **حشد شعبي ثوري:** تحويل الكتلة الساخطَة المعزولة رقمياً إلى ثقل جغرافي مرئي يكسر وهم الوحدة.
+٢. **مهمات مصغرة آمنة بمتابعة لصيقة ومباشرة:** نقل المتفاعل فور حشده إلى فعل آمن متدرج يبني عضلة الاستجابة ويدشن علاقة المتابعة الذكية.
+٣. **رفع مستوى المهمات وتحديد الفاعلين:** التدرج عبر نظام مستويات تصاعدي يناسب عقلية الجيل الشاب ويفرز النواة الجادة بالفعل لا بالقول.
+٤. **جمع البيانات المطلوبة لرصد المخاطر وردع التهديدات:** استثمار الفئة المفروزة في بناء بصيرة ميدانية وجغرافية آمنة ترصد نقاط الخطر وتؤسس لبنك الردع.
+٥. **أفعال ذات رمزية ثورية على الأرض:** اختبارات ميدانية خاطفة ومحسوبة تقيس سرعة استجابة الأمن وترسل للشارع إشارة حياة ملموسة.
+٦. **إرسال التطبيق الميداني للتوجيه لآلاف الأشخاص الموثقين جزئياً:** تسليم أداة القيادة والسيطرة الميدانية لطليعة مجربة قبل فتحها للجمهور الواسع.
+
+### الشطر الثاني: ساعة الصفر وما بعدها (الصدمة، كسر الهيبة، الردع العكسي، وحرب المهمات)
+٧. **التوجيه لأفعال متزامنة تعزز صورة كسر هيبة الدولة عبر التطبيق:** تحريك مئات الأهداف المرصودة سلفاً في لحظة واحدة لتشتيت الجهاز العصبي للأجهزة الأمنية.
+٨. **عمل فعل ثوري ضخم يلفت انتباه جميع المواطنين:** منارة الإشعال الكبرى التي تقتحم وعي الملايين في توقيتها الحاسم بعد أن صارت أرضية التلقف جاهزة.
+٩. **رسائل سياسية مباشرة للثورة:** اقتران الصدمة الميدانية ببيان سياسي حاسم يطوّق الشائعات ويمنح الكتلة المترددة بوصلة واضحة.
+١٠. **إطلاق القائمة السوداء لقوات البطش لعزل خطرهم:** توظيف حصاد الرصد لفرض ردع شخصي عكسي يفكك تماسك الأداة القمعية.
+١١. **نشر التطبيق بشكل معلن للجميع وطلب آلاف المهمات الحركية من الثوار:** الانتقال من التظاهر الساكن المنتظر للبطش إلى حرب مهمات سيالة وموزعة تستنزف الخصم.
+١٢. **توجيه وإدارة بالأهداف من خلال الإدارة المؤمنة والمعزولة:** قيادة تحدد الغاية الاستراتيجية وتترك مرونة التكتيك للميدان مدعوماً بعقيدة عمل ذاتية تصمد حتى عند قطع الاتصال.
+
+---
+
+## رابعاً: لماذا يستحيل الاكتفاء بمسار أو استراتيجية واحدة منفردة؟ (نبذة برهانية حاسمة)
+
+تثبت القراءة المقارنة لتجارب التدافع المعاصرة أن الرهان على مسار واحد منفرد — مهما بدا قوياً في ذاته — يقع في سقف عجز هندسي يمنعه من إنجاز التغيير الجذري وحده:
+
+### ١. قصور المسارات الأحادية الثلاثة التقليدية:
+- **مسار الشحن الإعلامي المنفرد:** يرفع السخط الرقمي لكنه لا ينتج أداة حركة، وغالباً ما يتحول مع طول الأمد إلى تنفيس شعوري بديل داخل الشاشات.
+- **مسار النداء العام المركزي في موعد وميدان معلنين:** يمنح الأجهزة الأمنية أثمن ميزتين في المعركة *(تحديد الزمان والمكان سلفاً)*، فيحوّل الميادين إلى مصائد مغلقة قبل وصول الجمهور.
+- **مسار الإدارة البشرية المباشرة (التواصل الفردي واحد لواحد):** يعجز كمياً عن استيعاب مئات الآلاف في مجتمع واسع، ويجعل الشبكة شديدة الهشاشة عند سقوط أو اختراق هاتف واحد.
+
+### ٢. وقفة استراتيجية خاصة: قوة «نموذج الفعل الثوري الملهم» وحتمية تزمينه الصحيح
+يمثل **نموذج الفعل الثوري الملهم** *(إطلاق حدث جريء خاطف وصادم يكسر الهيبة لتحريك الجموع)* ركيزةً أصيلة وقوة دافعة لا غنى عنها في معادلة الحسم؛ غير أن الخبرة الواقعية القريبة تقدم برهاناً لا يقبل الجدل حول **شرط توقيته**:
+- حين وقع حدث **«طوفان الأقصى»** — وهو ذروة الفعل البطولي الملهم في التاريخ المعاصر — اشتعلت قلوب الملايين تعاطفاً وغضباً، ومع ذلك عجزت الأمة والشارع عن الالتحاق به في فعل ميداني منظم؛ لا لعجز في الإلهام نفسه، بل لأن الشرارة سقطت في فراغٍ تنقصه **الفجوات الست الحاكمة**: *(العقلية المتحررة من العجز المتعلم، المخيالية التي ترى خطوتها الأولى الممكنة، العضلة التدريبية المتدرجة، الإحساس بجزء من كل، البنية التجهيزية للرصد والاتصال، والوعاء الاستراتيجي الناظم)*.
+- **الخلاصة الدقيقة:** نحن لا نستغني عن الفعل الثوري الملهم ولا ننتقده، بل نصون قيمته الحقيقية بوضعه في **موضعه الهندسي الصحيح عند المرحلة الثامنة**؛ حيث تسبقه المراحل السبع الأولى لبناء «حاضنة التلقف الجاهزة»، فإذا قدحنا الشرارة عندئذٍ، وقعت فوق وقود مهيأ وشبكة توجيه متصلة تُثمر انتفاضة شاملة بإذن الله.
+
+*(ملاحظة مرجعية: تتوفر دراسة ملحقة موسعة تفكك هذه المسارات والفجوات الست بمشاهدها التفصيلية لمن أراد التعمق فيها).*
+
+---
+
+## خامساً: الهدف الاستراتيجي من تقسيم المراحل بهذا الترتيب التراكمي مبدئياً
+
+لم يُوضع هذا التسلسل الاثنا عشري بدافع الترتيب الشكلي، بل لتحقيق **أربعة أهداف استراتيجية مترابطة**:
+١. **إرساء «عقيدة المزيج الاستراتيجي الهجين»:** أن يعمل الحشد الإعلامي، والتدرج السلوكي، والفرز الاستخباري، والفعل الملهم، والعمل الميداني السيال كمنظومة تروس متكاملة يعالج كل ترس منها ثغرة الترس الآخر.
+٢. **حفظ الكتلة البشرية عبر «قمع الاستيعاب المتصل»:** القاعدة الهندسية الحاكمة أن تكون **كل خطوة تالية جاهزة ومفتوحة لاستلام الجمهور قبل نشر الخطوة التي تسبقها**؛ فلا يدخل المواطن في بوابة الخريطة مثلاً ليجد نفسه أمام فراغ أو غرفة انتظار صامتة تبرد فيها همته، بل ينساب فوراً من التفاعل إلى المهمات الآمنة ثم إلى المستوى الأعلى حتى آخر مرحلة في العصب.
+٣. **كسر التدرج الخطر وبناء الجاهزية الموزونة:** نقل الشاب خطوةً فخطوة من الصفر إلى الفاعلية بأمان دون تعريض الكتلة البكر لصدمة مواجهة غير متكافئة.
+٤. **حوكمة القرار بمؤشرات عبور حقيقية:** لا يُتخذ قرار الانتقال إلى مراحل الكشف أو الاشتباك إلا عندما تُثبت الأرقام الفعلية للمراحل السابقة *(لا مجرد التفاعلات الرقمية العابرة)* بلوغَ الكتلة الصلبة حدها اللازم.
+
+---
+
+## سادساً: منهجية البناء الحي — استكمال التصور الاستراتيجي الكامل أثناء التنفيذ الفعلي
+
+حرصاً على الموازنة الدقيقة بين **سرعة الإنجاز الميداني المطلوب حالياً** وبين **عدم التفريط في إحكام البناء الاستراتيجي الشامل**، يسير العمل وفق الآلية التالية:
+
+١. يمثل هذا الإطار (تأصيل العصب الناظم + المراحل الاثنتا عشرة + التصور الاستراتيجي الحصري للمرحلتين الأولى والثانية المرفق في الوثيقة التالية) **المرجعية الحاكمة المعتمدة للانطلاق المتزن الآن**، بما يمنع أي تضارب أو هدم مستقبلي للبناء البرمجي والميداني.
+٢. بالتوازي المباشر مع التنفيذ الفعلي للمرحلتين الأولى والثانية (منصة الخريطة وبوابة المهمات المصغرة) وبدء قياس استجابة الجمهور الفعلية فيهما، سنستمر مباشرةً في كتابة واستكمال التفصيلات الاستراتيجية والتشغيلية والأمنية للمراحل التالية *(من المرحلة الثالثة وحتى المرحلة الثانية عشرة)*، لتُغذّي مخرجاتُها الواقعية الميدانَ وتُضبط على إيقاع التجربة الحية أولاً بأول حتى يكتمل صرح العصب الناظم كله مكتملاً ومحصّناً على أرض الواقع بإذن الله.`
+      },
+      {
+        id: 'project',
+        tabLabel: '٣. التصور الاستراتيجي للمشروع',
+        timing: 'للفريق غداً (١ + ٢)',
+        title: 'التصور الاستراتيجي الحصري للمستويين الأول والثاني',
+        subtitle: 'الوثيقة الأم التي يبني على أساسها كلٌ من فريق التشغيل وفريق الإعلام والفريق الأمني خططه التنفيذية لإطلاق الخريطة وبوابة المهمات.',
+        docxFile: 'pack-file-05.docx',
+        showFlow: true,
+        cards: [
+          { tag: 'التشغيل', tagClass: '', title: 'ميزان خماسي لكل مهمة مصغرة', text: 'صفر خطر ميداني + قيمة تحترم عقل الشاب + تقييم بالذكاء الاصطناعي + مناعة ضد التزييف + خدمة المراحل التالية.' },
+          { tag: 'الإعلام', tagClass: 'amber', title: 'من الشكوى إلى حرب الأعصاب البصرية', text: 'موجات تنافس متجددة بين المحافظات وتشويق لرحلة الجاهزية دون حرق سقف الساعة الفاصلة.' },
+          { tag: 'الأمان', tagClass: 'rose', title: 'هوية صفرية ومسح أثر فوري', text: 'لا هاتف ولا بريد ولا تيليجرام، وزر مسح جلسة فوري، وفصل مؤشر الفاعلين عن إغراق اللجان.' }
+        ],
+        md: `# الوثيقة التنفيذية الأم: التصور الاستراتيجي لمشروع المستويين الأول والثاني
+**المرجعية المؤسِّسة الحاكمة لبناء التصورات التشغيلية والإعلامية والأمنية لإطلاق «خريطة الحرية» مدمجة بـ«بوابة المهمات المصغرة الآمنة»**
+
+---
+
+## أولاً: نطاق المشروع وموضعه من العصب الناظم
+
+يختص هذا التصور الاستراتيجي حصراً بضبط **المستوى الأول (الحشد الشعبي البصري — مشروع الخريطة التفاعلية)** و**المستوى الثاني (المهمات المصغرة الآمنة بالمتابعة المباشرة)** بوصفهما مرحلةً تأسيسية متلاحمة لا يجوز فصل شطريها عند الطرح للجمهور العام.
+
+إن القفزة التصميمية الحاكمة في هذه النسخة هي **إلغاء الاعتماد على تحويل المسجلين إلى قنوات تيليجرام خارجية ساكنة**، واستبدالها منذ اللحظة الأولى بمسار إلكتروني موحد داخل المنصة نفسها يربط التسجيل الجغرافي الفوري ببوابة مهمات ذكية مؤتمتة تحفظ الزخم وتفرز الفاعلين بأمان تام.
+
+---
+
+## ثانياً: المشكلات الأربع الجذرية التي يعالجها هذا المشروع
+
+١. **معضلة «وهم العزلة الذرية» رغم الغليان الشعبي الواسع:**
+   ملايين المصريين يرفضون الوضع الراهن وشارك مئات الآلاف منهم في حملات الرفض الرقمي، لكن بقاء كل فرد خلف شاشته دون مرآة تفاعلية تُريه حجم الاستعداد الحقيقي في محافظته ومركزه السكني يُبقي في نفسه شعوراً مخدراً بالعزلة ويحول دون أي استعداد نفسي للحركة.
+٢. **معضلة «مقبرة الانتظار الصامت» عقب التفاعل الرقمي الأول:**
+   إذا سجّل المواطن صوته في الخريطة ثم أُحيل إلى قناة صامتة ينتظر فيها أسابيع أو شهوراً موعداً غير معلوم، فإن طاقته الشعورية تتبخر خلال أيام معدودة، ويصعب استنهاضه لاحقاً بذات الكلفة.
+٣. **معضلة «ضمور عضلة الفعل والالتزام» لدى الجمهور الشاب:**
+   الانقطاع الطويل عن الفعل الجماعي والرهبة الأمنية عند الجيل الشاب يجعلان القفز المفاجئ من السكون التام إلى النزول الميداني أمراً متعثراً؛ لذا لا بد من تكييف سلوكي متدرج يبدأ بأفعال بسيطة جداً ومضمونة النجاح تمنح الفرد ثقةً وارتباطاً تصاعدياً.
+٤. **معضلة «عمى الأرقام الصماء ومخاطر التزييف» أمام القيادة:**
+   الأعداد الإجمالية للتصويت الرقمي وحدها لا تكشف مَن هو الفاعل الجاد المستعد لتلقي التوجيه، ولا تمنع تسلل الحسابات الوهمية أو إغراق اللجان الإلكترونية لتضليل القيادة بأرقام مضخمة غير حقيقية.
+
+---
+
+## ثالثاً: الأهداف الاستراتيجية ومؤشرات النجاح المرحلية (أول ٣ أسابيع)
+
+### ١. الهدف التعبوي والنفسي (في المستوى الأول):
+- كسر العزلة البصرية بين المحافظات والمراكز وتحويل الرغبة الصامتة في التغيير إلى **عقد نفسي ضمني بالاستعداد** يخلق حالة ترقب وتنافس وطني متصاعد على الخريطة.
+
+### ٢. الهدف السلوكي والترشيحي (في المستوى الثاني):
+- إبقاء المتفاعل حياً ومتصلاً بالمنصة خلال الأسابيع الثلاثة الأولى عبر انتقال متدرج من **نَقْرَة التصويت** إلى **الالتزام الدوري بمهمات مصغرة آمنة**، وصولاً إلى استخلاص **«نواة أولى مفروزة سلوكياً»** يصح انتقالها لاحقاً للمستويين الثالث والرابع.
+
+### ٣. مؤشرات العبور الاستراتيجية المراقَبة:
+- **معدل التحول الفوري:** نسبة المسجلين في الخريطة الذين ينجزون المهمة الأولى داخل البوابة في الجلسة نفسها.
+- **معدل الاستبقاء الأسبوعي:** نسبة الملتزمين الذين يعودون من تلقاء أنفسهم لتسجيل الدخول وإنجاز مهمات الأسبوع الثاني والثالث.
+- **نسبة الكتلة الحية الموثقة:** الفارق النوعي بين إجمالي المسجلين وبين من اجتازوا التقييم الذكي للمهمات المتتابعة في كل محافظة.
+
+---
+
+## رابعاً: المحددات الحاكمة لبناء «التصور التشغيلي»
+
+على فريق التشغيل والبرمجة الالتزام بالضوابط الهندسية التالية عند وضع الخطة التشغيلية ونصوص المهمات:
+
+### ١. وحدة المسار الإلكتروني المتصل (من النقرة الأولى للمتابعة الذكية):
+- يختار المشارك محافظته ومركزه، وينشئ معرفاً رمزياً وكلمة مرور دون أي رقم هاتف، ويستلم رمز استرداده السري، ثم يدخل فوراً بضغطة واحدة إلى **حسابه الشخصي داخل بوابة المهمات**.
+- تتحقق **«المتابعة اللصيقة والمباشرة»** في نظر المشارك عبر محرك ذكاء اصطناعي معزول خادمياً يمنحه ترحيباً مخصصاً لمركزه وتقييماً وتغذية راجعة فورية وترقيةً مرئية لرتبته، مع تحرير فريق العمل بالكامل من كارثة المتابعة البشرية الفردية واحد لواحد.
+
+### ٢. «الميزان الخماسي الحاكم» لاعتماد أي مهمة مصغرة في أول ٣ أسابيع:
+لا تُدرج أي مهمة في البوابة إلا إذا استوفت هذه المعايير الخمسة جميعاً:
+١. **الأمان الميداني المطلق:** صفر مخاطرة أمنية، ولا تستدعي نزولاً استعراضياً ولا تخلق بصمة متكررة يمكن رصدها في الشارع.
+٢. **احترام عقل الشاب وقيمته:** ذات معنى حقيقي يشعر الشاب أن إنجازه يضيف لبنة لبصيرة الحراك أو جاهزيته الذاتية، وليست مهمات شكلية مملة.
+٣. **القابلية للأتمتة والفرز الذكي:** يستطيع نموذج التقييم الخادمي التمييز بذكاء بين الإجابة الجادة الصادقة وبين الحشو العشوائي أو التخريبي.
+٤. **المناعة ضد التزييف الكمي:** لا تعتمد على نقرة شكلية بل على تفاعل أو انضباط زمني يصعب تقليده آلياً بكميات هائلة.
+٥. **الاتصال العضوي بالمراحل التالية:** تغذّي كل مهمة رصيداً يحتاجه المستوى الثالث والرابع *(كاستكمال الاستقراء العام، أو غرس القواعد الذهنية المسبقة للعمل بأمان، أو قياس سرعة الاستجابة الزمنية المتزامنة)*.
+
+### ٣. السلم التدرجي التصوري لأول ثلاثة أسابيع تشغيلية:
+- **الأسبوع الأول — التثبيت والارتباط والحشد الآمن:** مهمة سريعة فورية لحظة التسجيل لترسيخ الصلة الذهنية بالمنصة وفحص الجدية الأولية، يعقبها تكليف حشد آمن يرفع عداد المحافظة دون ربط هويات شخصية.
+- **الأسبوع الثاني — غرس العقيدة التكتيكية والبصيرة العامة:** مهمات معرفية وبصرية بريئة تماماً تتعلق بالوعي الميداني الذاتي وسلوكيات الأمان في البيئة المعيشية اليومية، وتقيس دقة الملاحظة والاستيعاب عبر الذكاء الاصطناعي.
+- **الأسبوع الثالث — بروفة الانضباط الزمني المتزامن:** مهمة موقوتة تفتح في نافذة زمنية محددة لقياس سرعة وصول التوجيه واستجابة القاعدة المسجلة في المحافظات عند إعطاء إشارة واحدة.
+
+---
+
+## خامساً: المحددات الحاكمة لبناء «التصور الإعلامي»
+
+على فريق الإعلام مواءمة حملاته ورسائله مع الضوابط الاستراتيجية الآتية:
+
+١. **نقل النبرة من «الشكوى والعجز» إلى «هندسة القوة وحرب الأعصاب»:** إبراز الخريطة كساحة قياس للوزن الشعبي الحقيقي في المحافظات وكصورة بصرية متصاعدة تربك الخصم وتكسر عزلة المواطن.
+٢. **التسويق بالموجات الجغرافية لا بالصوت الرتيب:** تجديد الزخم الإعلامي على مدار فترة الحشد عبر حملات مخصصة لقطاعات ومحافظات متعاقبة لمنع برود الجمهور وتكرار الخطاب.
+٣. **صناعة الترقب حول «مسار التقدم الشخصي» دون حرق الأوراق الأمنية:** تشويق الجمهور بأن التسجيل في الخريطة ليس نهاية المشاركة بل بداية رحلة ارتقاء آمنة تبني الجاهزية الفعلية لليوم الفاصل، مع التكتم الكامل على تفاصيل المستويات المتقدمة.
+٤. **ضبط سقف التوقعات:** الامتناع التام عن إطلاق وعود زمنية متعجلة أو إعلان مواعيد مواجهة قبل اكتمال مؤشرات الجاهزية الفعلية في المستويين الأول والثاني.
+
+---
+
+## سادساً: المحددات الحاكمة لبناء «التصور الأمني»
+
+على الفريقين الأمني والتقني التحصين المسبق ضد الضربات الأربع الحتمية من الخصم منذ اليوم الأول:
+
+١. **ضمان صفرية الهوية والخصوصية التقنية:** منع طلب أي رقم هاتف أو بريد إلكتروني أو صلاحية موقع جغرافي دقيق من المتصفح، مع عزل خوادم التفاعل وعدم ربط التفاعلات الفردية بهويات حقيقية.
+٢. **تحصين الهاتف أمام التفتيش العشوائي في الشارع:** تشغيل البوابة بالكامل كصفحة متصفح نظيفة دون الحاجة لتثبيت تطبيق ظاهر على الهاتف، مع توفير زر خروج ومسح جلسة فوري يعيد الحساب لاحقاً بكلمة المرور أو رمز الاسترداد فقط.
+٣. **الدرع المضاد لحملة التزييف والإغراق باللجان الإلكترونية:** فصل المؤشر المعلن لرفع المعنويات عن المؤشر الاستراتيجي الداخلي الذي لا يعتدّ إلا بالفاعلين المجتازين لاختبارات الفرز الذكي، مع وضع ضوابط سرعة وتدرج في احتساب الإنجازات.
+٤. **تحريم المخاطرة الميدانية المبكرة:** التأكد التام أمنياً في خطة المهمات الأولى من خلو أي تكليف من التجمهر المبكر أو علامات التعريف الموحدة في الشارع التي قد تمنح الأجهزة الأمنية صيداً سهلاً في مرحلة البناء.`
+      },
+      {
+        id: 'ops',
+        tabLabel: '٤. خطة إدارتك للمشروع',
+        timing: 'خارطة القيادة',
+        title: 'خطة إدارة وتشغيل تنفيذ الموقع بالكامل',
+        subtitle: 'بوصلتك الإدارية الهادئة لإدارة المسارات الأربعة من ليلة ١٨ نوفمبر، مروراً بتسليم ٢٤ نوفمبر وأسبوع التجربة الجافة، حتى الإطلاق العام في ١ ديسمبر.',
+        docxFile: 'pack-file-07.docx',
+        showChecklist: true,
+        cards: [
+          { tag: '١٨–١٩ نوفمبر', tagClass: '', title: 'إطلاق المسار البرمجي + توحيد الفريق', text: 'المبرمج يبدأ المحرك الثابت الليلة، والفريق يستلم المرجعية غداً لتفصيل خطط الإعلام والأمان.' },
+          { tag: '٢٠–٢٣ نوفمبر', tagClass: 'emerald', title: 'طبخ المهمات بالتوازي مع البرمجة', text: 'إعداد نصوص مهمات أول ٣ أسابيع وموجهات الذكاء الاصطناعي بهدوء مع ربع ساعة متابعة يومية للمبرمج.' },
+          { tag: '٢٤–٣٠ نوفمبر', tagClass: 'amber', title: 'التسليم الأولي + أسبوع التجربة الجافة', text: 'اختبار مغلق على ١٠–٢٠ فرداً، وفحص التزييف والحجب ومسح الأثر قبل ضغطة النشر العام.' },
+          { tag: '١ ديسمبر', tagClass: '', title: 'الإطلاق العام وإيقاع المتابعة الهادئ', text: 'تغذية الموجات الجغرافية وقراءة مؤشرات الفرز كل ٤٨ ساعة مع استكمال المراحل ٣ إلى ١٢.' }
+        ],
+        md: `# خطة إدارة وتشغيل تنفيذ الموقع بالكامل (دليل مدير المشروع)
+**خارطة القيادة من ليلة ١٨ نوفمبر إلى يوم الإطلاق العام وأول ثلاثة أسابيع تشغيل — بتوازن هادئ ومحكوم**
+
+---
+
+## أولاً: تموضعك القيادي وإدارة المسارات الأربعة بالتوازي
+
+بصفتك مديراً للمشروع بالكامل *(الاستراتيجي والتشغيلي والتقني)*، فإن مفتاح عدم التشتت طوال الأسبوعين القادمين هو أن **تُفوّض التنفيذ الصامت على المسارات الأربعة ولا تغرق أنت في التفاصيل المبعثرة**، بل تمسك بمفاصل القرار والمراجعة الآتية:
+
+| المسار | الجهة المنفذة تحت إدارتك | حدود دورك المباشر كمدير للمشروع |
+| :--- | :--- | :--- |
+| **١. المسار البرمجي والتقني** | المبرمج وفريق التطوير | تسليم خطة المحرك الثابت الليلة + متابعة يومية مركزة لمدة ربع ساعة + حسم ضوابط الأمان ومؤشرات الإغلاق. |
+| **٢. المسار الاستراتيجي والمهمات** | وحدتك الاستراتيجية | تثبيت الورقتين الاستراتيجيتين غداً + طبخ نصوص وموجهات مهمات أول ٣ أسابيع بهدوء بين ٢٠ و٢٣ نوفمبر + استكمال العصب الناظم بالتوازي. |
+| **٣. المسار الأمني والتجربة الجافة** | الفريق الأمني والتشغيلي | إدارة أسبوع الاختبار المغلق (٢٥ إلى ٣٠ نوفمبر) وإصدار شهادة الصلاحية قبل أي نشر للجمهور. |
+| **٤. المسار الإعلامي والحشد** | الفريق الإعلامي | مراجعة الخطاب التمهيدي والموجات الجغرافية على ضوء «التصور الاستراتيجي للمشروع» لضمان انضباط الرسالة وعدم حرق السقف. |
+
+---
+
+## ثانياً: الجدول الزمني المرحلي لإدارة التنفيذ (١٨ نوفمبر – ١ ديسمبر)
+
+### المحطة الأولى: ليلة ١٨ نوفمبر وغداً ١٩ نوفمبر (تثبيت المرجعية وإطلاق البرمجة)
+- **الليلة (لقاء المبرمج):** اعتماد وثيقة لقاء المبرمج لتشغيل المسار البرمجي فوراً على «المحرك الثابت»، والاتفاق على تسليمات الأيام القادمة وساعة المتابعة اليومية.
+- **غداً (إرسال الحزمة الاستراتيجية للفريق):** تسليم «الورقة الاستراتيجية الجامعة» و«التصور الاستراتيجي لمشروع المستويين الأول والثاني» لدائرة العمل الضيقة؛ وبذلك يستلم كل مسار بوصلته المعتمدة دون جدال، ويبدأ الفريق الإعلامي والأمني بناء خطتيهما على أساسها.
+
+### المحطة الثانية: ٢٠ إلى ٢٣ نوفمبر (التصنيع الهادئ بالتوازي مع البرمجة)
+- **على خط البرمجة:** يبني المبرمج إلغاء التليجرام ونافذة الدخول ومحرك المهمات والدالة الخادمية للذكاء الاصطناعي ولوحة الإدارة، وتراقب أنت عبر فحص حي يومي أربع مرات فقط في جدول التسليم.
+- **على خط وحدتك:** بينما يكتب المبرمج الكود الثابت، تعدّ وتُنقح أنت بهدوء تام **حزمة المهمات الخمس لأول ٣ أسابيع** (بأسلوب التقطير السريع ووفق الميزان الخماسي للمهمات) وتجهز نصوص موجهات التقييم الذكي لكل مهمة.
+
+### المحطة الثالثة: ٢٤ نوفمبر (محطة التسليم التشغيلي الأولي)
+- استلام النسخة الشغالة من المبرمج على بيئة التشغيل الكاملة.
+- إدخال قوالب مهمات الأسابيع الثلاثة الأولى بنفسك عبر لوحة الإدارة المعزولة دون تعديل الكود، والتأكد من عمل المحرك الذكي ولوحة الرصد المزدوج.
+
+### المحطة الرابعة: ٢٥ إلى ٣٠ نوفمبر (الأسبوع الذهبي للـ «التجربة المعملية الجافة» قبل النشر)
+قبل فتح الموقع للجمهور بسبعة أيام، لا يُطلق للعلن مباشرةً، بل يخضع خلال هذه الأيام السبعة لـ**أربع تجارب جافة إلزامية**:
+١. **تجربة رحلة المشارك على دائرة اختبار مغلقة (١٠ إلى ٢٠ شخصاً من أعمار وخلفيات متباينة):** قياس سلاسة التسجيل والدخول وفهم المهمات الأولى ودقة ومقنعِيّة ردود الذكاء الاصطناعي، ورصد موضع التعثر البشري ومعالجته فوراً.
+٢. **اختبار التزييف والإغراق (فريق أحمر مصغّر):** محاولة كسر المنصة بإدخال عشرات الحسابات الوهمية المتتابعة ومحاولة استنطاق مفتاح التقييم الذكي أو حقن أوامر خبيثة؛ للتأكد من مناعة الحماية في قاعدة البيانات.
+٣. **اختبار الأمان الميداني والهاتف:** مراجعة المظهر العام على الهاتف وتجربة زر «إغلاق الجلسة ومسح الأثر» والتأكد من استعادة الحساب بسلاسة عبر رمز الاسترداد.
+٤. **اختبار الجاهزية للحجب والنطاقات البديلة:** فحص سرعة التحول لنطاق احتياطي وتزامن قاعدة البيانات تحت الضغط.
+
+### المحطة الخامسة: ١ ديسمبر وما بعده (الإطلاق العام وإيقاع الإدارة الأسبوعي)
+- إطلاق الحملة على الجمهور وفق خطة الموجات الجغرافية المتدرجة.
+- التحول إلى **إيقاع إداري أسبوعي هادئ** يقوم على متابعة ثلاثة أرقام فقط كل ٤٨ ساعة *(نسبة إتمام المهمة الأولى بعد التسجيل، معدل العودة في الأسبوع التالي، وتوزيع النواة الفاعلة جغرافياً)*، مع البدء التدريجي في بناء وتغذية **المستوى الثالث والرابع من العصب الناظم** انطلاقاً من حقائق الميدان لا من الافتراضات النظريّة.
+
+---
+
+## ثالثاً: قائمة الفحص النهائي قبل إعطاء قرار الإطلاق للجمهور يوم ١ ديسمبر
+
+لا يُسمح بضغطة النشر العام إلا بعد وضع علامة الإنجاز أمام البنود الثمانية التالية:
+
+- ☐ اختفت تحويلة التليجرام نهائياً، وصار المسار المتصل يفتح بوابة المهمات داخل الحساب نفسه فور التسجيل.
+- ☐ نافذة «تسجيل الدخول للمشاركين» وزر «مسح الجلسة» يعملان بسلاسة كاملة على الهاتف والحاسوب.
+- ☐ دالة التقييم بالذكاء الاصطناعي معزولة خادمياً بالكامل ولا يظهر أي مفتاح سري في كود المتصفح.
+- ☐ لوحة الإدارة المعزولة تتيح إضافة وتعديل وتفعيل المهمات وتعرض فصل «المسجلين العامين» عن «الفاعلين المنجزين».
+- ☐ مهمات الأسابيع الثلاثة الأولى معتمدة أمنياً واستراتيجياً ومجتازة للميزان الخماسي.
+- ☐ نُفذت التجربة المعملية الجافة على عينة لا تقل عن عشرة أفراد وعُولجت ملاحظاتها تماماً.
+- ☐ مُحكَمَةٌ سياساتُ الأمان وحدود معدل الطلبات لمنع سحب المعرفات أو الإغراق الوهمي.
+- ☐ جاهزٌ على الأقل نطاقان احتياطيان مربوطان بالبيئة السحابية تحسباً لأي حجب سريع.`
+      },
+      {
+        id: 'appendix',
+        tabLabel: '٥. الملحق: الفجوات الست',
+        timing: 'دراسة موسعة',
+        title: 'الملحق التفصيلي: المسارات الثورية والفجوات الست',
+        subtitle: 'الدراسة الموسعة المقارنة لقصور المسارات الأحادية وتزمين الفعل الثوري الملهم على محك المشاهد الواقعية.',
+        docxFile: 'pack-file-09.docx',
+        cards: [
+          { tag: 'الفجوة ١', tagClass: '', title: 'الذهنية والإدراكية', text: 'الانتقال من «العجز المتعلم» ومقعد المشاهد المتعاطف إلى الشعور بالأهلية والتكليف.' },
+          { tag: 'الفجوة ٢', tagClass: '', title: 'الفجوة المخيالية', text: 'وضوح صورة الخطوة الأولى الآمنة الممكنة غداً وربطها بخطوات بقية الكتلة.' },
+          { tag: 'الفجوة ٣', tagClass: 'amber', title: 'التدريبية والسلوكية', text: 'تدرج بناء عضلة الفعل الجمعي بدلاً من القفز من السكون الصفري للمواجهة الكبرى.' },
+          { tag: 'الفجوة ٤', tagClass: '', title: 'الإحساس بجزء من كل', text: 'تبديد وهم العزلة الذرية عبر مرآة جغرافية تظهر حجم الاستعداد في كل محافظة.' },
+          { tag: 'الفجوة ٥', tagClass: 'rose', title: 'التجهيزية والرصدية', text: 'جهوزية قنوات التوجيه الآمنة وخرائط الكمائن ونواة الطليعة قبل قدح الشرارة.' },
+          { tag: 'الفجوة ٦', tagClass: 'emerald', title: 'الاستراتيجية الناظمة', text: 'وجود وعاء يحفظ الشحنة الشعورية من التبخر السريع ويصرفها في تراكم منضبط.' }
+        ],
+        md: `# الوثيقة الأولى: المسارات الثورية الكبرى في الميزان الهندسي
+**دراسة مقارنة للثغرات والمشاهد الواقعية، وحتمية «التزمين الصحيح» لنموذج الفعل الثوري الملهم**
+
+---
+
+## تمهيد منهجي: الفارق الحاسم بين «صحة السلاح» و«صحة توقيته»
+
+لا تخفق حركات التغيير الكبرى عادةً بسبب غياب الإخلاص أو ندرة التضحيات، بل تخفق حين تُحمِّل مساراً واحداً — مهما بلغت قوته ونبله — عبء معركة مركبة لا تُحسم إلا بتعاشق عدة حلقات متتابعة. 
+
+وفي علم التخطيط الاستراتيجي، لا يُحكم على أي أداة أو استراتيجية بالصواب المطلق أو الخطأ المطلق في ذاتها بمعزل عن موقعها الزمني؛ فالإجراء الواحد قد يكون **مفتاح النصر الحاسم** إذا جاء في ترتيبه الهندسي الصحيح فوق أرضية مهيأة، وقد يتبدد أثره بالكامل إذا أُطلق منفرداً في الفراغ قبل نضج شروط تلقفه.
+
+تستعرض هذه الورقة مسارات التحريك الأربعة الكبرى المتداولة في الساحة، وتقيس ثغرات كل مسار منفرد على محك المشاهد الواقعية المعاصرة، مع إفراد المساحة الأوسع لتشريح **«نموذج الفعل الثوري الملهم»** بوصفه جوهر الرهان الحيوي القادر على كسر الجمود، وبيان الشروط الهندسية الستة التي لا بد من استيفائها أولاً لكي يؤتي هذا الفعل ثمرته الكاملة في لحظته الصحيحة بدلاً من احتراق طاقته في الهواء.
+
+---
+
+## أولاً: قراءة معيارية في المسارات التقليدية الثلاثة وحدود أثرها المنفرد
+
+قبل التوقف المطول أمام نموذج الفعل الملهم، تقتضي الأمانة التخطيطية فحص البدائل الثلاثة الأخرى التي جُرّبت منفردةً خلال العقد الأخير، ورصد سقف كلٍّ منها بالمشاهد الملموسة:
+
+### ١. مسار الشحن الإعلامي والغضب الرقمي المنفرد
+- **جوهر الفرضية:** الرهان على أن التكثيف الإعلامي المستمر، وكشف المظالم، وحملات التفاعل والتوقيع الرقمي ستراكم غضباً شعبياً يصل تلقائياً إلى نقطة الانفجار الميداني الشامل.
+- **المشاهد الواقعية الكاشفة:**
+  - موجات الغليان المعيشي والاقتصادي الطاحنة التي تصدرت منصات التواصل بملايين التفاعلات دون أن تفرز طابوراً ميدانياً واحداً منظماً.
+  - حملات الرفض السياسي الرقمي الواسعة (ومنها النجاح الاستثنائي لحملة الاستفتاء الشعبي التي قاربت مليوني توقيع)؛ فرغم عظمتها في إثبات اتساع الكتلة الرافضة، إلا أن بقاءها في الحيز الرقمي وحده دون جسر ميداني تالٍ يبقيها طاقةً حبيسة الشاشات.
+- **موطن القصور الهندسي:** الإعلام وحده يُنتج «وعياً بالرفض» لكنه لا يُنتج «أداةً للحركة»؛ بل قد يتحول التفاعل الرقمي مع طول الأمد إلى **تنفيس شعوري بديل** يمنح المواطن راحة ضمير مؤقتة تعفيه من كلفة الفعل الحقيقي.
+
+### ٢. مسار النداء العام المركزي في موعد وميدان معلنين مسبقاً
+- **جوهر الفرضية:** تحديد يوم فاصل وميادين مركزية معروفة، ودعوة عموم الجماهير للنزول المتزامن استنساخاً للحظة يناير الأولى.
+- **المشاهد الواقعية الكاشفة:**
+  - دعوات النزول المعلنة مسبقاً خلال السنوات العشر الماضية، حيث استثمرت المنظومة الأمنية فترة الإعلان المسبق في إغلاق المحاور الحيوية، ونشر الكمائن الثابتة والمتحركة، وحملات التفتيش العشوائي للهواتف والاعتقال الاستباقي، فتحولت الميادين المعلنة قبل الموعد بأيام إلى مناطق معزولة يستحيل التجمع فيها.
+- **موطن القصور الهندسي:** هذا المسار يهدي الخصم المتفوق تسليحياً أثمن ورقتين في أي صراع: **معرفة الزمان، ومعرفة المكان**؛ كما يطالب الفرد الأعزل بالقفز الفوري من السكون التام إلى التمركز الثابت في أشد نقاط الخصم تحصيناً.
+
+### ٣. مسار التأطير والإدارة البشرية المباشرة (التواصل الفردي واحد لواحد)
+- **جوهر الفرضية:** بناء الحراك عبر شبكات تجنيد وتربية ومتابعة شخصية مباشرة يرتبط فيها كل مسؤول بمجموعة أفراد يوجههم ويتابعهم بشرياً.
+- **المشاهد الواقعية الكاشفة:**
+  - الهياكل التنظيمية التقليدية التي استُنزفت كوادرها في المتابعة الفردية لسنوات، وبمجرد سقوط حلقة واحدة أو اختراق هاتف واحد عبر تقنيات التتبع الشبكي الحديث، انكشفت سلاسل الاتصال المترابطة وتعرضت لضربات تفكيكية متلاحقة.
+- **موطن القصور الهندسي:** يصطدم هذا المسار بسقفين حديديين لا يمكن تجاوزهما: **استحالة التوسع الكمي السريع** لاستيعاب مئات الآلاف بعقول وساعات بشرية محدودة، و**هشاشة الأمن الشبكي** أمام أدوات الرصد الإلكتروني المعاصرة متى قام البناء على المعرفة الشخصية المباشرة.
+
+---
+
+## ثانياً: التشريح العميق لـ«نموذج الفعل الثوري الملهم» — قوة الشرارة وشروط الاشتعال
+
+يمثل **نموذج الفعل الثوري الملهم** أرقى وأقوى أطروحات التحريك المقابلة للمسارات الثلاثة السابقة؛ وتقوم فلسفته على أن **«فعلاً نوعياً جريئاً، خاطفاً، وعالي الرمزية والوقع، كفيلٌ بصدم الوعي الجمعي، وكسر حاجز الخوف وهيبة السلطة، وإطلاق عدوى تلقائية تتلقفها الجموع الغاضبة فتتحرك على أثره»**.
+
+### ١. لماذا يظل «الفعل الملهم» ركناً أصيلاً لا غنى عنه في استراتيجيتنا؟
+من الخطأ الاستراتيجي الجسيم التقليل من قيمة الفعل الملهم؛ فالتجارب التاريخية والعسكرية متطابقة على أن الكتل البشرية المنهكة لا تستيقظ بالبيانات المقروءة، بل تحتاج إلى **«منارة إشعال بصرية وميدانية»** تثبت بالبرهان العملي أن قبضة الخصم قابلة للكسر، وأن زمن المبادرة قد بدأ.
+
+لذلك فإن السؤال الهندسي الدقيق ليس: *«هل نحتاج إلى الفعل الثوري الملهم أم لا؟»* — فالحاجة إليه محسومة — بل السؤال الفاصل هو:
+> **لماذا ينجح الفعل الملهم أحياناً في إطلاق طوفان بشري كاسح، بينما يتبدد أثره الجماهيري أحياناً أخرى رغم بلوغه أقصى درجات البطولة والإبهار؟**
+
+### ٢. المشاهد الواقعية الحاكمة: متى عجز الإلهام وحده عن توليد الالتحاق؟
+
+#### المشهد الأول والأعظم دلالة: «طوفان الأقصى» ومعضلة عدم الالتحاق الجماهيري
+لم يشهد الجيل المعاصر بأكمله فعلاً ثورياً وعسكرياً أشد إلهاماً، ولا أعمق كسراً لهيبة الخصم، ولا أصدق تضحيةً، ولا أوسع استجلاباً للتعاطف والغليان الشعبي في قلوب ملايين المصريين والعرب من حدث السابع من أكتوبر وما تلاه من صمود أسطوري.
+ومع ذلك، حين نضع العاطفة جانباً ونقرأ المشهد بعين المخطط الاستراتيجي البارد نسأل: **لماذا لم تتحول هذه الذروة القصوى من الإلهام والغضب الحقيقي إلى حراك جماهيري فاعل وممتد يلتحق بالحدث أو يفرض معادلته في الشارع؟**
+- لم يكن الخلل في قوة الفعل الملهم ذاته؛ فقد بلغ الفعل من الإلهام منتهاه الذي لا يُتصور فوقه مزيد.
+- ولم يكن الخلل في موت مشاعر الأمة؛ فقد كانت القلوب تغلي قهراً ورغبةً في النصرة والخلاص.
+- وإنما كان الخلل الكامل في **غياب «بنية التلقف المسبقة»** على الأرض؛ إذ سقطت الشرارة الهائلة فوق مجتمعات مفككة الروابط الحركية، ضامرة العضلة الميدانية، تفتقر إلى الخطوة العملية الأولى المرسومة والوعاء الآمن الذي يلتقط هذه الطاقة ويصرفها في مسار فعل منظم.
+
+#### المشهد الثاني: البؤر الرمزية الخاطفة في الداخل المصري
+خلال السنوات الماضية، برزت بين الحين والآخر مشاهد شجاعة ومفاجئة لمجموعات شبابية محدودة أو تحركات موضعية عابرة (كنموذج حراك سبتمبر المحدود في القرى والأطراف، أو الوقفات الرمزية الخاطفة). حصدت تلك المشاهد ملايين المشاهدات خفيةً وأثارت إعجاباً مكتوماً واسعاً، لكنها بقيت **جُزُراً معزولة** سرعان ما انطفأت دون أن تتسع دوائرها؛ لأن المواطن المتعاطف الذي شاهد المقطع ليلاً على هاتفه لم يكن مرتبطاً بأي منظومة تخبره: *أين يقف هو من هذا الحدث؟ وما مهمته الآمنة غداً في مربعه الجغرافي؟ ومن يتحرك معه في حيه؟*
+
+#### المشهد الثالث المقارن: متى أثمر الفعل الملهم عبر التاريخ؟
+على النقيض تماماً، كلما وقع الفعل الملهم في التاريخ العسكري والحركي **بعد** بناء شبكات الرصد والتهيئة والتدريب التدريجي (كما في منارة نيران مر الظهران العشرة آلاف في فتح مكة بعد إحكام التوجيه المتتابع والكتمان، أو شرارات الحسم التي سبقتها لجان أحياء ومهمات تمهيدية متدرجة في تجارب التحرر الناجحة)، تحولت الشرارة الواحدة في ساعات معدودة إلى واقع ميداني شامل؛ لأن **أوعية التلقف كانت منصوبة وجاهزة قبل قدح الشرارة**.
+
+---
+
+## ثالثاً: «الفجوات الست الحاكمة» — التشريح الهندسي لعجز الفعل الملهم المنفرد
+
+عند تفكيك ما جرى في المشاهد السابقة، يتبين أن هناك **ست فجوات هندسية ونفسية فاصلة** تقف بين «إعجاب الجمهور بالفعل الملهم» وبين «التحاقه الميداني به». وطالما بقيت هذه الفجوات مفتوحة دون علاج مسبق، سيتبخر أثر أي فعل ملهم مهما عظم:
+
+### ١. الفجوة الذهنية والإدراكية (فجوة الأهلية والانفصال النفسي)
+تحت وطأة سنوات القمع الطويلة يتشكل في اللاوعي الجمعي ما يُعرف في علم النفس السياسي بـ«العجز المتعلم». وحين يرى المواطن المهموم فعلاً بطولياً خارقاً دون أن يكون هو شريكاً في مقدماته، يقع انشطار ذهني خطير: فهو يعظّم أبطال الفعل إلى مرتبة «الاستثناء الفريد الذي لا يُقاس عليه»، ويبقي نفسه في خانة «المشاهد المتعاطف العاجز»، فلا ينتقل في ذهنه من موقع المتفرج المؤيد إلى موقع الفاعل المكلف.
+
+### ٢. الفجوة المخيالية (غياب صورة الخطوة الأولى واليوم التالي)
+الإنسان بطبعه لا يقفز في الظلام مهما بلغ غضبه. لكي يتحرك المواطن العادي، يحتاج عقله إلى **خارطة مخيالية متصلة ومصدَّقة** تجيب عن ثلاثة أسئلة فورية:
+- ما هي الخطوة الأولى المحددة والمقدور عليها التي سأفعلها اليوم دون انتحار مجاني؟
+- كيف ستتصل خطوتي الصغيرة بخطوات غيري؟
+- وكيف تقود هذه الخطوات المتدرجة في النهاية إلى كسر النظام فعلاً لا إلى موجة اعتقال جديدة؟
+ومع غياب هذه الصورة المخيالية المرسومة سلفاً، يشلّ الغموضُ إرادةَ الفعل في مهدها.
+
+### ٣. الفجوة التدريبية والسلوكية (ضمور عضلة الفعل الجمعي)
+الفعل الميداني الجمعي «عضلة سلوكية» تخضع لقانون التدرج الفطري؛ والشارع الذي غاب عن الممارسة الاحتجاجية المنظمة لأكثر من عقد كامل يعاني ضموراً طبيعياً في هذه العضلة، فضلاً عن دخول جيل جديد كامل (جيل زد) لم يمارس الفعل الميداني المنظم قط. إن إطلاق فعل ملهم ضخم ثم انتظار قفز هذا الجمهور مباشرةً من «صفر حركة» إلى «المواجهة الميدانية الواسعة» يشبه مطالبة شخص لم يمارس الرياضة لسنوات بخوض سباق مسافات شاقة دفعةً واحدة؛ ستخونه عضلاته عند أول خطوة مهما صدقت نيته.
+
+### ٤. فجوة الإحساس بـ«جزء من كل» (وهم العزلة الذرية)
+أخطر ما تصنعه الأنظمة الأمنية الحديثة ليس تخويف الناس من البطش فحسب، بل **إقناع كل ساخط بأنه وحيد أو أقلية معزولة**. حين يرى المواطن فعلاً ملهماً على شاشته، يغلي صدره، لكنه يلتفت حوله في الشارع والعمل فلا يرى علامة استعداد مرئية تطمئنه أن آلافاً في مدينته وحيه مستعدون للتحرك معه في اللحظة ذاتها. وبلا أداة تكسر «وهم العزلة» وتُريه حجم الكتلة الحقيقية المحيطة به قبل النزول، يغلبه خوف التغريد المنفرد بلا ظهر يسنده.
+
+### ٥. الفجوة التجهيزية والرصدية (غياب البنية التحتية الدنيا للتلقف)
+لحظة وقوع أي فعل ثوري ملهم هي بالضرورة **لحظة الذروة القصوى للاستنفار الأمني** وإغلاق الشوارع ومراقبة المنصات العامة. فإذا لم تكن قنوات التوجيه الآمنة أحادية الاتجاه، وخرائط الكمائن ونقاط الالتفاف، ومهام الإشغال الموزعة جاهزةً ومختبرةً في أيدي آلاف العناصر الموثقة جزئياً **قبل** وقوع الفعل الملهم، فإن محاولة بناء هذه القنوات وتوجيه الناس *أثناء* العاصفة الأمنية تصبح مستحيلة عملياً، فتضيع فرصة الصدمة الأولى سدى.
+
+### ٦. الفجوة الاستراتيجية الناظمة (غياب مصرف التراكم وتبخر الشحنة)
+الشحنة الشعورية المتولدة عن أي حدث ملهم تخضع لقانون فيزيائي صارم: **ذروة فورية عالية تتبعها سرعة تبخر حادة خلال ساعات أو أيام قليلة** إن لم تجد «وعاءً ناظماً» يختزنها ويحولها فوراً إلى التزامات ومهام متراكبة. بل إن الأخطر من تبخرها أنها إذا تكررت دون ثمرة ملموسة، أورثت الشارع مناعةً عكسية ويأساً أعمق يقوم على مقولة: *«إذا كان حدث بهذا الحجم لم يحرك ساكناً، فلا شيء سيحرك الواقع»*.
+
+---
+
+## رابعاً: الخلاصة الحاكمة — لا إلغاء للفعل الملهم، بل «تزمين هندسي» يضمن حصاده
+
+إن النتيجة الاستراتيجية التي تخلص إليها هذه الدراسة واضحة وحاسمة:
+
+١. **الفعل الثوري الملهم ركنٌ أصيل وذروة لا غنى عنها في منظومتنا**، ولا نقترح استبعاده أو إضعافه بحالٍ من الأحوال، بل نصونه من أن يُحرق مبكراً في فراغٍ غير ممهَّد.
+٢. **سر النجاح كله يكمن في «إعادة التزمين»:** بدلاً من وضع الفعل الملهم في **الخطوة الأولى** ومطالبته بأن يخلق من العدم وعياً ومخيلةً وتدريباً ورصداً وتنظيماً دفعةً واحدة، نضعه في **موضعه الذهبي الحاسم عند ساعة الصفر** بعد أن نكون قد ردمنا الفجوات الست عبر مشاريع تمهيدية متدرجة تبني «حاضنة التلقف».
+٣. متى بُنيت حاضنة التلقف أولاً (كسر العزلة بالخريطة التفاعلية ← بناء العضلة السلوكية والفرز بالمهمات المصغرة ← تمرين الحركة الآمنة بالتجمهر الصامت والرصد المسبق)، فإن **شرارة الفعل الملهم حين تنطلق في توقيتها الصحيح لن تسقط على رماد بارد، بل ستسقط فوق وقود مهيأ وموصول بشبكة توجيه جاهزة لتحسم المعركة بإذن الله**.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      'اختفت تحويلة التليجرام نهائياً، وصار المسار المتصل يفتح بوابة المهمات داخل الحساب نفسه فور التسجيل.',
+      'نافذة «تسجيل الدخول للمشاركين» وزر «مسح الجلسة» يعملان بسلاسة كاملة على الهاتف والحاسوب.',
+      'دالة التقييم بالذكاء الاصطناعي معزولة خادمياً بالكامل ولا يظهر أي مفتاح سري في كود المتصفح.',
+      'لوحة الإدارة المعزولة تتيح إضافة وتعديل وتفعيل المهمات وتعرض فصل «المسجلين العامين» عن «الفاعلين المنجزين».',
+      'مهمات الأسابيع الثلاثة الأولى معتمدة أمنياً واستراتيجياً ومجتازة للميزان الخماسي.',
+      'نُفذت التجربة المعملية الجافة على عينة لا تقل عن عشرة أفراد وعُولجت ملاحظاتها تماماً.',
+      'مُحكَمَةٌ سياساتُ الأمان وحدود معدل الطلبات لمنع سحب المعرفات أو الإغراق الوهمي.',
+      'جاهزٌ على الأقل نطاقان احتياطيان مربوطان بالبيئة السحابية تحسباً لأي حجب سريع.'
+    ];
+
+    const STORAGE_KEY = 'command_pack_checklist_v1';
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
+    }
+    function saveChecks(state) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatInline(s) {
+      let out = escapeHtml(s);
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return out;
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.split(/\r?\n/);
+      let html = '';
+      let inList = null;
+      let inTable = false;
+      let tableRows = [];
+      let inCode = false;
+      let codeBuf = [];
+
+      function closeList() {
+        if (inList) {
+          html += `</${inList}>`;
+          inList = null;
+        }
+      }
+      function flushTable() {
+        if (!inTable || !tableRows.length) return;
+        html += '<table><thead><tr>';
+        tableRows[0].forEach(c => { html += `<th>${formatInline(c.trim())}</th>`; });
+        html += '</tr></thead><tbody>';
+        for (let i = 1; i < tableRows.length; i++) {
+          html += '<tr>';
+          tableRows[i].forEach(c => { html += `<td>${formatInline(c.trim())}</td>`; });
+          html += '</tr>';
+        }
+        html += '</tbody></table>';
+        inTable = false;
+        tableRows = [];
+      }
+
+      for (const raw of lines) {
+        const trim = raw.trim();
+        if (trim.startsWith('```')) {
+          closeList(); flushTable();
+          if (inCode) {
+            html += `<pre>${escapeHtml(codeBuf.join('\n'))}</pre>`;
+            inCode = false; codeBuf = [];
+          } else {
+            inCode = true;
+          }
+          continue;
+        }
+        if (inCode) { codeBuf.push(raw); continue; }
+
+        if (trim.startsWith('|') && trim.endsWith('|')) {
+          closeList();
+          const inner = trim.slice(1, -1);
+          if (/^[\s:\-\|]+$/.test(inner)) continue;
+          tableRows.push(inner.split('|'));
+          inTable = true;
+          continue;
+        } else if (inTable) {
+          flushTable();
+        }
+
+        if (!trim || trim === '---') { closeList(); continue; }
+        if (trim.startsWith('# ')) { closeList(); html += `<h1>${formatInline(trim.slice(2))}</h1>`; }
+        else if (trim.startsWith('## ')) { closeList(); html += `<h2>${formatInline(trim.slice(3))}</h2>`; }
+        else if (trim.startsWith('### ')) { closeList(); html += `<h3>${formatInline(trim.slice(4))}</h3>`; }
+        else if (trim.startsWith('#### ')) { closeList(); html += `<h4>${formatInline(trim.slice(5))}</h4>`; }
+        else if (trim.startsWith('> ')) { closeList(); html += `<blockquote>${formatInline(trim.slice(2))}</blockquote>`; }
+        else if (trim.startsWith('- ')) {
+          if (inList !== 'ul') { closeList(); html += '<ul>'; inList = 'ul'; }
+          html += `<li>${formatInline(trim.slice(2))}</li>`;
+        } else if (/^[0-9١-٩]+\.\s/.test(trim)) {
+          if (inList !== 'ol') { closeList(); html += '<ol>'; inList = 'ol'; }
+          html += `<li>${formatInline(trim.replace(/^[0-9١-٩]+\.\s/, ''))}</li>`;
+        } else {
+          closeList();
+          html += `<p>${formatInline(trim)}</p>`;
+        }
+      }
+      closeList(); flushTable();
+      if (inCode && codeBuf.length) html += `<pre>${escapeHtml(codeBuf.join('\n'))}</pre>`;
+      return html;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function renderStagesWidget() {
+      const pre = [
+        ['المرحلة ١', 'حشد شعبي ثوري (الخريطة الآن)', true, false],
+        ['المرحلة ٢', 'مهمات مصغرة آمنة بمتابعة ذكية (الآن)', true, false],
+        ['المرحلة ٣', 'رفع مستوى المهمات وفرز الفاعلين', false, false],
+        ['المرحلة ٤', 'جمع بيانات الرصد وردع التهديدات', false, false],
+        ['المرحلة ٥', 'أفعال ذات رمزية ثورية خاطفة', false, false],
+        ['المرحلة ٦', 'تسليم التطبيق لطليعة الموثقين', false, false]
+      ];
+      const zero = [
+        ['المرحلة ٧', 'ضربات متزامنة لكسر الهيبة', false, false],
+        ['المرحلة ٨', 'الفعل الثوري الضخم الملهم (موضع التزمين)', false, true],
+        ['المرحلة ٩', 'رسائل سياسية مباشرة للثورة', false, false],
+        ['المرحلة ١٠', 'إطلاق القائمة السوداء لقوات البطش', false, false],
+        ['المرحلة ١١', 'فتح التطبيق لحرب المهمات الشاملة', false, false],
+        ['المرحلة ١٢', 'توجيه بالأهداف من غرفة معزولة', false, false]
+      ];
+      const renderCol = arr => arr.map(([n, name, act, bcn]) => `
+        <div class="stage-node ${act ? 'active-now' : ''} ${bcn ? 'beacon' : ''}">
+          <div class="stage-num">${n}</div>
+          <div class="stage-name">${name}</div>
+        </div>`).join('');
+      return `
+        <section class="timeline-box">
+          <div class="timeline-head">
+            <h2>خريطة المراحل الاثنتي عشرة وتموضع الانطلاق الراهن</h2>
+            <div class="status-strip">
+              <span class="pill-badge urgent">قيد الإطلاق الآن: ١ + ٢</span>
+              <span class="pill-badge" style="background:#fef3c7;color:#b45309;">تزمين الفعل الملهم: المرحلة ٨</span>
+            </div>
+          </div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">الشطر الأول: ما قبل ساعة الصفر (بناء حاضنة التلقف والتدرج والفرز)</div>
+          <div class="stages-grid">${renderCol(pre)}</div>
+          <div style="font-size:0.82rem;font-weight:700;color:var(--ink-muted);margin:12px 0 8px;">الشطر الثاني: ساعة الصفر وما بعدها (تزمين الشرارة وحرب المهمات)</div>
+          <div class="stages-grid">${renderCol(zero)}</div>
+        </section>`;
+    }
+
+    function renderFlowWidget() {
+      const steps = [
+        ['١. واجهة الخريطة', 'اختيار المحافظة والمركز ورفع المؤشر الجغرافي البصري'],
+        ['٢. الحساب الرمزي', 'معرف مستعار وكلمة مرور ورمز استرداد دون هاتف أو تيليجرام'],
+        ['٣. دخول بوابة المهمات', 'نقل فوري داخل نفس الحساب لاستلام مهمة الأسبوع الأول'],
+        ['٤. التقييم الذكي بالخادم', 'تغذية راجعة فورية وترقية للمستوى الثاني والثالث آلياً'],
+        ['٥. النواة المفروزة', 'استخلاص الكتلة الجادة المستعدة للمراحل التالية من العصب']
+      ];
+      return `<section class="flow-strip">${steps.map(([t, d]) => `<div class="flow-step"><strong>${t}</strong><span>${d}</span></div>`).join('')}</section>`;
+    }
+
+    function renderChecklistWidget() {
+      const state = loadChecks();
+      return `
+        <section class="checklist-card">
+          <h2 style="font-size:1.08rem;font-weight:800;margin-bottom:10px;">بطاقة فحص الجاهزية التفاعلية قبل قرار النشر العام (١ ديسمبر)</h2>
+          <div id="checklist-items">${CHECKLIST_ITEMS.map((txt, idx) => `
+            <label class="check-item ${state[idx] ? 'done' : ''}" data-idx="${idx}">
+              <input type="checkbox" ${state[idx] ? 'checked' : ''} />
+              <span>${txt}</span>
+            </label>`).join('')}
+          </div>
+        </section>`;
+    }
+
+    let currentTabIdx = 0;
+
+    function selectTab(idx) {
+      currentTabIdx = idx;
+      const doc = DOCS[idx];
+
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+
+      document.getElementById('hero-banner').innerHTML = `
+        <div style="flex:1 1 520px;">
+          <h1>${doc.title}</h1>
+          <p>${doc.subtitle}</p>
+        </div>
+        <div class="actions-row">
+          <button class="action-btn primary" type="button" id="copy-doc-btn">نسخ نص الوثيقة بالكامل</button>
+          <a class="action-btn" href="${encodeURI(doc.docxFile)}">فتح ملف وورد للإرسال</a>
+          <button class="action-btn" type="button" id="print-doc-btn">طباعة / حفظ كملف مقروء</button>
+        </div>`;
+
+      let visualHtml = `<div class="visual-deck">${doc.cards.map(c => `
+        <div class="v-card">
+          <span class="v-card-tag ${c.tagClass}">${c.tag}</span>
+          <h3>${c.title}</h3>
+          <p>${c.text}</p>
+        </div>`).join('')}</div>`;
+
+      if (doc.showStages) visualHtml += renderStagesWidget();
+      if (doc.showFlow) visualHtml += renderFlowWidget();
+      if (doc.showChecklist) visualHtml += renderChecklistWidget();
+
+      document.getElementById('visual-area').innerHTML = visualHtml;
+      document.getElementById('doc-paper').innerHTML = renderMarkdown(doc.md);
+
+      document.getElementById('copy-doc-btn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(doc.md).then(() => showToast('تم نسخ نص الوثيقة بالكامل بنجاح'));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = doc.md;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('تم نسخ نص الوثيقة بالكامل بنجاح');
+        }
+      });
+
+      document.getElementById('print-doc-btn').addEventListener('click', () => window.print());
+
+      document.querySelectorAll('.check-item input').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const lbl = e.target.closest('.check-item');
+          const i = lbl.getAttribute('data-idx');
+          const st = loadChecks();
+          st[i] = e.target.checked;
+          saveChecks(st);
+          lbl.classList.toggle('done', e.target.checked);
+        });
+      });
+    }
+
+    const tabsBar = document.getElementById('tabs-bar');
+    DOCS.forEach((d, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn';
+      btn.innerHTML = `<span>${d.tabLabel}</span><span class="tab-timing">${d.timing}</span>`;
+      btn.addEventListener('click', () => selectTab(i));
+      tabsBar.appendChild(btn);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const reqTab = parseInt(params.get('tab') || '1', 10);
+    const initIdx = (reqTab >= 1 && reqTab <= DOCS.length) ? reqTab - 1 : 0;
+    selectTab(initIdx);
+  </script>
+</body>
+</html>

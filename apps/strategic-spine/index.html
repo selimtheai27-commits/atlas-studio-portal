@@ -1,0 +1,306 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العصب الناظم — منظومة البناء الاستراتيجي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/futuristic-white.css" />
+</head>
+<body>
+
+  <!-- الخلفية الخزفية البيضاء النقية الفسيحة -->
+  <div class="studio-backdrop"></div>
+  <div class="arch-grid" aria-hidden="true">
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+  </div>
+
+  <!-- علامة ركنية هادئة (تختفي منها أي أزرار عند استقرار البوابة) -->
+  <header class="minimal-topbar">
+    <div class="minimal-mark">
+      <span class="minimal-mark-dot"></span>
+      <span>العصب الناظم</span>
+    </div>
+    <button id="minimal-corner-action" class="minimal-corner-action" type="button">تخطي التمهيد ⟵</button>
+  </header>
+
+  <!-- مفتاح التبديل الوحيد والهادئ أعلى الموقع بعد الدخول -->
+  <nav id="space-mode-switcher" class="space-mode-switcher" aria-label="تبديل طريقة العرض">
+    <button class="space-mode-btn active" data-switch-space="hierarchy" type="button">
+      <span class="space-mode-dot"></span>
+      <span>العرض الهيكلي المتدرج</span>
+    </button>
+    <button class="space-mode-btn" data-switch-space="network" type="button">
+      <span class="space-mode-dot"></span>
+      <span>العرض العصبي المتشابك</span>
+    </button>
+  </nav>
+
+  <!-- ١. شاشة الدخول (البوابة الممهدة الهادئة) -->
+  <main id="intro-stage">
+    <canvas id="scene-canvas"></canvas>
+    <div id="nodes-layer"></div>
+
+    <!-- عنوان الموجة الهادئ أثناء انسحاب المصادر المتفرقة -->
+    <div id="center-wave-whisper" class="center-wave-whisper">
+      <div id="wave-index-num" class="wave-index-num">٠١ — ٠٦</div>
+      <h1 id="wave-main-label" class="wave-main-label">مراجع عسكرية وحركية</h1>
+    </div>
+
+    <!-- المشهد المستقر للبوابة: العنوان الرصين + الخيط الناظم بمراحله الأربع المعتمدة + زر واحد أنيق للدخول -->
+    <section id="settled-layer" class="settled-layer">
+      <div class="settled-header">
+        <h1 class="settled-title">العصب الناظم — منظومة البناء الاستراتيجي</h1>
+        <p class="settled-enigmatic-sub">المصفاة الاستراتيجية والمرجعية الواحدة من تأصيل السنن الحاكمة حتى المهمة الميدانية</p>
+      </div>
+
+      <!-- مسميات المراحل الأربع للعصب الاستراتيجي مصطفة بهدوء واتزان على الخيط الناظم -->
+      <div id="settled-stages-row" class="settled-stages-row" aria-label="المراحل الأربع للعصب الاستراتيجي">
+        <div class="settled-stage-node is-active" style="right: 16%;">
+          <span class="settled-node-pin"></span>
+          <div class="settled-stage-caption">
+            <span class="settled-stage-num">المرحلة الأولى</span>
+            <strong class="settled-stage-name">تأصيل السنن والقواعد الحاكمة</strong>
+            <span class="settled-stage-paren">(استقراء المراجع والتجارب)</span>
+          </div>
+        </div>
+
+        <div class="settled-stage-node" style="right: 38.66%;">
+          <span class="settled-node-pin"></span>
+          <div class="settled-stage-caption">
+            <span class="settled-stage-num">المرحلة الثانية</span>
+            <strong class="settled-stage-name">تشريح الواقع وموازين القوى</strong>
+            <span class="settled-stage-paren">(الخصم، الذات، الفجوات، والفرص)</span>
+          </div>
+        </div>
+
+        <div class="settled-stage-node" style="right: 61.33%;">
+          <span class="settled-node-pin"></span>
+          <div class="settled-stage-caption">
+            <span class="settled-stage-num">المرحلة الثالثة</span>
+            <strong class="settled-stage-name">هندسة المسارات ومؤشرات التحول</strong>
+            <span class="settled-stage-paren">(استراتيجيات الحراك والمزيج المرحلي)</span>
+          </div>
+        </div>
+
+        <div class="settled-stage-node" style="right: 84%;">
+          <span class="settled-node-pin"></span>
+          <div class="settled-stage-caption">
+            <span class="settled-stage-num">المرحلة الرابعة</span>
+            <strong class="settled-stage-name">التجسيد العملياتي وخطط الطوارئ</strong>
+            <span class="settled-stage-paren">(المشاريع التنفيذية والمهام الميدانية)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- زر واحد أنيق للدخول إلى قلب المنظومة -->
+      <button id="settled-enter-whisper" class="settled-enter-cta" type="button">
+        <span>الدخول إلى قلب المنظومة</span>
+        <span class="settled-cta-arrow">⟵</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- ٢. طريقة العرض الأولى (الافتراضية): العرض الهيكلي المتدرج المريح للعين -->
+  <section id="hierarchy-workspace" aria-label="العرض الهيكلي المتدرج">
+    <!-- شريط المسار الدائم أعلى الشاشة (يعيد لأي مستوى سابق بضغطة واحدة) -->
+    <div id="hv-breadcrumb-bar" class="hv-breadcrumb-bar">
+      <nav id="hv-breadcrumb-trail" class="hv-breadcrumb-trail" aria-label="مسار التصفح الهيكلي"></nav>
+      <div class="hv-breadcrumb-tools">
+        <button type="button" id="hv-top-phil-btn" class="hv-tool-link">✦ فلسفة العصب الناظم</button>
+        <button type="button" id="hv-top-add-btn" class="hv-tool-add-btn">+ إضافة مادة أو قاعدة</button>
+      </div>
+    </div>
+
+    <!-- مساحة المحتوى المتدرجة القابلة للتمرير الهادئ -->
+    <div id="hv-content-stage" class="hv-content-stage"></div>
+  </section>
+
+  <!-- ٣. طريقة العرض الثانية (المطورة): العرض العصبي المتشابك (٤ مدارات بلا تكدس) -->
+  <section id="neural-workspace" aria-label="العرض العصبي المتشابك">
+    <!-- تصفية هادئة حسب الجناح -->
+    <nav id="lens-whisper-bar" class="lens-whisper-bar" aria-label="تصفية الأجنحة"></nav>
+
+    <!-- لوحة الرسم المكانية للمدارات الأربعة والخيوط الحريرية وأسهم التغذية -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- طبقة العُقد الحية والمدارات الكامنة -->
+    <div id="neural-dom-layer"></div>
+
+    <!-- بطاقة الفحص الجانبية الهادئة للعقدة المختارة -->
+    <aside id="node-detail-drawer" class="nn-inspector-card" aria-label="تفاصيل العقدة المختارة"></aside>
+
+    <!-- إرشاد هادئ في الأسفل -->
+    <div id="spatial-hint-whisper" class="spatial-hint-whisper"></div>
+
+    <!-- أدوات ركنية هادئة للعرض العصبي -->
+    <div class="spatial-whisper-dock">
+      <button id="dock-btn-isolation-demo" class="dock-action-btn" type="button">نموذج: قاعدة العزل الوظيفي</button>
+      <span class="dock-sep"></span>
+      <button id="dock-btn-link-mode" class="dock-action-btn" type="button">سحب للربط ☍</button>
+      <span class="dock-sep"></span>
+      <button id="dock-btn-reset-view" class="dock-action-btn" type="button">إعادة الضبط</button>
+    </div>
+  </section>
+
+  <!-- نافذة «فلسفة العصب الناظم ومنطق تقسيمه الرباعي» -->
+  <div id="philosophy-modal" class="spine-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="phil-modal-title">
+    <div class="spine-modal-overlay" data-close-phil="true"></div>
+    <div class="spine-modal-sheet wide">
+      <header class="spine-modal-header">
+        <div>
+          <div class="spine-modal-eyebrow">وثيقة التأصيل المنهجي المعتمدة</div>
+          <h2 id="phil-modal-title" class="spine-modal-title">فلسفة العصب الناظم ومنطق تقسيمه الرباعي</h2>
+        </div>
+        <button type="button" class="spine-modal-close" data-close-phil="true" aria-label="إغلاق">✕</button>
+      </header>
+      <div id="philosophy-modal-body" class="spine-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة مادة مرجعية أو بطاقة قانون حاكم جديدة -->
+  <div id="add-content-modal" class="spine-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="spine-modal-overlay" data-close-add="true"></div>
+    <div class="spine-modal-sheet">
+      <header class="spine-modal-header">
+        <div>
+          <div class="spine-modal-eyebrow">تغذية المرحلة الأولى تدريجياً</div>
+          <h2 id="add-modal-title" class="spine-modal-title">إضافة مادة مؤصلة أو بطاقة قانون حاكم</h2>
+        </div>
+        <button type="button" class="spine-modal-close" data-close-add="true" aria-label="إغلاق">✕</button>
+      </header>
+
+      <div class="spine-modal-tabs">
+        <button type="button" class="spine-tab-btn active" data-add-tab="item">إيداع مادة في تفريع مرجعي</button>
+        <button type="button" class="spine-tab-btn" data-add-tab="policy">اعتماد بطاقة قانون حاكم في المصفوفة</button>
+      </div>
+
+      <div class="spine-modal-body">
+        <!-- نموذج إضافة مادة قراءة -->
+        <form id="form-add-item" class="spine-form">
+          <div class="spine-form-row two-cols">
+            <label class="spine-field">
+              <span>الجناح المرجعي</span>
+              <select id="add-item-wing" required></select>
+            </label>
+            <label class="spine-field">
+              <span>التفريع الداخلي</span>
+              <select id="add-item-branch" required></select>
+            </label>
+          </div>
+
+          <div class="spine-form-row two-cols">
+            <label class="spine-field">
+              <span>عنوان المادة (مثال: عقيدة العُقد المستقلة — أركويلا)</span>
+              <input type="text" id="add-item-title" required placeholder="اكتب عنوان المادة..." />
+            </label>
+            <label class="spine-field">
+              <span>وسم الموضوع</span>
+              <input type="text" id="add-item-tag" placeholder="مثال: أمن الشبكات والسيولة" />
+            </label>
+          </div>
+
+          <label class="spine-field">
+            <span>١. الشاهد والتأصيل المرجعي</span>
+            <textarea id="add-item-witness" rows="3" required placeholder="النص التأصيلي أو الشاهد التاريخي أو المرجع العسكري..."></textarea>
+          </label>
+
+          <label class="spine-field">
+            <span>٢. التحليل الاستراتيجي والهندسي</span>
+            <textarea id="add-item-analysis" rows="3" placeholder="قراءة الشاهد بعين التخطيط الميداني..."></textarea>
+          </label>
+
+          <label class="spine-field">
+            <span>٣. السياسة أو القاعدة الحاكمة المستنبطة</span>
+            <textarea id="add-item-rule" rows="2" required placeholder="القانون الملزم الذي ينتقل إلى مصفوفة المرحلة الأولى..."></textarea>
+          </label>
+
+          <div class="spine-form-actions">
+            <button type="button" class="hv-back-btn" data-close-add="true">إلغاء</button>
+            <button type="submit" class="hv-submit-btn">حفظ المادة وفتح صحيفتها ⟵</button>
+          </div>
+        </form>
+
+        <!-- نموذج إضافة بطاقة قانون حاكم -->
+        <form id="form-add-policy" class="spine-form" hidden>
+          <label class="spine-field">
+            <span>عنوان القاعدة الحاكمة</span>
+            <input type="text" id="add-pol-title" required placeholder="مثال: قاعدة اللامركزية الميدانية المحكومة بالعقيدة" />
+          </label>
+
+          <label class="spine-field">
+            <span>نص القاعدة الحاكمة</span>
+            <textarea id="add-pol-rule" rows="2" required placeholder="صياغة القانون الاستراتيجي الحاكم..."></textarea>
+          </label>
+
+          <div class="spine-form-row three-cols">
+            <label class="spine-field">
+              <span>المصدر الشرعي</span>
+              <input type="text" id="add-pol-sharia" placeholder="الشاهد الشرعي..." />
+            </label>
+            <label class="spine-field">
+              <span>المصدر العسكري</span>
+              <input type="text" id="add-pol-mil" placeholder="العقيدة العسكرية..." />
+            </label>
+            <label class="spine-field">
+              <span>المصدر التاريخي</span>
+              <input type="text" id="add-pol-hist" placeholder="التجربة المقارنة..." />
+            </label>
+          </div>
+
+          <label class="spine-field">
+            <span>السياسة الملزمة المترتبة عليها في عملنا</span>
+            <textarea id="add-pol-mandate" rows="2" required placeholder="ما يُفرض أو يُحظر عملياً بموجب هذه القاعدة..."></textarea>
+          </label>
+
+          <label class="spine-field">
+            <span>مسار التغذية للمراحل التالية</span>
+            <input type="text" id="add-pol-feeds" placeholder="مثال: تغذي المرحلة الثالثة والرابعة عند فتحهما" />
+          </label>
+
+          <div class="spine-form-actions">
+            <button type="button" class="hv-back-btn" data-close-add="true">إلغاء</button>
+            <button type="submit" class="hv-submit-btn">اعتماد البطاقة في المصفوفة ⟵</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- السكربتات التأسيسية -->
+  <script src="js/data.js"></script>
+  <script src="js/engine-3d.js"></script>
+  <script src="js/hierarchy-view.js"></script>
+  <script src="js/neural-canvas.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      var mode = p.get('mode');
+      var t = p.get('t');
+      if (mode === 'hierarchy' && window.__setSpineDebugTime) {
+        window.__setSpineDebugTime(30, 'hierarchy', {
+          view: p.get('view') || 'stages',
+          wingId: p.get('wing') || null,
+          branchId: p.get('branch') || null,
+          itemId: p.get('item') || null,
+          modal: p.get('modal') || null
+        });
+      } else if (mode === 'network' && window.__setSpineDebugTime) {
+        window.__setSpineDebugTime(30, 'network', {
+          lens: p.get('lens') || null,
+          select: p.get('select') || 'nn-pol-isolation'
+        });
+      } else if (t !== null && window.__setSpineDebugTime) {
+        window.__setSpineDebugTime(parseFloat(t));
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العصب الناظم للحراك المصري — المنصة المعمارية والقرائية (٠.٧)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/spine-architecture.css" />
+  <link rel="stylesheet" href="css/curator.css" />
+</head>
+<body>
+
+  <!-- ١. الشريط العلوي الموحد والمنظم -->
+  <header class="app-topbar" role="banner">
+    <div class="topbar-right">
+      <div class="brand-lockup">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-name">العصب الناظم</span>
+        <span class="brand-ver">٠.٧</span>
+      </div>
+
+      <nav class="mode-segmented" aria-label="طريقة استعراض المنصة">
+        <button type="button" class="mode-btn active" data-view-mode="map">الخريطة المعمارية</button>
+        <button type="button" class="mode-btn" data-view-mode="atlas">القراءة المنظمة للمحطات</button>
+        <button type="button" class="mode-btn" data-view-mode="vault">مكتبة المحاضر والملفات <span class="mode-count">٢٤</span></button>
+      </nav>
+    </div>
+
+    <div id="topbar-zone-filters" class="topbar-center" role="group" aria-label="تصفية الطبقات">
+      <button type="button" class="zone-chip active" data-zone-filter="all">الكل</button>
+      <button type="button" class="zone-chip z-strat" data-zone-filter="strategic"><span class="z-ico">▲</span><span>الاستراتيجي</span></button>
+      <button type="button" class="zone-chip z-spine" data-zone-filter="spine"><span class="z-ico">◆</span><span>المحطات</span></button>
+      <button type="button" class="zone-chip z-ops" data-zone-filter="operational"><span class="z-ico">▼</span><span>التشغيلي</span></button>
+      <button type="button" class="zone-chip z-ref" data-zone-filter="reference"><span class="z-ico">▣</span><span>المراجع</span></button>
+    </div>
+
+    <div class="topbar-left">
+      <button id="btn-start-guided" class="top-action-btn primary-read-btn" type="button" title="فتح القراءة المتسلسلة الكاملة من الإطار التأسيسي حتى آخر محطة">
+        <span>القراءة المتسلسلة</span>
+        <span aria-hidden="true">⟵</span>
+      </button>
+
+      <button id="btn-open-search" class="top-action-btn" type="button" title="بحث سريع في كافة البطاقات والملفات (/)">
+        <span>بحث</span>
+        <kbd>/</kbd>
+      </button>
+
+      <button id="btn-open-curator" class="top-action-btn curator-pill-btn" type="button" hidden title="مراجعة واعتماد العُقد الاستراتيجية المقترحة من أمين العصب">
+        <span class="curator-pulse-dot"></span>
+        <span id="curator-pill-txt">أمين العصب ✦</span>
+      </button>
+
+      <button id="btn-toggle-edit" class="top-action-btn edit-toggle-btn" type="button" title="تفعيل أو إيقاف وضع التحرير وإضافة العُقد">
+        <span>تحرير ✎</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- شريط أدوات التحرير الإضافي (يظهر فقط عند تفعيل وضع التحرير) -->
+  <div id="edit-toolbar" class="edit-toolbar" hidden>
+    <span class="edit-toolbar-label">وضع التحرير مفعّل: اسحب أي بطاقة لتعديل موضعها، أو افتحها لتعديل نصها</span>
+    <div class="edit-toolbar-actions">
+      <button id="btn-add-node" type="button" class="et-btn primary">+ إضافة بطاقة جديدة</button>
+      <button id="btn-reset-coords" type="button" class="et-btn">إعادة ضبط المواضع الهندسية</button>
+      <button id="btn-export-json" type="button" class="et-btn">تصدير نسخة احتياطية</button>
+      <label class="et-btn">استيراد نسخة<input id="input-import-json" type="file" accept="application/json,.json" hidden /></label>
+      <button id="btn-factory-reset" type="button" class="et-btn danger">استعادة الأصل المعتمد</button>
+    </div>
+  </div>
+
+  <!-- ٢. المنظور الأول: الخريطة المعمارية التفاعلية (ثلاث طبقات صافية بلا تداخل) -->
+  <main id="view-map" class="workspace-view active" aria-label="الخريطة المعمارية للعصب الناظم">
+    <div id="map-viewport" class="map-viewport">
+      <div id="world-stage" class="world-stage">
+        <svg id="world-svg" class="world-svg" width="5600" height="2200" viewBox="-2300 -1100 5600 2200" aria-hidden="true"></svg>
+        <div id="world-bands" class="world-bands" aria-hidden="true"></div>
+        <div id="world-nodes" class="world-nodes"></div>
+      </div>
+    </div>
+
+    <!-- شريط التنقل السريع بين المحطات التسع أسفل الخريطة -->
+    <footer class="station-navigator" aria-label="شريط الانتقال السريع بين المحطات">
+      <div id="station-nav-pills" class="station-nav-pills"></div>
+      <div class="nav-zoom-controls">
+        <button id="btn-nav-ref" type="button" class="nav-ref-btn" title="الانتقال إلى ركن المحاضر والوثائق على الخريطة">▣ ركن المحاضر</button>
+        <span class="nav-sep"></span>
+        <button id="btn-zoom-out" type="button" class="zoom-btn" title="تصغير">−</button>
+        <span id="zoom-pct" class="zoom-pct">٧٥٪</span>
+        <button id="btn-zoom-in" type="button" class="zoom-btn" title="تكبير">+</button>
+        <button id="btn-fit-focus" type="button" class="zoom-fit-btn" title="العودة لمشهد الانطلاق القرائي الواضح">مشهد الانطلاق</button>
+        <button id="btn-fit-all" type="button" class="zoom-fit-btn" title="إظهار اللوحة الكاملة من البداية للنهاية">المشهد الكلي</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ٣. المنظور الثاني: القراءة المنظمة للمحطات (عرض كتابي هادئ محطة بمحطة) -->
+  <section id="view-atlas" class="workspace-view atlas-view" aria-label="القراءة المنظمة للمحطات">
+    <div class="atlas-layout">
+      <aside class="atlas-sidebar" aria-label="فهرس المحطات">
+        <div class="atlas-side-head">
+          <h3>فهرس محطات العصب</h3>
+          <p>اختر أي محطة لقراءة ركائزها الاستراتيجية العلوية وخططها التشغيلية السفلية معاً</p>
+        </div>
+        <div id="atlas-toc" class="atlas-toc"></div>
+      </aside>
+      <div id="atlas-content" class="atlas-content"></div>
+    </div>
+  </section>
+
+  <!-- ٤. المنظور الثالث: مكتبة المحاضر والملفات المرجعية الكاملة -->
+  <section id="view-vault" class="workspace-view vault-view" aria-label="مكتبة المحاضر والملفات المرجعية">
+    <div class="vault-container">
+      <header class="vault-hero">
+        <div>
+          <div class="vault-eyebrow">▣ الذاكرة التوثيقية الكاملة للمنظومة</div>
+          <h2>خزانة محاضر الاجتماعات والوثائق المرجعية القابلة للتحميل</h2>
+          <p>تضم كل بطاقة خلاصة نصية وافية لما دار وحُسم في الاجتماع أو الوثيقة، مع العُقد الاستراتيجية والتشغيلية الصادرة عنها، وأزرار الاستعراض والتحميل المباشر للملفات الأصلية الكاملة.</p>
+        </div>
+        <div class="vault-stats" id="vault-stats"></div>
+      </header>
+      <div id="vault-grid" class="vault-grid"></div>
+    </div>
+  </section>
+
+  <!-- ٥. غرفة القراءة التحريرية للبطاقة (تفتح بضغطة واحدة على أي بطاقة) -->
+  <div id="reader-backdrop" class="reader-backdrop" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+    <article class="reader-sheet">
+      <header class="reader-topbar">
+        <div class="reader-top-right">
+          <button id="reader-back-btn" type="button" class="reader-pill-btn back-btn" hidden>↩ رجوع للسابقة</button>
+          <span id="reader-zone-badge" class="reader-zone-badge"></span>
+          <span id="reader-station-crumb" class="reader-station-crumb"></span>
+        </div>
+        <div class="reader-top-left">
+          <button id="reader-locate-btn" type="button" class="reader-pill-btn" title="إغلاق القراءة والتركيز على هذه البطاقة في الخريطة المعمارية">موقعها على الخريطة ◎</button>
+          <button id="reader-edit-btn" type="button" class="reader-pill-btn">تحرير النص ✎</button>
+          <button id="reader-close-btn" type="button" class="reader-close-btn" title="إغلاق (Esc)">إغلاق ✕</button>
+        </div>
+      </header>
+
+      <!-- شريط العائلة الموضعية للمحطة (يمنح القارئ خريطة فورية لما يعلو المحطة وما ينزل تحتها ومراجعها) -->
+      <div id="reader-family-bar" class="reader-family-bar"></div>
+
+      <!-- متن القراءة الفسيح أو نموذج التحرير -->
+      <div id="reader-scroll" class="reader-scroll">
+        <div id="reader-body" class="reader-body"></div>
+      </div>
+
+      <!-- شريط التنقل المتسلسل المنطقي أسفل البطاقة -->
+      <footer class="reader-footer">
+        <button id="reader-prev-btn" type="button" class="reader-seq-btn">
+          <span class="seq-dir">⟶ السابقة</span>
+          <span id="reader-prev-label" class="seq-title"></span>
+        </button>
+
+        <div class="reader-seq-progress">
+          <span id="reader-seq-counter"></span>
+          <small>الأسهم ⇄ للتنقل بين البطاقات • Esc للإغلاق</small>
+        </div>
+
+        <button id="reader-next-btn" type="button" class="reader-seq-btn primary">
+          <span class="seq-dir">التالية ⟵</span>
+          <span id="reader-next-label" class="seq-title"></span>
+        </button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- ٦. نافذة البحث الفوري الشامل -->
+  <div id="search-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="البحث في العصب الناظم">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input id="search-input" type="text" placeholder="ابحث عن أي محطة، قاعدة استراتيجية، أداة تشغيلية، أو محضر اجتماع…" autocomplete="off" />
+        <button id="search-close" type="button" class="reader-pill-btn">إغلاق</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- ٧. نافذة إضافة بطاقة جديدة -->
+  <div id="add-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="إضافة بطاقة جديدة">
+    <div class="add-dialog">
+      <header class="add-dialog-head">
+        <h3>إضافة بطاقة جديدة في العصب الناظم</h3>
+        <button id="add-modal-close" type="button" class="reader-close-btn">✕</button>
+      </header>
+      <form id="add-node-form" class="add-form">
+        <div class="form-row-2">
+          <label>
+            <span>طبقة البطاقة وموضعها المعماري</span>
+            <select id="add-zone" required>
+              <option value="strategic">▲ عقدة استراتيجية علوية (تغذي المحطة بلا تفاصيل تشغيلية)</option>
+              <option value="operational">▼ عقدة تشغيلية سفلية (تنفيذ وأدوات مباشرة بلا تنظير)</option>
+              <option value="reference">▣ كرت مرجعي / محضر اجتماع موثق</option>
+            </select>
+          </label>
+          <label id="add-station-wrap">
+            <span>المحطة المحورية التابعة لها</span>
+            <select id="add-parent"></select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>
+            <span>العنوان الكامل للبطاقة</span>
+            <input id="add-title" type="text" required placeholder="مثال: قاعدة التدرج في بناء الثقة الميدانية…" />
+          </label>
+          <label>
+            <span>العنوان المختصر على الخريطة (٣–٥ كلمات)</span>
+            <input id="add-short" type="text" required placeholder="مثال: التدرج في بناء الثقة" />
+          </label>
+        </div>
+        <label>
+          <span>وصف تمهيدي موجز للخريطة (سطر واحد يوضح الفكرة)</span>
+          <input id="add-preview" type="text" placeholder="ملخص سريع يظهر داخل بطاقة الخريطة…" />
+        </label>
+        <label>
+          <span>المدخل الكاشف للبطاقة (الفقرة الافتتاحية الواضحة)</span>
+          <textarea id="add-lead" rows="3" required placeholder="اكتب المدخل الواضح الذي ينفي الجهالة ويبين المقصود مباشرةً…"></textarea>
+        </label>
+        <label>
+          <span>التفصيل المنظم (يدعم روابط العُقد بصيغة [[معرف-العقدة|النص]])</span>
+          <textarea id="add-body" rows="4" placeholder="اشرح المحاور بوضوح؛ كل فقرة في سطر مستقل…"></textarea>
+        </label>
+        <label>
+          <span>القاعدة الحاكمة الختامية</span>
+          <input id="add-axiom" type="text" placeholder="خلاصة حاكمة مركزة في جملة واحدة…" />
+        </label>
+        <div class="add-form-actions">
+          <button type="button" id="add-cancel-btn" class="reader-pill-btn">إلغاء</button>
+          <button type="submit" class="top-action-btn primary-read-btn">حفظ وغرس في اللوحة ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ٨. غرفة مراجعة واعتماد أمين العصب النخبوي السحابي -->
+  <div id="curator-backdrop" class="curator-backdrop" role="dialog" aria-modal="true" aria-label="غرفة اعتماد أمين العصب">
+    <div class="curator-modal">
+      <div class="curator-topbar">
+        <div class="curator-head-right">
+          <div class="curator-emblem" aria-hidden="true">✦</div>
+          <div class="curator-head-titles">
+            <h3>غرفة اعتماد أمين العصب النخبوي</h3>
+            <p>مراجعة الخلاصات المصقولة الحصرية للعصب الناظم واعتماد غرسها بضغطة واحدة</p>
+          </div>
+        </div>
+        <div class="curator-head-actions">
+          <button id="curator-tab-proposed" class="curator-tab-btn active" type="button">بانتظار الاعتماد (٠)</button>
+          <button id="curator-tab-approved" class="curator-tab-btn" type="button">معتمدة ومندمجة (٠)</button>
+          <button id="curator-approve-all" class="curator-approve-all-btn" type="button" hidden>اعتماد الكل دفعة واحدة ✓</button>
+          <button id="curator-close" class="curator-close-btn" type="button">إغلاق ✕</button>
+        </div>
+      </div>
+      <div class="curator-body">
+        <aside id="curator-sidebar" class="curator-sidebar"></aside>
+        <section id="curator-stage" class="curator-stage"></section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/spine-app.js"></script>
+  <script src="js/cloud-curator.js"></script>
+</body>
+</html>

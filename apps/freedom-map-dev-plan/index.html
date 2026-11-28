@@ -1,0 +1,608 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+<meta charset="UTF-8">
+<title>خريطة الحرية — وثيقة التطوير</title>
+<style>
+@font-face { font-family: "Cairo"; src: url("dev_plan_assets/Cairo.ttf"); font-weight: 200 1000; }
+@font-face { font-family: "Plex"; src: url("dev_plan_assets/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("dev_plan_assets/IBMPlexSansArabic-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Plex"; src: url("dev_plan_assets/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Plex"; src: url("dev_plan_assets/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+
+:root{
+  --paper:#F6F3EE; --paper-2:#EFEAE2; --ink:#141414; --ink-2:#2A2724;
+  --body:#3D3934; --muted:#8A837A; --line:#DDD6CB;
+  --red:#D7261E; --red-dark:#A81B14; --orange:#EB5E1C; --tg:#229ED9;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:A4;margin:0}
+html,body{background:#888}
+body{font-family:"Plex",sans-serif;color:var(--body);font-size:9.6pt;line-height:1.75}
+h1,h2,h3,h4,.cairo{font-family:"Cairo",sans-serif;color:var(--ink)}
+
+.page{width:210mm;height:297mm;background:var(--paper);position:relative;overflow:hidden;
+  padding:15mm 16mm 0;page-break-after:always;margin:0 auto}
+.page:last-child{page-break-after:auto}
+
+/* ---------- running header / footer ---------- */
+.run-head{display:flex;justify-content:space-between;align-items:center;height:12mm}
+.run-head .section{font-family:"Cairo";font-weight:700;font-size:9pt;color:var(--muted);letter-spacing:0}
+.run-head .section b{color:var(--red);font-weight:800;margin-left:6px}
+.fox{width:12mm;height:12mm;object-fit:contain;mix-blend-mode:multiply}
+.run-foot{position:absolute;bottom:10mm;right:16mm;left:16mm;display:flex;justify-content:space-between;
+  align-items:center;font-size:8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:3.5mm}
+.run-foot .pg{font-family:"Cairo";font-weight:800;color:var(--ink);font-size:10pt}
+
+/* ---------- page titles ---------- */
+.kicker{font-family:"Cairo";font-weight:800;font-size:9pt;color:var(--red);margin-top:9mm}
+.ptitle{font-weight:900;font-size:25pt;line-height:1.3;margin-top:1mm}
+.plead{font-size:10.5pt;color:var(--body);max-width:150mm;margin-top:2.5mm;line-height:1.8}
+.rule{width:18mm;height:1.6mm;background:var(--red);margin-top:5mm;border-radius:2px}
+
+/* =========================================================
+   COVER
+   ========================================================= */
+.cover{padding:0}
+.cover-top{padding:16mm 16mm 0;display:flex;justify-content:space-between;align-items:center}
+.cover-top .tag{font-family:"Cairo";font-weight:700;font-size:9pt;background:var(--paper-2);padding:1.5mm 4mm;border-radius:2mm;color:var(--ink)}
+.cover-top .fox{width:20mm;height:20mm}
+.cover-title{padding:20mm 16mm 0}
+.cover-title .pre{font-family:"Cairo";font-weight:700;font-size:15pt;color:var(--ink-2)}
+.cover-title h1{font-weight:1000;font-size:62pt;line-height:1.15;color:var(--ink);margin-top:2mm}
+.cover-title h1 span{color:var(--red)}
+.cover-title p{font-size:12pt;max-width:140mm;margin-top:6mm;line-height:1.85;color:var(--body)}
+.cover-block{position:absolute;right:16mm;left:16mm;top:150mm;height:72mm;border-radius:5mm;
+  background:linear-gradient(135deg,var(--red) 0%,var(--orange) 100%);color:#fff;padding:10mm 11mm;
+  display:grid;grid-template-columns:repeat(3,1fr);align-items:end;overflow:hidden}
+.cover-block::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.18),transparent 45%)}
+.cover-block .label{position:absolute;top:9mm;right:11mm;font-family:"Cairo";font-weight:700;font-size:10.5pt;opacity:.95}
+.stat{position:relative;border-right:1px solid rgba(255,255,255,.35);padding-right:6mm}
+.stat:first-of-type{border-right:none;padding-right:0}
+.stat b{display:block;font-family:"Cairo";font-weight:900;font-size:44pt;line-height:1}
+.stat span{display:block;font-size:10pt;margin-top:3mm;opacity:.95}
+.toc{position:absolute;right:16mm;left:16mm;top:232mm;display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.toc div{border-top:2px solid var(--ink);padding-top:3mm}
+.toc i{font-style:normal;font-family:"Cairo";font-weight:800;color:var(--red);font-size:9pt}
+.toc h4{font-size:10.5pt;font-weight:800;line-height:1.45;margin-top:1mm}
+.cover-foot{position:absolute;bottom:10mm;right:16mm;left:16mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--muted)}
+.cover-foot b{color:var(--ink);font-family:"Cairo"}
+
+/* =========================================================
+   PHONE MOCKUPS PAGE
+   ========================================================= */
+.mock-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:8mm}
+.mock-col h3{font-size:12pt;font-weight:800;margin-bottom:1mm}
+.mock-col .cap{font-size:9pt;color:var(--muted);margin-bottom:5mm;line-height:1.6}
+.phone{width:66mm;height:128mm;margin:0 auto;background:var(--ink);border-radius:9mm;padding:2.6mm;position:relative;
+  box-shadow:0 6mm 14mm rgba(20,20,20,.18)}
+.screen{width:100%;height:100%;background:#FBF9F5;border-radius:6.8mm;position:relative;padding:4mm 3.6mm}
+.notch{position:absolute;top:2.2mm;left:50%;transform:translateX(-50%);width:18mm;height:4.2mm;background:var(--ink);border-radius:3mm;z-index:3}
+.s-head{display:flex;justify-content:space-between;align-items:center;margin-top:4mm}
+.s-head img{width:7mm;height:7mm;mix-blend-mode:multiply}
+.s-head span{font-family:"Cairo";font-weight:800;font-size:6.5pt;color:var(--ink)}
+.s-hero{margin-top:3mm}
+.s-hero h5{font-family:"Cairo";font-weight:900;font-size:10.5pt;line-height:1.35;color:var(--ink)}
+.s-hero h5 em{font-style:normal;color:var(--red)}
+.s-hero p{font-size:5.6pt;line-height:1.6;color:var(--body);margin-top:1mm}
+.s-safe{display:flex;gap:1.2mm;margin-top:1.6mm;flex-wrap:wrap}
+.s-safe span{font-size:4.8pt;background:#EDE7DD;color:var(--ink-2);padding:.4mm 1.6mm;border-radius:2mm}
+.s-cta{margin-top:3mm;background:var(--ink);color:#fff;border-radius:2.4mm;text-align:center;padding:2.3mm 0;
+  font-family:"Cairo";font-weight:800;font-size:7.6pt}
+.s-counter{margin-top:3mm;border-radius:2.6mm;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;
+  text-align:center;padding:2.6mm 2mm}
+.s-counter small{font-size:5.3pt;display:block;opacity:.95}
+.s-counter b{display:block;font-family:"Cairo";font-weight:900;font-size:15pt;line-height:1.2}
+.s-map{margin-top:3mm;background:#fff;border:1px solid var(--line);border-radius:2.6mm;padding:2.2mm 2.4mm}
+.s-map .t{font-family:"Cairo";font-weight:800;font-size:6pt;color:var(--ink);margin-bottom:1.2mm}
+.bar{display:grid;grid-template-columns:13mm 1fr 6mm;align-items:center;gap:1.4mm;font-size:5pt;margin-top:.9mm}
+.bar i{display:block;height:1.5mm;background:#EAE4DA;border-radius:1mm;position:relative;overflow:hidden}
+.bar i::after{content:"";position:absolute;inset:0 0 0 auto;width:var(--w);background:var(--c);border-radius:1mm}
+.bar b{font-weight:700;color:var(--ink);text-align:left}
+.badge{position:absolute;width:6mm;height:6mm;border-radius:50%;background:var(--red);color:#fff;
+  font-family:"Cairo";font-weight:900;font-size:7.5pt;display:flex;align-items:center;justify-content:center;
+  right:-9mm;border:1.2mm solid var(--paper);box-sizing:content-box}
+
+/* modal mock */
+.dim{position:absolute;inset:0;background:rgba(20,20,20,.55);z-index:1;border-radius:6.8mm}
+.ghost{opacity:.9}
+.modal{position:absolute;z-index:2;right:3mm;left:3mm;top:27mm;background:#fff;border-radius:3.4mm;padding:4mm 3.4mm;text-align:center}
+.modal .ok{width:9mm;height:9mm;border-radius:50%;background:#1D7A4A;color:#fff;margin:0 auto;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:10pt}
+.modal h6{font-family:"Cairo";font-weight:900;font-size:8.6pt;color:var(--ink);margin-top:1.8mm;line-height:1.4}
+.modal .rank{font-size:5.6pt;color:var(--body);margin-top:.8mm}
+.modal .rank b{color:var(--red)}
+.warn{margin-top:2.4mm;background:#FFF6DD;border:1px solid #F0C24B;border-radius:2mm;padding:1.6mm 2mm;text-align:right;font-size:5.1pt;line-height:1.6;color:#6B4A07}
+.warn b{display:block;font-family:"Cairo";font-weight:800;font-size:5.8pt;color:#5A3D03}
+.tick{display:flex;align-items:center;gap:1.2mm;margin-top:1.6mm;font-size:5.1pt;color:var(--ink-2);justify-content:flex-start}
+.tick span{width:2.6mm;height:2.6mm;border-radius:.6mm;background:var(--ink);display:inline-block}
+.tg{margin-top:2mm;background:var(--tg);color:#fff;border-radius:2.2mm;padding:2.1mm 0;font-family:"Cairo";font-weight:800;font-size:7pt}
+.share{margin-top:1.4mm;border:1px solid var(--line);border-radius:2.2mm;padding:1.5mm 0;font-family:"Cairo";font-weight:700;font-size:6pt;color:var(--ink)}
+
+.legend{margin-top:7mm;display:grid;gap:2.4mm}
+.legend div{display:grid;grid-template-columns:7mm 1fr;gap:2mm;align-items:start;font-size:8.6pt;line-height:1.6}
+.legend i{font-style:normal;width:6mm;height:6mm;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:"Cairo";font-weight:900;font-size:7.5pt;margin-top:.4mm}
+.legend i.dark{background:var(--ink)}
+.legend b{font-family:"Cairo";color:var(--ink);font-weight:800}
+
+/* =========================================================
+   ITEM ROWS
+   ========================================================= */
+.items{margin-top:7mm;border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:15mm 62mm 1fr;gap:0 6mm;padding:5.6mm 0 5.8mm;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.num{font-family:"Cairo";font-weight:900;font-size:24pt;line-height:1;color:var(--red)}
+.item h3{font-size:12.5pt;font-weight:800;line-height:1.45}
+.goal{margin-top:2mm;font-size:8.9pt;line-height:1.7;color:var(--body)}
+.goal::before{content:"الهدف";display:block;font-family:"Cairo";font-weight:800;font-size:7.6pt;color:var(--red);margin-bottom:.3mm}
+.steps{list-style:none;display:grid;gap:1.6mm}
+.steps li{position:relative;padding-right:5mm;font-size:9.1pt;line-height:1.7}
+.steps li::before{content:"";position:absolute;right:0;top:2.6mm;width:2.4mm;height:.7mm;background:var(--orange);border-radius:1px}
+.steps li b{font-family:"Cairo";font-weight:800;color:var(--ink)}
+.impact{margin-top:2.6mm;display:inline-flex;gap:2mm;align-items:baseline;background:var(--paper-2);border-radius:1.6mm;padding:1mm 3mm;font-size:8.4pt;color:var(--ink-2)}
+.impact b{font-family:"Cairo";font-weight:800;color:var(--ink);font-size:7.8pt}
+
+/* =========================================================
+   DARK SECURITY PAGE
+   ========================================================= */
+.dark{background:var(--ink);color:#CFC8BE}
+.dark h1,.dark h2,.dark h3,.dark .ptitle{color:#fff}
+.dark .plead{color:#B9B1A6}
+.dark .run-head .section{color:#8C857C}
+.dark .run-foot{border-top-color:#333;color:#8C857C}
+.dark .run-foot .pg{color:#fff}
+.dark .items{border-top-color:#fff}
+.dark .item{border-bottom-color:#2E2B28}
+.dark .goal{color:#B9B1A6}
+.dark .goal::before{color:var(--orange)}
+.dark .steps li{color:#DDD6CC}
+.dark .steps li b{color:#fff}
+.dark .num{color:var(--orange)}
+.dark .impact{background:#232120;color:#E6DFD4}
+.dark .impact b{color:var(--orange)}
+.wordmark{height:11mm;border-radius:1.4mm}
+
+/* =========================================================
+   STRATEGY PAGE
+   ========================================================= */
+.analysis{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:7mm}
+.an{border-top:2px solid var(--ink);padding-top:4mm;display:flex;flex-direction:column}
+.an p{flex:1}
+.an i{font-style:normal;font-family:"Cairo";font-weight:900;font-size:26pt;color:var(--red);line-height:1}
+.an h3{font-size:12pt;font-weight:800;margin-top:2.4mm;line-height:1.45}
+.an p{font-size:8.9pt;line-height:1.8;margin-top:2mm}
+.an .rule-line{margin-top:3mm;font-family:"Cairo";font-weight:800;font-size:8.6pt;color:var(--ink);background:var(--paper-2);padding:2mm 3mm;border-radius:1.6mm;line-height:1.6}
+
+.phases{margin-top:9mm}
+.phases h2,.waves h2{font-size:14pt;font-weight:900}
+.phase-track{display:grid;grid-template-columns:repeat(3,1fr);margin-top:4mm;position:relative}
+.phase{padding:0 0 0 5mm;position:relative}
+.phase .dot{width:5mm;height:5mm;border-radius:50%;background:var(--paper);border:1.4mm solid var(--red);position:relative;z-index:2}
+.phase-track::before{content:"";position:absolute;top:2.5mm;right:2mm;left:6mm;height:.6mm;background:var(--line);z-index:1}
+.phase small{display:block;margin-top:2.6mm;font-family:"Cairo";font-weight:800;color:var(--red);font-size:8pt}
+.phase h4{font-size:11pt;font-weight:800;margin-top:.4mm}
+.phase p{font-size:8.6pt;line-height:1.7;margin-top:1.2mm}
+
+.waves{margin-top:9mm}
+.wave-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4mm}
+.wave{border-radius:3mm;padding:4.5mm 5mm;background:#fff;border:1px solid var(--line)}
+.wave.hot{background:var(--ink);border-color:var(--ink)}
+.wave.hot h4,.wave.hot .w-items b{color:#fff}
+.wave.hot small,.wave.hot .w-items{color:#C8C0B5}
+.wave small{font-family:"Cairo";font-weight:800;font-size:8pt;color:var(--red)}
+.wave.hot small{color:var(--orange)}
+.wave h4{font-size:11pt;font-weight:800;margin-top:.4mm}
+.w-items{margin-top:2.4mm;display:grid;gap:1.2mm;font-size:8.5pt;line-height:1.55}
+.w-items b{font-family:"Cairo";font-weight:800;color:var(--red);margin-left:1.6mm}
+.wave.hot .w-items b{color:var(--orange)}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     ١ — الغلاف
+     ===================================================================== -->
+<section class="page cover">
+  <div class="cover-top">
+    <span class="tag">#الشعب_صاحب_القرار</span>
+    <img class="fox" src="dev_plan_assets/logo-fox.png" alt="">
+  </div>
+
+  <div class="cover-title">
+    <div class="pre">وثيقة التطوير الاستراتيجي — النسخة النهائية</div>
+    <h1>خريطة<br><span>الحرية</span></h1>
+    <p>كيف نحوّل الموقع من استمارة جافة إلى منصة حشد وتنظيم آمنة، تأخذ الزائر من الفهم إلى التصويت، ومن التصويت إلى اللجان الشعبية في منطقته.</p>
+  </div>
+
+  <div class="cover-block">
+    <div class="label">الوثيقة في أرقام</div>
+    <div class="stat"><b>١٢</b><span>تعديلاً مطلوباً بهدف واضح وخطوات تنفيذ</span></div>
+    <div class="stat"><b>٣</b><span>محاور: الواجهة، رحلة العضو، والأمن</span></div>
+    <div class="stat"><b>٣</b><span>موجات تنفيذ مرتبة حسب الأولوية</span></div>
+  </div>
+
+  <div class="toc">
+    <div><i>٠٢</i><h4>الصورة الجديدة للموقع</h4></div>
+    <div><i>٠٣</i><h4>الواجهة والهوية والخطاب</h4></div>
+    <div><i>٠٤ — ٠٥</i><h4>رحلة العضو والتحصين الأمني</h4></div>
+    <div><i>٠٦</i><h4>التصور الاستراتيجي وخطة التنفيذ</h4></div>
+  </div>
+
+  <div class="cover-foot"><span>حركة جيل زد</span><b>٠١</b></div>
+</section>
+
+<!-- =====================================================================
+     ٢ — الصورة الجديدة للموقع
+     ===================================================================== -->
+<section class="page">
+  <div class="run-head"><span class="section"><b>٠٢</b>الصورة الجديدة للموقع</span><img class="fox" src="dev_plan_assets/logo-fox.png" alt=""></div>
+
+  <div class="kicker">قبل التفاصيل</div>
+  <h2 class="ptitle">شاشتان تلخّصان كل التغيير</h2>
+  <p class="plead">الصفحة الرئيسية تُقرأ من الأعلى للأسفل بترتيب واحد واضح، وبعد التصويت مباشرة تظهر دعوة اللجان الشعبية في قلب الشاشة لا في سقفها.</p>
+
+  <div class="mock-wrap">
+    <!-- الصفحة الرئيسية -->
+    <div class="mock-col">
+      <h3>الصفحة الرئيسية</h3>
+      <div class="cap">الزائر يفهم، ثم يسجّل، ثم يرى حجم الحراك، ثم يستكشف محافظته.</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="s-head"><span>خريطة الحرية</span><img src="dev_plan_assets/logo-fox.png" alt=""></div>
+
+          <div class="s-hero" style="position:relative">
+            <span class="badge" style="top:1mm">١</span>
+            <h5>صوتك يرسم<br><em>خريطة الحرية</em></h5>
+            <p>سجّل حضورك في محافظتك ومنطقتك، وشاهد مصر كلها تتحرك معك.</p>
+            <div class="s-safe"><span>بلا اسم حقيقي</span><span>بلا رقم هاتف</span><span>بلا تحديد موقع</span></div>
+          </div>
+
+          <div style="position:relative">
+            <span class="badge" style="top:2.6mm">٢</span>
+            <div class="s-cta">التسجيل في يوم الكرامة ←</div>
+          </div>
+
+          <div style="position:relative">
+            <span class="badge" style="top:5mm">٣</span>
+            <div class="s-counter"><small>إجمالي المصوتين في مصر</small><b>٨٬٠٠٠٬٠٠٠+</b><small>ليعلموا أن الشعب المصري ما زال حياً</small></div>
+          </div>
+
+          <div style="position:relative">
+            <span class="badge" style="top:6mm">٤</span>
+            <div class="s-map">
+              <div class="t">تقدّم المحافظات من هدفها السكاني</div>
+              <div class="bar"><span>القاهرة</span><i style="--w:78%;--c:#1F894C"></i><b>٧٨٪</b></div>
+              <div class="bar"><span>الإسكندرية</span><i style="--w:61%;--c:#97BE3E"></i><b>٦١٪</b></div>
+              <div class="bar"><span>الجيزة</span><i style="--w:44%;--c:#F1BC46"></i><b>٤٤٪</b></div>
+              <div class="bar"><span>الشرقية</span><i style="--w:27%;--c:#ED7629"></i><b>٢٧٪</b></div>
+              <div class="bar"><span>أسوان</span><i style="--w:12%;--c:#CA3D3A"></i><b>١٢٪</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <div><i>١</i><span><b>تعريف ودرع ثقة:</b> لماذا نسجّل، وماذا لا نطلب منك.</span></div>
+        <div><i>٢</i><span><b>زر واحد واضح</b> في الصدارة يفتح صفحة التسجيل.</span></div>
+        <div><i>٣</i><span><b>عداد إجمالي المصوتين</b> لصناعة الإحساس بالكتلة.</span></div>
+        <div><i>٤</i><span><b>نسب المحافظات</b> محسوبة من عدد السكان لا من رقم ثابت.</span></div>
+      </div>
+    </div>
+
+    <!-- بعد التصويت -->
+    <div class="mock-col">
+      <h3>لحظة ما بعد التصويت</h3>
+      <div class="cap">بطاقة في منتصف الشاشة تلتقط العضو في ذروة حماسه وتنقله للخطوة التالية.</div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="ghost">
+            <div class="s-head"><span>خريطة الحرية</span><img src="dev_plan_assets/logo-fox.png" alt=""></div>
+            <div class="s-hero"><h5>صوتك يرسم<br><em>خريطة الحرية</em></h5></div>
+            <div class="s-counter"><small>إجمالي المصوتين في مصر</small><b>٨٬٠٠٠٬٠٠١</b></div>
+            <div class="s-map" style="height:30mm"></div>
+          </div>
+          <div class="dim"></div>
+          <div class="modal">
+            <div class="ok">✓</div>
+            <h6>تم تسجيل صوتك في<br>محافظة الجيزة</h6>
+            <div class="rank">محافظتك الآن عند <b>٤٤٪</b> من هدفها</div>
+            <div class="warn"><b>قبل الانضمام: احمِ هويتك</b>من إعدادات الخصوصية في تليجرام اجعل رقم هاتفك ظاهراً لـ«لا أحد»، واحذف اسمك الحقيقي وصورتك.</div>
+            <div class="tick"><span></span>راجعت إعدادات خصوصيتي</div>
+            <div class="tg">شارك في اللجان الشعبية بمنطقتك</div>
+            <div class="share">ادعُ أبناء محافظتك</div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <div><i class="dark">✓</i><span><b>تهنئة وترتيب المحافظة</b> بدل رسالة شكر تختفي بعد ثانيتين.</span></div>
+        <div><i class="dark">!</i><span><b>تحذير خصوصية إجباري</b> لا يُفعَّل الزر قبل تأكيده.</span></div>
+        <div><i class="dark">←</i><span><b>«شارك في اللجان الشعبية»</b> بدل «وثّق حسابك».</span></div>
+        <div><i class="dark">+</i><span><b>زر دعوة</b> يحوّل كل مصوّت إلى ناشر للرابط.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>خريطة الحرية — وثيقة التطوير</span><span class="pg">٠٢</span></div>
+</section>
+
+<!-- =====================================================================
+     ٣ — المحور الأول
+     ===================================================================== -->
+<section class="page">
+  <div class="run-head"><span class="section"><b>٠٣</b>المحور الأول</span><img class="fox" src="dev_plan_assets/logo-fox.png" alt=""></div>
+  <div class="kicker">المحور الأول</div>
+  <h2 class="ptitle">الواجهة والهوية والخطاب</h2>
+  <p class="plead">أربعة تعديلات تجعل الزائر يفهم الموقع في ثوانٍ، ويثق فيه، ويشعر أنه يخاطب جيله.</p>
+
+  <div class="items">
+    <div class="item">
+      <div class="num">٠١</div>
+      <div><h3>هوية جيل زد وخط عربي عصري</h3><p class="goal">إخراج الموقع من شكل الاستمارة الحكومية إلى هوية شبابية تبني الثقة من النظرة الأولى.</p></div>
+      <div>
+        <ul class="steps">
+          <li>شعار الحركة في رأس الصفحة بدل المربع ذي الحرفين الأجنبيين.</li>
+          <li>حذف كل الكلمات الأجنبية الصغيرة المكتوبة فوق العناوين العربية.</li>
+          <li>تضمين خط عربي عصري داخل الموقع ليظهر بنفس الشكل على كل الأجهزة.</li>
+          <li>اعتماد ألوان الهوية: خلفية ورقية، أحمر ناري للعناصر المهمة، أسود للأزرار.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>انطباع أول قوي ومتسق مع حملات الحركة.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">٠٢</div>
+      <div><h3>ترتيب رباعي للصفحة الرئيسية</h3><p class="goal">إنهاء صعوبة الواجهة الحالية التي تفتح على الخريطة مباشرة دون أي تمهيد.</p></div>
+      <div>
+        <ul class="steps">
+          <li><b>أولاً:</b> تعريف تحفيزي في الأعلى مع ضمانات الأمان (النص يُتفق عليه لاحقاً).</li>
+          <li><b>ثانياً:</b> زر بارز «التسجيل في يوم الكرامة» يفتح صفحة الحساب فوراً.</li>
+          <li><b>ثالثاً:</b> عداد «إجمالي المصوتين» على مستوى الجمهورية.</li>
+          <li><b>رابعاً:</b> خريطة المحافظات ونسبها في الأسفل.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>تحويل أعلى من زائر متفرج إلى مشارك مسجّل.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">٠٣</div>
+      <div><h3>لغة حيّة بدل لغة السجل المدني</h3><p class="goal">إزالة النفور الذي تسببه المصطلحات البيروقراطية الباردة والجمل المقلقة.</p></div>
+      <div>
+        <ul class="steps">
+          <li>«القسم / المركز / الوحدة الإدارية» تصبح «منطقتك: المركز أو الحي».</li>
+          <li>«بيانات المشاركة» تصبح «تأكيد حضورك في محافظتك».</li>
+          <li>حذف جملة «ستحدد سياسة التحقق المستقبلية...» واستبدالها بصياغة مطمئنة.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>إحساس بالانتماء لحراك حي لا لإجراء رسمي.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">٠٤</div>
+      <div><h3>الخريطة على شاشة الهاتف</h3><p class="goal">عند لمس محافظة في الأسفل تتغير أرقامها في صندوق بأعلى الصفحة فلا يراها الزائر.</p></div>
+      <div>
+        <ul class="steps">
+          <li>بطاقة نتيجة المحافظة تظهر عائمة أسفل الشاشة أو فوق الخريطة مباشرة.</li>
+          <li>اسم المحافظة ونسبتها يظهران فور اللمس دون الحاجة للتمرير.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>تجربة سلسة لأغلب الجمهور القادم من الهاتف.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>خريطة الحرية — وثيقة التطوير</span><span class="pg">٠٣</span></div>
+</section>
+
+<!-- =====================================================================
+     ٤ — المحور الثاني
+     ===================================================================== -->
+<section class="page">
+  <div class="run-head"><span class="section"><b>٠٤</b>المحور الثاني</span><img class="fox" src="dev_plan_assets/logo-fox.png" alt=""></div>
+  <div class="kicker">المحور الثاني</div>
+  <h2 class="ptitle">الأرقام ورحلة العضو</h2>
+  <p class="plead">مصداقية في النسب، وخطوة تالية واضحة بعد التصويت، وتسجيل لا يضيع فيه أحد حسابه.</p>
+
+  <div class="items">
+    <div class="item">
+      <div class="num">٠٥</div>
+      <div><h3>أهداف المحافظات حسب عدد السكان</h3><p class="goal">الأرقام الحالية غريبة: هدف ثابت لأغلب المحافظات وأرقام شاذة تضرب المصداقية.</p></div>
+      <div>
+        <ul class="steps">
+          <li>تصفير الأرقام التجريبية المعروضة حالياً على الخريطة العامة.</li>
+          <li>هدف كل محافظة نسبة ثابتة من تعداد سكانها الفعلي.</li>
+          <li>أهداف مرحلية متصاعدة تمنح الناس شعور الإنجاز السريع.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>نسب عادلة يصدّقها الجمهور وتشعل التنافس.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">٠٦</div>
+      <div><h3>«شارك في اللجان الشعبية» في منتصف الشاشة</h3><p class="goal">الشريط العلوي الحالي لا يراه أحد، ومسمى «التوثيق» لا يحمّس أحداً.</p></div>
+      <div>
+        <ul class="steps">
+          <li>بطاقة في منتصف الصفحة فور التصويت تهنئ العضو وتعرض نسبة محافظته.</li>
+          <li>الزر يصبح «شارك في اللجان الشعبية بمنطقتك» ويفتح البوت.</li>
+          <li>تحذير خصوصية إجباري مع خانة تأكيد قبل تفعيل الزر.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>تحويل المصوّت إلى عضو منظّم في منطقته.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">٠٧</div>
+      <div><h3>كلمة مرور بسيطة وقابلة للاستعادة</h3><p class="goal">شروط معقدة جداً مع غياب أي وسيلة للاستعادة تعني خسارة الحسابات للأبد.</p></div>
+      <div>
+        <ul class="steps">
+          <li>الاكتفاء بثمانية أحرف أو أرقام دون شروط تعجيزية.</li>
+          <li>استعادة كلمة المرور عبر البوت لمن ربط حسابه.</li>
+          <li>تنبيه واضح لحفظ كلمة المرور لمن لم يربط بعد.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>تسرب أقل أثناء التسجيل وحسابات لا تضيع.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">٠٨</div>
+      <div><h3>محرك الانتشار ومعاينة الرابط</h3><p class="goal">لا توجد أي أداة مشاركة، والرابط يظهر في المحادثات بلا عنوان ولا صورة.</p></div>
+      <div>
+        <ul class="steps">
+          <li>زر «ادعُ أبناء محافظتك» برسالة جاهزة بعد التصويت.</li>
+          <li>بطاقة مشاركة مصوّرة بنسبة المحافظة دون أي بيانات شخصية.</li>
+          <li>معاينة للرابط بشعار الحركة وصورة الخريطة وعنوان جذاب.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>كل مصوّت يجلب غيره بانتشار ذاتي.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>خريطة الحرية — وثيقة التطوير</span><span class="pg">٠٤</span></div>
+</section>
+
+<!-- =====================================================================
+     ٥ — المحور الثالث (داكن)
+     ===================================================================== -->
+<section class="page dark">
+  <div class="run-head"><span class="section"><b>٠٥</b>المحور الثالث</span><img class="wordmark" src="dev_plan_assets/logo-wordmark.png" alt=""></div>
+  <div class="kicker" style="color:var(--orange)">المحور الثالث</div>
+  <h2 class="ptitle">التحصين الأمني</h2>
+  <p class="plead">القاعدة: لا نجمع معلومة قد تضر صاحبها، ولا نترك نقطة واحدة إن سقطت سقطت المنصة كلها.</p>
+
+  <div class="items">
+    <div class="item">
+      <div class="num">٠٩</div>
+      <div><h3>عزل لوحة الإدارة وإلغاء «العدد الإداري»</h3><p class="goal">نصوص لوحة الإدارة وأداة إضافة الأرقام يدوياً موجودة حالياً في الملف الذي يُحمَّل على جهاز كل زائر.</p></div>
+      <div>
+        <ul class="steps">
+          <li>فصل لوحة الإدارة في مشروع مستقل لا يصل منه سطر واحد للزائر.</li>
+          <li>حذف خاصية «إظهار العدد الإداري للعامة» نهائياً من الكود.</li>
+          <li>إخفاء كل مسارات الإدارة من الحزمة العامة للموقع.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>لا دليل تقني يُستخدم للتشكيك في أرقام الحراك.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">١٠</div>
+      <div><h3>الحماية من الإغراق بالحسابات الوهمية</h3><p class="goal">يمكن لأي خصم تشغيل برنامج يسجّل عشرات الآلاف من الحسابات في دقائق فيُفسد الخريطة.</p></div>
+      <div>
+        <ul class="steps">
+          <li>تحقق ذكي غير مزعج في نموذج التسجيل يوقف البرامج الآلية.</li>
+          <li>سقف لعدد الحسابات من نفس خط الإنترنت في الساعة.</li>
+          <li>فصل مؤشرات غرفة العمليات بين التسجيل الأولي والعضو المنضم للجان.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>خريطة نظيفة وطابور رسائل لا يُستنزف.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">١١</div>
+      <div><h3>تشفير بيانات البوت وحماية الهوية</h3><p class="goal">ربط حساب المراسلة بالسن والمنطقة يصنع قائمة خطيرة إن تسربت.</p></div>
+      <div>
+        <ul class="steps">
+          <li>عدم حفظ الاسم أو المعرّف العلني لحساب تليجرام إطلاقاً.</li>
+          <li>تشفير رقم المحادثة بمفتاح مستقل لا يُفك إلا لحظة الإرسال.</li>
+          <li>حفظ مفتاح تشغيل البوت بعيداً عن قاعدة البيانات العامة.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>حتى في أسوأ اختراق لا تنكشف هوية أحد.</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="num">١٢</div>
+      <div><h3>تفكيك الصلاحيات المطلقة للمشرفين</h3><p class="goal">أي مشرف يمنح صلاحية كاملة لغيره، ولا يوجد زر لسحبها.</p></div>
+      <div>
+        <ul class="steps">
+          <li>حصر منح الصلاحيات وسحبها في يد المدير الأعلى فقط.</li>
+          <li>فصل «رؤية الإحصاءات» عن «الوصول للأسماء» عن «إرسال الرسائل».</li>
+          <li>تحقق بخطوتين إلزامي، وسجل لا يُمحى لكل حركة مشرف.</li>
+        </ul>
+        <div class="impact"><b>الأثر</b>سقوط حساب واحد لا يعني سقوط المنصة.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>خريطة الحرية — وثيقة التطوير</span><span class="pg">٠٥</span></div>
+</section>
+
+<!-- =====================================================================
+     ٦ — التصور الاستراتيجي
+     ===================================================================== -->
+<section class="page">
+  <div class="run-head"><span class="section"><b>٠٦</b>التصور الاستراتيجي</span><img class="fox" src="dev_plan_assets/logo-fox.png" alt=""></div>
+  <div class="kicker">الصورة الكبيرة</div>
+  <h2 class="ptitle">من الحشد إلى التنظيم</h2>
+
+  <div class="analysis">
+    <div class="an">
+      <i>أ</i>
+      <h3>المنظور الأمني</h3>
+      <p>أقل قدر من البيانات وأعلى قدر من العزل. يصوّت الزائر باسم مستعار ومنطقة فقط، وقبل الانضمام للجان يُرشد لإخفاء هويته، ثم يُحفظ رقم محادثته مشفراً بعيداً عن لوحة إدارة معزولة بصلاحيات مفككة.</p>
+      <div class="rule-line">لا نجمع أي معلومة قد تضر صاحبها.</div>
+    </div>
+    <div class="an">
+      <i>ب</i>
+      <h3>تكامل الخطوة التالية</h3>
+      <p>أخطر ما يواجه منصات الحشد أن يصوّت العضو ثم ينسى. لذلك يستقبله البوت فوراً برسالة تحدد ترتيب منطقته، ثم إشعارات دورية بتقدم محافظته، ومهام بسيطة آمنة تختبر جاهزية اللجان قبل أي خطوة كبيرة.</p>
+      <div class="rule-line">كل صوت رقمي يصبح عضواً حياً في منطقته.</div>
+    </div>
+    <div class="an">
+      <i>ج</i>
+      <h3>التصور الاستراتيجي</h3>
+      <p>الخريطة ليست استعراضاً للأرقام بل بنية تحتية للعمل اللامركزي: تكشف أين يوجد الثقل وأين الفراغ، وتسمح بمخاطبة كل مركز أو فئة عمرية برسالتها الخاصة دون كشف خطة منطقة لأخرى.</p>
+      <div class="rule-line">نتدرج بواقعية من الحشد إلى التوجيه المنسق.</div>
+    </div>
+  </div>
+
+  <div class="phases">
+    <h2>مراحل التحرك</h2>
+    <div class="phase-track">
+      <div class="phase"><div class="dot"></div><small>المرحلة الأولى</small><h4>الثقة والكتلة الحرجة</h4><p>أرقام حقيقية وأهداف سكانية واقعية تُنجَز بسرعة فتتسع الدائرة.</p></div>
+      <div class="phase"><div class="dot"></div><small>المرحلة الثانية</small><h4>التوازن الجغرافي</h4><p>توجيه الحملات للمحافظات والمراكز الضعيفة التي تكشفها الخريطة الداخلية.</p></div>
+      <div class="phase"><div class="dot"></div><small>المرحلة الثالثة</small><h4>التوجيه اللامركزي</h4><p>رسائل وتكليفات مخصصة لكل منطقة عند اكتمال جاهزيتها.</p></div>
+    </div>
+  </div>
+
+  <div class="waves">
+    <h2>ترتيب التنفيذ المقترح</h2>
+    <div class="wave-grid">
+      <div class="wave hot">
+        <small>الموجة الأولى — فوراً</small>
+        <h4>إيقاف النزيف</h4>
+        <div class="w-items">
+          <span><b>٠٩</b>عزل لوحة الإدارة</span>
+          <span><b>٠٥</b>تصفير الأرقام الشاذة</span>
+          <span><b>١٠</b>الحماية من الإغراق</span>
+          <span><b>١٢</b>سحب الصلاحيات المفتوحة</span>
+        </div>
+      </div>
+      <div class="wave">
+        <small>الموجة الثانية</small>
+        <h4>الواجهة الجديدة</h4>
+        <div class="w-items">
+          <span><b>٠٢</b>الترتيب الرباعي</span>
+          <span><b>٠١</b>الهوية والخط</span>
+          <span><b>٠٣</b>لغة الخطاب</span>
+          <span><b>٠٤</b>الخريطة على الهاتف</span>
+        </div>
+      </div>
+      <div class="wave">
+        <small>الموجة الثالثة</small>
+        <h4>النمو والتنظيم</h4>
+        <div class="w-items">
+          <span><b>١١</b>تشفير بيانات البوت</span>
+          <span><b>٠٦</b>نافذة اللجان الشعبية</span>
+          <span><b>٠٨</b>محرك الانتشار</span>
+          <span><b>٠٧</b>استعادة كلمة المرور</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="run-foot"><span>خريطة الحرية — وثيقة التطوير</span><span class="pg">٠٦</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>غرفة العمليات المعزولة — خريطة الحرية (جيل زد)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: #0f0d0c;
+      color: #f5f0eb;
+      margin: 0;
+      padding: 2rem 1.25rem;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .sec-badge {
+      display: inline-block;
+      background: rgba(13, 148, 136, 0.2);
+      color: #2dd4bf;
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      padding: 0.35rem 0.9rem;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .card {
+      background: #1b1715;
+      border: 1px solid #332b26;
+      border-radius: 16px;
+      padding: 1.35rem;
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      color: #f59e0b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="sec-badge">🔒 بوابة إدارة معزولة برمجياً وخادمياً عن واجهة الزوار العامة</div>
+    <h1 style="margin:0 0 0.5rem;">غرفة العمليات والإحصاءات الجغرافية — جيل زد</h1>
+    <p style="color:#a89f96;max-width:760px;">
+      تم فصل هذا المستودع بالكامل عن حزمة الزوار العامة لضمان عدم ظهور أي مسار إداري عند فحص كود الموقع العام، مع إلغاء خانة «العدد الإداري اليدوي» نهائياً وتقسيم الصلاحيات إلى مستويات.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>١. مستوى مشرف الرصد والإحصاء</h3>
+        <p style="font-size:0.92rem;color:#d6cfc7;">يطلع فقط على نسب الإنجاز الموزونة بالتعداد السكاني في المحافظات والمراكز لتوجيه الحملات الإعلامية في المناطق الأقل تفاعلاً، دون أي صلاحية لكشف بيانات الأعضاء.</p>
+      </div>
+      <div class="card">
+        <h3>٢. مستوى القيادة والتوجيه الميداني</h3>
+        <p style="font-size:0.92rem;color:#d6cfc7;">يتطلب مصادقة ثنائية وتأكيداً مزدوجاً قبل إرسال أي توجيه للجان الشعبية في مركز جغرافي محدد، مع إمكانية سحب الصلاحية فورياً في حالات الطوارئ.</p>
+      </div>
+      <div class="card">
+        <h3>٣. نزاهة الأرقام التلقائية</h3>
+        <p style="font-size:0.92rem;color:#d6cfc7;">جميع الأرقام تُقرأ مباشرة من جدول المسجلين الفعليين في قاعدة البيانات السحابية ولا توجد أي أداة لتزوير أو تضخيم الأعداد يدوياً.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

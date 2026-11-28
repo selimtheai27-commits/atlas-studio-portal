@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العصب الناظم للحراك المصري — النسخة السادسة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/futuristic-white.css" />
+  <link rel="stylesheet" href="css/refinements.css" />
+</head>
+<body>
+
+  <div class="studio-backdrop"></div>
+  <div class="arch-grid" aria-hidden="true">
+    <div class="arch-col"></div><div class="arch-col"></div><div class="arch-col"></div><div class="arch-col"></div>
+  </div>
+
+  <header class="minimal-topbar">
+    <div class="minimal-mark">
+      <span class="minimal-mark-dot"></span>
+      <span>العصب الناظم</span>
+      <span class="minimal-version-tag">نسخة ٠٦</span>
+    </div>
+    <button id="minimal-corner-action" class="minimal-corner-action" type="button">تخطي ⟵</button>
+  </header>
+
+  <!-- ١. شاشة المدخل (محفوظة بنقائها الثلاثي الأبعاد المعتمد) -->
+  <main id="intro-stage">
+    <canvas id="scene-canvas"></canvas>
+    <div id="nodes-layer"></div>
+    <div id="center-wave-whisper" class="center-wave-whisper">
+      <div id="wave-index-num" class="wave-index-num">٠١ — ٠٦</div>
+      <h1 id="wave-main-label" class="wave-main-label">مراجع عسكرية وحركية</h1>
+    </div>
+    <section id="settled-layer" class="settled-layer">
+      <div class="settled-header">
+        <h1 class="settled-title">العصب الناظم للحراك المصري</h1>
+        <p class="settled-enigmatic-sub">مِن شتاتِ المَصادرِ والوقائع… إلى انتظامِ الرؤية ومراكمةِ المكتسبات</p>
+      </div>
+      <button id="settled-enter-whisper" class="settled-transition-whisper" type="button">يتسع المشهد الآن نحو الفضاء العصبي ⟵</button>
+    </section>
+  </main>
+
+  <!-- ٢. الفضاء العصبي المدمج -->
+  <section id="neural-workspace" aria-label="الفضاء العصبي">
+    <nav id="top-unified-capsule" class="top-unified-capsule" aria-label="التنقل">
+      <button id="btn-open-onboarding" class="cap-pill-btn electric-pill" type="button">مدخل المنظومة ودليل الرتب</button>
+      <button id="btn-toggle-pathways" class="cap-pill-btn" type="button">المسارات الذهنية ▾</button>
+      <button id="btn-open-search" class="cap-pill-btn cap-search-btn" type="button" title="بحث سريع في الشبكة">
+        <span>بحث</span><kbd>/</kbd>
+      </button>
+      <span class="cap-sep" aria-hidden="true"></span>
+      <div id="lens-inline-group" class="lens-inline-group"></div>
+    </nav>
+
+    <div id="pathways-dropdown" class="pathways-dropdown" role="menu">
+      <div class="pw-drop-head">
+        <span class="pw-drop-title">المسارات الذهنية المتراكبة</span>
+        <button id="pw-new-btn" class="pw-new-btn" type="button">+ بناء مسار جديد</button>
+      </div>
+      <div id="pw-list" class="pw-list"></div>
+    </div>
+
+    <div id="pathway-builder-banner" class="pathway-builder-banner">
+      <span id="pbb-count-txt">اختر العُقد بالترتيب (٠ مختارة)</span>
+      <input id="pbb-title-input" class="pbb-input" type="text" placeholder="اسم المسار…" />
+      <button id="pbb-save-btn" class="pbb-btn save" type="button">حفظ وفتح</button>
+      <button id="pbb-cancel-btn" class="pbb-btn cancel" type="button">إلغاء</button>
+    </div>
+
+    <!-- شريط التحكم العائم عند تحديد مجموعة عقد معاً -->
+    <div id="multi-select-bar" class="pathway-builder-banner multi-select-bar">
+      <span id="msb-count">٢ محددة — اسحب أياً منها لتحريك المجموعة معاً</span>
+      <button id="msb-align-h" class="pbb-btn" type="button" title="صف العقد المحددة على خط أفقي واحد">محاذاة أفقية ═</button>
+      <button id="msb-align-v" class="pbb-btn" type="button" title="صف العقد المحددة على عمود رأسي واحد">محاذاة رأسية ║</button>
+      <button id="msb-distribute" class="pbb-btn" type="button" title="توزيع المسافات بالتساوي بين العقد المحددة">توزيع المسافات ↔</button>
+      <button id="msb-clear" class="pbb-btn cancel" type="button">إلغاء التحديد ✕</button>
+    </div>
+    <div id="marquee-select-box" class="marquee-select-box" hidden></div>
+
+    <canvas id="neural-canvas"></canvas>
+    <div id="neural-dom-layer"></div>
+
+    <!-- معاينة زجاجية سريعة عند المرور فوق العقدة -->
+    <div id="node-hover-card" class="node-hover-card" aria-hidden="true"></div>
+
+    <!-- بوصلة الارتباط المحيطي (تظهر عند الضغط على أي عقدة دون فتح بطاقتها تلقائياً) -->
+    <aside id="focus-inspector-card" class="focus-inspector-card" aria-label="بوصلة الارتباط المحيطي"></aside>
+
+    <div id="spatial-hint-whisper" class="spatial-hint-whisper"></div>
+
+    <!-- دليل الرتب الخمس والتكبير الدلالي -->
+    <aside id="tier-legend" class="tier-legend" aria-label="دليل الرتب والفضاء">
+      <div class="tl-title">نظام الرتب الخمس والتكبير الدلالي</div>
+      <div class="tl-row"><span class="tl-ico tier-dot-central-crystal"></span><span><strong>رتبة ١ • قطب كلي</strong><small>مرئي دائماً في كل مستويات الزوم</small></span></div>
+      <div class="tl-row"><span class="tl-ico tier-dot-deep-doc"></span><span><strong>رتبة ٢ • جناح أو محور جامع</strong><small>يظهر في المشهد العام حول الأقطاب</small></span></div>
+      <div class="tl-row"><span class="tl-ico tier-dot-pathway-hub"></span><span><strong>رتبة ٣ • مرتكز أو وثيقة</strong><small>نقطة صامتة من بعيد، يظهر نصها بالاقتراب أو فتح أبيه</small></span></div>
+      <div class="tl-row"><span class="tl-ico tier-dot-detail"></span><span><strong>رتبة ٤ • تفصيل وشاهد</strong><small>مخفي في العام؛ ينبثق عند الضغط على محوره الأب أو الزوم العميق</small></span></div>
+      <div class="tl-row"><span class="tl-ico tier-dot-axiom"></span><span><strong>رتبة ٥ • قاعدة ذرية / قيد البناء ◌</strong><small>يظهر عند فتح عقده الأم أو زر «قيد البناء»</small></span></div>
+      <div class="tl-sep"></div>
+      <div class="tl-keys">ضغطة = تكبير وبوصلة ارتباط • نقر مزدوج = فتح البطاقة • <kbd>/</kbd> بحث • <kbd>⎋</kbd> رجوع</div>
+    </aside>
+
+    <!-- شريط التحكم السفلي المطور بمؤشر الطبقة المرئية وزر الأوعية الشاغرة وأدوات التحريك الجماعي -->
+    <div class="spatial-whisper-dock">
+      <button id="dock-btn-add-node" class="dock-action-btn edit-only" type="button">+ عقدة</button>
+      <button id="dock-btn-box-select" class="dock-action-btn edit-only" type="button" title="ارسم مستطيلاً بالفأرة لتحديد عدة عقد وتحريكها معاً كجماعة واحدة (أو اضغط مع مفتاح التحكم)">تحديد جماعي ⬚</button>
+      <button id="dock-btn-move-branch" class="dock-action-btn edit-only active" type="button" title="عند التفعيل: سحب أي عقدة أم يحرك معها فروعها التابعة تلقائياً؛ أطفئه لتحريك العقدة منفردة">تحريك مع الفروع ✥</button>
+      <button id="dock-btn-link-mode" class="dock-action-btn edit-only" type="button">سحب للربط ☍</button>
+      <button id="dock-btn-tidy-layout" class="dock-action-btn" type="button" title="إعادة ترتيب وتنظيم مواضع العقد هندسياً بشكل مريح بصرياً">ترتيب بصري ❖</button>
+      <div class="dock-backup-wrap edit-only">
+        <button id="dock-btn-backup" class="dock-action-btn" type="button">نسخة احتياطية ▾</button>
+        <div id="backup-menu" class="backup-menu">
+          <button id="bk-export" type="button">تصدير الشبكة كملف</button>
+          <button id="bk-import" type="button">استيراد من ملف</button>
+          <button id="bk-reset" type="button" class="danger">استعادة النسخة الأصلية ٠.٦</button>
+          <input id="bk-import-input" type="file" accept="application/json,.json" hidden />
+        </div>
+      </div>
+      <span class="dock-sep edit-only"></span>
+      <button id="dock-btn-zoom-out" class="dock-action-btn dock-icon" type="button" title="تصغير">−</button>
+      <span id="semantic-zoom-pill" class="semantic-zoom-pill" title="مستوى التفاصيل الظاهر حالياً حسب الزوم">الرتب ١–٢</span>
+      <button id="dock-btn-zoom-in" class="dock-action-btn dock-icon" type="button" title="تكبير">+</button>
+      <button id="dock-btn-center" class="dock-action-btn" type="button">المشهد العام</button>
+      <span class="dock-sep"></span>
+      <button id="dock-btn-planned" class="dock-action-btn" type="button" title="إظهار أو إخفاء كافة الأوعية الشاغرة المحجوزة لما لم يُبنَ بعد">قيد البناء ◌</button>
+      <button id="dock-btn-all-ranks" class="dock-action-btn" type="button" title="كشف جميع الرتب ١–٥ معاً للعصف الذهني الشامل">كل الرتب</button>
+      <button id="dock-btn-legend" class="dock-action-btn" type="button">دليل الرتب</button>
+      <button id="dock-btn-edit" class="dock-action-btn dock-edit-toggle" type="button">وضع التحرير ✎</button>
+    </div>
+
+    <div id="link-picker-popover" class="link-picker-popover">
+      <div class="lp-header">
+        <span class="lp-title">تصنيف الرابطة العصبية واتجاهها</span>
+        <button id="lp-close-btn" class="lp-close" type="button">✕</button>
+      </div>
+      <div id="lp-endpoints-txt" class="lp-endpoints"></div>
+      <input id="lp-note-input" class="lp-note-input" type="text" placeholder="وجه الارتباط الدقيق ومن أي جانب يغذيها…" />
+      <div id="lp-cat-list" class="lp-cat-list"></div>
+    </div>
+  </section>
+
+  <!-- ٣. وضع الغوص العميق: بطاقة زجاجية بصورة + روابط وسط الكلام + سجل رجوع + رزمة متراكبة -->
+  <div id="deep-dive-overlay" class="deep-dive-overlay" role="dialog" aria-modal="true">
+    <div class="dd-ambient" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+    <div class="dd-topbar">
+      <div class="dd-top-right">
+        <button id="dd-back-btn" class="dd-close-btn dd-back-btn" type="button" hidden>↩ رجوع للسابقة</button>
+        <div class="dd-context-pill"><span class="dd-context-dot"></span><span id="dd-context-label">مدخل فهم العصب الناظم</span></div>
+      </div>
+      <div class="dd-top-actions">
+        <button id="dd-locate-btn" class="dd-close-btn" type="button" hidden title="إغلاق البطاقة والتكبير على موقع هذه العقدة وجيرانها في الفضاء">موقعها على الخريطة ◎</button>
+        <button id="dd-edit-btn" class="dd-close-btn dd-edit-btn" type="button" hidden>تحرير ✎</button>
+        <button id="dd-close-btn" class="dd-close-btn" type="button"><span>العودة للفضاء العصبي</span><span>✕</span></button>
+      </div>
+    </div>
+    <div class="dd-deck-stage">
+      <article id="dd-primary-card" class="dd-primary-card">
+        <div id="dd-card-body" class="dd-card-body"></div>
+        <footer class="dd-card-footer">
+          <div id="dd-dots" class="dd-dots"></div>
+          <span class="dd-key-hint">اضغط الأسماء المميزة وسط النص للانتقال الفوري • الأسهم للتنقل • ⎋ للعودة</span>
+          <div class="dd-footer-btns">
+            <button id="dd-prev-btn" class="dd-nav-btn" type="button">السابقة</button>
+            <button id="dd-next-btn" class="dd-nav-btn primary" type="button">التالية ⟵</button>
+          </div>
+        </footer>
+      </article>
+      <div id="dd-stacked-peek-wrap" class="dd-stacked-peek-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ٤. اللوح الجانبي الزجاجي -->
+  <aside id="node-detail-drawer" class="node-detail-drawer" aria-label="تفاصيل العقدة"></aside>
+
+  <!-- ٥. البحث السريع -->
+  <div id="search-palette" class="search-palette-backdrop" role="dialog" aria-modal="true">
+    <div class="search-palette">
+      <div id="sp-mode-title" class="sp-mode-title">ابحث في العصب الناظم</div>
+      <div class="sp-input-wrap">
+        <span class="sp-input-ico">⌕</span>
+        <input id="sp-input" class="sp-input" type="text" placeholder="اكتب اسم عقدة أو فكرة أو سورة أو مشروع أو وعاء قيد البناء…" autocomplete="off" />
+      </div>
+      <div id="sp-results" class="sp-results"></div>
+      <div class="sp-footer"><span><kbd>↑</kbd><kbd>↓</kbd> للتنقل</span><span><kbd>↵</kbd> للتركيز على الخريطة</span><span><kbd>⎋</kbd> للإغلاق</span></div>
+    </div>
+  </div>
+
+  <!-- ٦. إضافة عقدة جديدة (مربوطة بنظام الرتب ١–٥ وحالة البناء) -->
+  <div id="new-node-modal" class="deposit-modal-backdrop">
+    <div class="deposit-modal-box nn-box">
+      <div class="nn-head">
+        <div class="nn-title">غرس عقدة جديدة في العصب الناظم</div>
+        <div class="nn-sub">حدّد رتبتها الدلالية (متى تظهر ومتى تختفي)، وحالتها، وأين ترتبط في الهيكل</div>
+      </div>
+
+      <div class="nn-step"><span class="nn-step-num">١</span><span class="nn-step-label">الرتبة الدلالية (تتحكم في ظهورها عند التكبير والتصغير)</span></div>
+      <div id="nn-rank-seg" class="nn-rank-grid">
+        <button type="button" data-rank="2"><strong>رتبة ٢ • محور</strong><small>ظاهرة في المشهد العام</small></button>
+        <button type="button" data-rank="3" class="active"><strong>رتبة ٣ • مرتكز</strong><small>تظهر بالاقتراب المتوسط</small></button>
+        <button type="button" data-rank="4"><strong>رتبة ٤ • تفصيل</strong><small>تظهر عند فتح أبيها</small></button>
+        <button type="button" data-rank="5"><strong>رتبة ٥ • ذري/شاغر</strong><small>تظهر بفتح أبيها أو قيد البناء</small></button>
+      </div>
+
+      <div class="nn-step"><span class="nn-step-num">٢</span><span class="nn-step-label">حالة البناء</span></div>
+      <div id="nn-status-seg" class="nn-tier-grid">
+        <button type="button" data-status="built" class="active"><strong>مبنية ومعتمدة</strong><small>محتوى ناضج</small></button>
+        <button type="button" data-status="draft"><strong>مسودة عمل</strong><small>قيد الإنضاج</small></button>
+        <button type="button" data-status="planned"><strong>وعاء قيد البناء ◌</strong><small>حجز مكان لخطوة قادمة</small></button>
+      </div>
+
+      <div class="nn-step"><span class="nn-step-num">٣</span><span class="nn-step-label">العنوان والصورة</span></div>
+      <div class="nn-title-row">
+        <div class="nn-title-fields">
+          <input id="nn-title-input" class="idf-input nn-big" type="text" placeholder="العنوان الكامل للبطاقة…" />
+          <input id="nn-short-input" class="idf-input" type="text" placeholder="اسم مختصر للخريطة (٢–٤ كلمات)" />
+        </div>
+        <label for="nn-cover-input" id="nn-cover-preview" class="nn-cover-preview"><span>صورة الغلاف (اختياري)</span></label>
+        <input id="nn-cover-input" type="file" accept="image/*" hidden />
+      </div>
+
+      <div class="nn-step"><span class="nn-step-num">٤</span><span class="nn-step-label">العقدة الأم ونوع الرابطة العصبية</span></div>
+      <div class="nn-row-2">
+        <select id="nn-parent-select" class="idf-select"></select>
+        <select id="nn-cat-select" class="idf-select"></select>
+      </div>
+
+      <div class="nn-step"><span class="nn-step-num">٥</span><span class="nn-step-label">المحتوى (تتحول أي مسميات لعقد أخرى تذكرها وسط النص إلى روابط تلقائياً)</span></div>
+      <input id="nn-kind-input" class="idf-input" type="text" placeholder="التصنيف الوصفي (مثال: أصل قرآني، وعاء تشغيلي، شاهد ميداني)…" />
+      <textarea id="nn-summary-input" class="idf-textarea" placeholder="اكتب النص أو اتركه موجزاً إن كان وعاءً محجوزاً للبناء لاحقاً…"></textarea>
+
+      <div class="nn-actions">
+        <button id="nn-cancel-btn" class="btn-quiet-deposit" type="button">إلغاء</button>
+        <button id="nn-confirm-btn" class="btn-calm-enter" type="button">غرس في الشبكة ↵</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ٧. عارض الوسائط السريع عند الضغط على فيديو وسط النص -->
+  <div id="media-lightbox" class="deposit-modal-backdrop media-lightbox-backdrop" role="dialog" aria-modal="true">
+    <div class="media-lightbox-box">
+      <div class="mlb-head">
+        <span id="mlb-title" class="mlb-title">عرض مرئي</span>
+        <div class="mlb-actions">
+          <a id="mlb-ext" class="dd-close-btn" href="#" target="_blank" rel="noopener">فتح في نافذة مستقلة ↗</a>
+          <button id="mlb-close" class="dd-close-btn" type="button">إغلاق ✕</button>
+        </div>
+      </div>
+      <div id="mlb-body" class="mlb-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine-3d.js"></script>
+  <script src="js/neural-canvas.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const m = params.get('mode');
+      if (m === 'network') {
+        window.__setSpineDebugTime(0, 'network', {
+          deck: params.get('deck') || 'none',
+          pathway: params.get('pathway') || null,
+          select: params.get('select') || null,
+          openCard: params.get('openCard') || null,
+          lens: params.get('lens') || 'all',
+          planned: params.get('planned') === '1',
+          allRanks: params.get('allRanks') === '1'
+        });
+        if (params.get('edit') === '1') window.SpineNeuralNetwork.setEditMode(true);
+        if (params.get('edit') === '0') window.SpineNeuralNetwork.setEditMode(false);
+      } else if (params.has('t')) {
+        window.__setSpineDebugTime(parseFloat(params.get('t')), 'intro');
+      }
+    })();
+  </script>
+</body>
+</html>

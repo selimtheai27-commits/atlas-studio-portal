@@ -1,0 +1,637 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خريطة يوم الكرامة — سجّل حضورك في محافظتك</title>
+  <meta name="description" content="واجهة الاصطفاف والجاهزية الشعبية الآمنة لمحافظات مصر. سجّل حضورك في محافظتك بلا أي بيانات شخصية، وتابع تصاعد النبض الشعبي لحظة بلحظة." />
+  <meta property="og:title" content="خريطة يوم الكرامة — صوتك في محافظتك يصنع الفارق" />
+  <meta property="og:description" content="امتداداً لزخم صوت مصر: سجّل حضورك الآمن في محافظتك وارفع مؤشر جاهزيتها بلا اسم حقيقي وبلا رقم هاتف." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/editorial-landing.css" />
+</head>
+<body>
+
+  <!-- ١. شريط النبض والإعلانات العلوي المتجدد -->
+  <div class="live-ticker-bar" role="region" aria-label="مستجدات الحراك الحي">
+    <div class="container ticker-inner">
+      <span class="ticker-badge">
+        <span class="live-dot"></span>
+        <span>نبض المحافظات</span>
+      </span>
+      <div class="ticker-message-wrap">
+        <p class="ticker-message" id="live-ticker-text">
+          محافظة بورسعيد تتصدر مؤشر التقدم المرحلي اليوم بنسبة ٦٢٪ تليها السويس والإسكندرية — ارفع نسبة محافظتك الآن.
+        </p>
+      </div>
+      <div class="ticker-controls">
+        <button type="button" class="ticker-nav-btn" id="ticker-prev-btn" aria-label="التحديث السابق">›</button>
+        <button type="button" class="ticker-nav-btn" id="ticker-next-btn" aria-label="التحديث التالي">‹</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ٢. الشريط الملاحي الثابت الداعم للتحويل -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top-hero" class="brand-identity">
+        <span class="brand-emblem"></span>
+        <span class="brand-title">خريطة يوم الكرامة</span>
+        <span class="brand-sub">اصطفاف الداخل المصري</span>
+      </a>
+
+      <nav class="nav-links" aria-label="أقسام الصفحة">
+        <a href="#map-studio">خريطة المحافظات</a>
+        <a href="#why-change">لماذا التغيير؟</a>
+        <a href="#demands-sec">قائمة المطالب</a>
+        <a href="#day-after">اليوم التالي</a>
+        <a href="#covenant-sec">ميثاق العهد</a>
+        <a href="#safety-sec">درع الأمان</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="nav-user-slot">
+          <button type="button" class="btn btn-outline" onclick="openRecoveryModal()">استعادة حسابي</button>
+        </div>
+        <button type="button" class="btn btn-vermilion" onclick="openRegistrationModal()">سجّل حضورك الآن</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ٣. منطقة الصدارة والعداد العام الظاهر -->
+    <section class="hero-section" id="top-hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">امتداداً لزخم «صوت مصر» — نحو جاهزية شعبية واعية</div>
+          <h1 class="hero-headline">
+            لا تبقَ صوتاً معزولاً..<br />
+            <span class="accent">لوّن محافظتك في يوم الكرامة.</span>
+          </h1>
+          <p class="hero-lead">
+            حين يرى كل مصري محافظته تشتعل بالحضور على خريطة واحدة، ينكسر حاجز العزلة ويدرك الجميع أن إرادة التغيير حيّة في كل مدينة ومركز. ثبّت موقفك اليوم في ثوانٍ بهوية محمية بالكامل.
+          </p>
+
+          <div class="trust-shields" aria-label="ضمانات الأمان الفورية">
+            <span class="trust-pill"><i></i>بلا اسم حقيقي</span>
+            <span class="trust-pill"><i></i>بلا رقم هاتف أو بريد</span>
+            <span class="trust-pill"><i></i>بلا تحديد أو تتبع للموقع</span>
+          </div>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-vermilion btn-lg" onclick="openRegistrationModal()">
+              تأكيد حضورك في محافظتك الآن
+            </button>
+            <a href="#map-studio" class="btn btn-outline btn-lg">
+              استكشف نسب المحافظات
+            </a>
+          </div>
+        </div>
+
+        <div class="macro-stage">
+          <div class="macro-offset-block"></div>
+          <aside class="macro-counter-card" aria-label="مؤشر الزخم العام">
+            <div class="macro-top">
+              <span class="macro-live-tag"><span class="live-dot"></span>مؤشر التفاعل الحي</span>
+              <span>عموم محافظات مصر</span>
+            </div>
+            <div>
+              <div class="macro-number" id="macro-visitor-counter">٢٨٤٬٦٩٠</div>
+              <p class="macro-caption">زائر ومتفاعل مع خريطة الجاهزية الشعبية منذ انطلاق الموجة التحضيرية</p>
+            </div>
+            <div class="macro-bar-track" aria-hidden="true">
+              <div class="macro-bar-fill" id="macro-momentum-bar"></div>
+            </div>
+            <div class="macro-mini-stats">
+              <div>
+                <strong>٢٧ محافظة</strong>
+                <span>مربوطة لحظياً بالمؤشر الحراري</span>
+              </div>
+              <div>
+                <strong id="top-gov-highlight">بورسعيد · ٦٢٪</strong>
+                <span>أعلى المحافظات تقدماً في مرحلتها</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٤. استوديو الخريطة التفاعلية المباشرة (قلب التحويل الرئيسي) -->
+    <section class="map-studio-section" id="map-studio">
+      <div class="container">
+        <div class="studio-shell">
+          <div class="studio-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom:0.35rem;">المشهد البصري اللحظي</div>
+              <h2>خريطة الجاهزية الشعبية لمحافظات مصر</h2>
+              <p>تُقاس نسبة كل محافظة بعدلٍ وفق ثقلها السكاني؛ اضغط على محافظتك لمعاينة نسبتها وتأكيد حضورك فيها مباشرةً.</p>
+            </div>
+
+            <div class="mode-switcher" role="group" aria-label="وضع معاينة ألوان الخريطة">
+              <button type="button" class="mode-btn active" id="mode-live-btn" onclick="setMapDisplayMode('live')">الحراك المتصاعد</button>
+              <button type="button" class="mode-btn" id="mode-zero-btn" onclick="setMapDisplayMode('zero')">معاينة الحالة الصفرية</button>
+            </div>
+          </div>
+
+          <div class="region-filters" id="region-filters-bar" aria-label="تصفية حسب الإقليم">
+            <button type="button" class="region-chip active" data-region="all">كل المحافظات (٢٧)</button>
+            <button type="button" class="region-chip" data-region="cairo">القاهرة الكبرى</button>
+            <button type="button" class="region-chip" data-region="delta">محافظات الدلتا</button>
+            <button type="button" class="region-chip" data-region="canal">القناة وسيناء</button>
+            <button type="button" class="region-chip" data-region="alex">الإسكندرية ومطروح</button>
+            <button type="button" class="region-chip" data-region="upper">صعيد مصر والوادي</button>
+          </div>
+
+          <div class="studio-main-grid">
+            <!-- البطاقة التفاعلية للمحافظة (تلتزم بعرض اللون والنسبة المئوية فقط) -->
+            <div class="gov-inspector-card" id="gov-inspector">
+              <div class="gov-card-top">
+                <h3 class="gov-name-title" id="sel-gov-title">محافظة القاهرة</h3>
+                <span class="thermal-status-badge" id="sel-gov-status-pill">
+                  <i class="thermal-swatch-dot" id="sel-gov-dot"></i>
+                  <span id="sel-gov-status-text">حشد نشط</span>
+                </span>
+              </div>
+
+              <div class="gov-pct-hero">
+                <div class="gov-pct-meta">
+                  <strong>نسبة التقدم في المستهدف المرحلي</strong>
+                  <span id="sel-gov-stage-caption">تتزايد درجة توهج المحافظة تلقائياً مع كل حضور جديد</span>
+                </div>
+                <div class="gov-pct-big" id="sel-gov-pct-val">٢٨٪</div>
+              </div>
+
+              <div class="milestone-track-wrap">
+                <div class="milestone-labels">
+                  <span>انطلاق الشرارة</span>
+                  <span>الكتلة الفاعلة</span>
+                  <span>اكتمال المحطة</span>
+                </div>
+                <div class="milestone-bar">
+                  <div class="milestone-fill" id="sel-gov-progress-fill" style="width: 28%;"></div>
+                </div>
+              </div>
+
+              <div class="active-centers-box">
+                <div class="active-centers-title">أبرز المراكز والأحياء الحاضرة في المحافظة:</div>
+                <div class="centers-tags" id="sel-gov-centers-tags"></div>
+              </div>
+
+              <button type="button" class="btn btn-obsidian btn-lg" id="gov-direct-register-btn" style="width:100%;" onclick="openRegistrationModal(AppState.selectedGovId)">
+                تأكيد حضورك في محافظة القاهرة الآن
+              </button>
+
+              <div class="leaderboard-box">
+                <div class="leaderboard-head">
+                  <span>ترتيب تنافس المحافظات بالنسبة المئوية</span>
+                  <span style="color:var(--vermilion);">تحديث حي</span>
+                </div>
+                <input type="search" id="gov-search-field" class="search-input" placeholder="ابحث باسم محافظتك للوصول السريع..." />
+                <div class="gov-pills-wrap" id="gov-leaderboard-pills"></div>
+              </div>
+            </div>
+
+            <!-- مسرح الخريطة التفاعلية لجمهورية مصر العربية -->
+            <div class="map-canvas-panel">
+              <div class="map-hint-bar">
+                <span>مرّر المؤشر أو المس أي محافظة لعرض نسبتها</span>
+                <span id="active-region-label">النطاق المعروض: عموم الجمهورية</span>
+              </div>
+
+              <div class="map-hover-tooltip" id="map-tooltip" role="status" aria-live="polite"></div>
+
+              <svg id="egypt-map-svg" class="egypt-svg" aria-label="خريطة محافظات مصر التفاعلية"></svg>
+
+              <div class="thermal-legend" aria-label="مفتاح التدرج اللوني الحراري">
+                <span class="legend-item"><i class="legend-swatch" style="background:#D8D1C7;"></i>الحالة الصفرية</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:#F2AE8E;"></i>بداية التحرك</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:#FA7645;"></i>تفاعل متوسط</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:#FF441A;"></i>حشد نشط</span>
+                <span class="legend-item"><i class="legend-swatch" style="background:#A61904;"></i>توهج متقدم</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٥. القسم الثوري الأول: لماذا التغيير في مصر الآن؟ -->
+    <section class="editorial-section" id="why-change">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <div class="eyebrow">نداء الضرورة الوطنية</div>
+            <h2 class="section-title">لماذا التغيير في مصر الآن؟<br />حين يصبح الصمت أغلى كلفةً من الحركة.</h2>
+            <p class="section-prose">
+              لم يعد التغيير في مصر ترفاً سياسياً ولا خلافاً نخبوياً يحتمل التأجيل، بل غدا مسألة بقاء لوطنٍ يُستنزف في كرامة أهله، ومعاش بيوته، وسيادة قراره، ومستقبل أجياله الشابة التي أُغلقت في وجهها كل أبواب الأمل.
+            </p>
+          </div>
+          <div class="editorial-art-frame">
+            <div class="editorial-art-offset"></div>
+            <img src="assets/images/hero-relief.jpg" alt="تشابك الإرادة الشعبية في محافظات مصر" class="editorial-art-img" />
+          </div>
+        </div>
+
+        <div class="why-grid-4">
+          <article class="why-card">
+            <span class="card-index">الباعث الأول • الكرامة والحرية</span>
+            <h3>إنهاء عقود الإذلال وتغييب العدالة</h3>
+            <p>
+              لا تستقيم حياة أمة يعيش أبناؤها رهائن للخوف والاحتجاز التعسفي ومصادرة الكلمة؛ كرامة الإنسان المصري وحريته وأمنه في بيته وشارعه حق أصيل لا منحة من سلطة.
+            </p>
+          </article>
+
+          <article class="why-card stone">
+            <span class="card-index">الباعث الثاني • لقمة العيش والثروة</span>
+            <h3>وقف النزيف الاقتصادي وإفقار البيوت</h3>
+            <p>
+              أُغرقت البلاد في ديون طاحنة، وتآكلت مدخرات الناس وأجورهم، وبِيعت الأصول المنتجة لتمويل دوائر الفساد والامتيازات المغلقة على حساب ملايين الأسر الكادحة.
+            </p>
+          </article>
+
+          <article class="why-card stone">
+            <span class="card-index">الباعث الثالث • السيادة والأمن القومي</span>
+            <h3>استعادة مكانة مصر وقرارها المستقل</h3>
+            <p>
+              فرّطت المنظومة الحاكمة في أوراق قوة مصر التاريخية ومواردها وحدودها ومياهها، وحوّلت دولةً بحجم مصر وثقلها الحضاري إلى تابعٍ مثقلٍ بالارتهان للخارج.
+            </p>
+          </article>
+
+          <article class="why-card">
+            <span class="card-index">الباعث الرابع • إرادة الأجيال الجديدة</span>
+            <h3>فتح الأفق أمام جيل يرفض الاستسلام</h3>
+            <p>
+              بعد أن عبّر المصريون عن إرادتهم الحرة في «صوت مصر»، آن لهذا الزخم أن يتحول إلى اصطفاف وعيٍ منظم يبني دولة القانون والمؤسسات التي يستحقها هذا الشعب.
+            </p>
+          </article>
+        </div>
+
+        <div class="section-conversion-bridge">
+          <p>كل صوت يضاف في محافظتك يقرب لحظة التحول ويكسر حاجز التردد لدى الآلاف من حولك.</p>
+          <button type="button" class="btn btn-vermilion" onclick="openRegistrationModal()">ثبّت حضورك في محافظتك</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٦. القسم الثوري الثاني: قائمة المطالب الوطنية ليوم الكرامة -->
+    <section class="demands-dark-section" id="demands-sec">
+      <div class="container">
+        <div class="eyebrow">البوصلة الجامعة للحراك</div>
+        <h2 class="section-title">قائمة المطالب الوطنية ليوم الكرامة</h2>
+        <p class="section-prose">
+          مطالب واضحة ومحددة لا تقبل المساومة ولا الالتفاف، تجتمع عليها كلمة المصريين بمختلف أطيافهم ومحافظاتهم لتكون أساس الانتقال نحو دولة العدل والسيادة:
+        </p>
+
+        <div class="demands-grid-6">
+          <article class="demand-card">
+            <span class="demand-num">٠١</span>
+            <h3>رحيل رأس النظام ومنظومة الاستبداد</h3>
+            <p>التنحي الفوري لرأس السلطة الحاكمة وإنهاء الحكم العسكري الفردي، وتسليم إدارة المرحلة الانتقالية لكفاءات وطنية مدنية مستقلة ومؤتمنة.</p>
+          </article>
+
+          <article class="demand-card">
+            <span class="demand-num">٠٢</span>
+            <h3>الحرية الشاملة لكافة المعتقلين</h3>
+            <p>الإفراج الفوري غير المشروط عن جميع المعتقلين السياسيين وسجناء الرأي، والكشف عن المختفين قسراً، وإلغاء كافة القوانين والأحكام الاستثنائية.</p>
+          </article>
+
+          <article class="demand-card">
+            <span class="demand-num">٠٣</span>
+            <h3>رفع القبضة الأمنية عن الحياة العامة</h3>
+            <p>إنهاء تغوّل الأجهزة الأمنية في القضاء والجامعات والمساجد والكنائس والنقابات والإعلام، واستعادة حرية التنظيم والصحافة والتعبير السلمي.</p>
+          </article>
+
+          <article class="demand-card">
+            <span class="demand-num">٠٤</span>
+            <h3>خطة إنقاذ معيشي واقتصادي عاجلة</h3>
+            <p>رفع الأعباء الجبائية الجائرة عن الفئات المتوسطة والفقيرة، وإخضاع كافة الصناديق الخاصة والمشروعات السيادية لميزانية الدولة ورقابة الشعب.</p>
+          </article>
+
+          <article class="demand-card">
+            <span class="demand-num">٠٥</span>
+            <h3>المحاسبة العادلة واسترداد الحقوق</h3>
+            <p>محاكمات علنية ناجزة وفق القانون لكل من تورط في إزهاق الأرواح أو التعذيب أو نهب المال العام والتفريط في أراضي مصر ومقدراتها، بلا ثأر فوضوي وبلا إفلات.</p>
+          </article>
+
+          <article class="demand-card">
+            <span class="demand-num">٠٦</span>
+            <h3>عقد دستوري وانتخابات حرة نزيهة</h3>
+            <p>تأسيس مسار دستوري وانتخابي شفاف بإشراف قضائي وشعبي مستقل يضمن تداول السلطة سلمياً ويمنع عودة الاستبداد تحت أي مسمى.</p>
+          </article>
+        </div>
+
+        <div class="demands-cta-strip">
+          <div>
+            <strong>هذه المطالب تستمد قوتها من حجم الاصطفاف خلفها في كل محافظة</strong>
+            <span>اختر محافظتك ومركزك الآن، وسجّل موقفك في أقل من ثلاثين ثانية دون أي بيانات شخصية.</span>
+          </div>
+          <button type="button" class="btn btn-vermilion btn-lg" onclick="openRegistrationModal()">أعلن اصطفافك في محافظتك</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٧. القسم الثالث: ملامح اليوم التالي ووعد التغيير المسؤول -->
+    <section class="editorial-section" id="day-after">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <div class="eyebrow">وعد التغيير المسؤول</div>
+            <h2 class="section-title">ملامح اليوم التالي:<br />التغيير لحماية الدولة لا لهدمها.</h2>
+            <p class="section-prose">
+              يراهن الاستبداد دائماً على تخويف الناس بثنائية «البقاء في القهر أو السقوط في الفوضى»؛ ولذلك يقوم مشروع يوم الكرامة منذ لحظته الأولى على التمييز الصارم بين منظومة الفساد الحاكمة وبين كيان الدولة المصرية ومرافقها وسلمها المجتمعي.
+            </p>
+          </div>
+          <div class="editorial-art-frame">
+            <div class="editorial-art-offset"></div>
+            <img src="assets/images/horizon-arch.jpg" alt="عبور منظم نحو أفق الدولة العادلة" class="editorial-art-img" />
+          </div>
+        </div>
+
+        <div class="day-after-tabs">
+          <article class="pillar-row-card">
+            <h3>حفظ السلم الأهلي والأمان المجتمعي</h3>
+            <p>
+              حماية الأرواح والأعراض والممتلكات العامة والخاصة واجب وطني مقدس؛ فالحراك الواعي يعزل أي استفزاز أو تخريب، ويحول وعي الأهالي في كل حي ومركز إلى صمام أمان يحمي الشارع المصري.
+            </p>
+          </article>
+
+          <article class="pillar-row-card">
+            <h3>استمرارية مرافق الحياة ومعاش الناس</h3>
+            <p>
+              الحفاظ الكامل على المستشفيات والمخابز وشبكات المياه والكهرباء والاتصالات والمؤسسات الخدمية؛ لأن هدف التغيير هو استرداد الدولة لخدمة شعبها لا تعطيل حياة المواطنين.
+            </p>
+          </article>
+
+          <article class="pillar-row-card">
+            <h3>الاصطفاف اللامركزي الواعي</h3>
+            <p>
+              بناء الجاهزية على أساس المحافظات والمراكز يمنح المجتمع قدرةً على التماسك والتصرف المسؤول، حتى في ظروف التضييق الإعلامي أو محاولات التعتيم وقطع الاتصالات.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٨. ميثاق العهد والعمل -->
+    <section class="covenant-section" id="covenant-sec">
+      <div class="container">
+        <div class="eyebrow">أخلاق الميدان والعمل المشترك</div>
+        <h2 class="section-title" style="margin-bottom:0.4rem;">ميثاق العهد والعمل في يوم الكرامة</h2>
+        <p class="section-prose" style="max-width:65ch;">
+          أربعة ثوابت أخلاقية وعملية يلتزم بها كل مشارك يسجّل حضوره على هذه الخريطة:
+        </p>
+
+        <div class="covenant-grid-4">
+          <div class="covenant-col">
+            <span>العهد ٠١</span>
+            <h3>وعيٌ يسبق الحركة</h3>
+            <p>التثبّت من المصادر الرسمية المعتمدة للمشروع، وعدم الانسياق خلف الشائعات أو الدعوات المجهولة غير المسؤولة.</p>
+          </div>
+
+          <div class="covenant-col">
+            <span>العهد ٠٢</span>
+            <h3>أمان الفرد أمان الجميع</h3>
+            <p>الالتزام التام بقواعد الحماية الرقمية وعدم مشاركة أي بيانات شخصية في الفضاء العلني تحت أي ظرف.</p>
+          </div>
+
+          <div class="covenant-col">
+            <span>العهد ٠٣</span>
+            <h3>صون الدم والمال العام</h3>
+            <p>رفض العنف الفوضوي أو التعدي على الممتلكات، والوقوف صفاً واحداً لحماية المدنيين وعزل المندسين.</p>
+          </div>
+
+          <div class="covenant-col">
+            <span>العهد ٠٤</span>
+            <h3>ثبات النفس الطويل</h3>
+            <p>إدراك أن التغيير الحقيقي ثمرة تدرج منظم وتراكم واعٍ، يبدأ بتثبيت الموقف ويمتد عبر جاهزية متصلة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٩. درع الطمأنينة والجسر نحو المساحة التفاعلية القادمة -->
+    <section class="editorial-section" id="safety-sec">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <div class="eyebrow">هندسة الطمأنينة الكاملة</div>
+            <h2 class="section-title">كيف نحمي هويتك؟<br />وماذا ينتظرك بعد التسجيل؟</h2>
+            <p class="section-prose">
+              صُممت هذه المنظومة على قاعدة ذهبية لا استثناء فيها: «لا نطلب ولا نحفظ معلومة واحدة يمكن أن تكشف هوية صاحبها الحقيقية»، مع فتح جسر آمن للمرحلة التفاعلية القادمة.
+            </p>
+          </div>
+          <div class="editorial-art-frame">
+            <div class="editorial-art-offset"></div>
+            <img src="assets/images/shield-monolith.jpg" alt="العزل والتأمين الرقمي الكامل" class="editorial-art-img" />
+          </div>
+        </div>
+
+        <div class="safety-rows">
+          <article class="safety-row">
+            <div>
+              <span class="card-index">الضمانة ٠١</span>
+              <h3>تسجيل بمعرّف رمزي مستعار فقط</h3>
+            </div>
+            <p>
+              عند الضغط على زر التسجيل، تختار اسماً مستعاراً لا يمتّ لاسمك الحقيقي بصلة، وكلمة مرور ميسّرة من اختيارك، وتحدد محافظتك ومركزك وفئتك العمرية فقط؛ دون هاتف أو بريد إلكتروني أو صلاحيات موقع.
+            </p>
+          </article>
+
+          <article class="safety-row">
+            <div>
+              <span class="card-index">الضمانة ٠٢</span>
+              <h3>رمز استرداد سري خاص بحسابك</h3>
+            </div>
+            <p>
+              فور تأكيد حضورك، يُصدر لك النظام رمز استرداد سرياً فريداً تنسخه بضغطة واحدة وتحتفظ به في مكان آمن لديك؛ لتتمكن من استعادة حسابك وتحديث كلمة مرورك في أي وقت دون وسيط.
+            </p>
+          </article>
+
+          <article class="safety-row">
+            <div>
+              <span class="card-index">الضمانة ٠٣</span>
+              <h3>مفتاح عبورك للمساحة التفاعلية القادمة</h3>
+            </div>
+            <p>
+              تسجيلك اليوم ليس نهاية المطاف؛ بل هو حجزٌ لمقعدك الآمن في المساحة التفاعلية القادمة التي ستفتح للمسجّلين مسارات عمل ومستويات متدرجة وإرشادات مخصصة لكل محافظة بأمان تام.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ١٠. بانر التحويل الختامي المباشر -->
+    <section class="final-cta-section">
+      <div class="container">
+        <div class="final-cta-box">
+          <div class="final-cta-glow"></div>
+          <div>
+            <div class="eyebrow" style="color:#FF7857;">الخطوة الحاسمة تبدأ منك</div>
+            <h2>اختر محافظتك الآن.. وكن شريكاً في رسم خريطة يوم الكرامة.</h2>
+            <p>
+              ثلاثون ثانية فقط تفصلك عن إضافة صوتك إلى مؤشر محافظتك، بهوية رمزية محمية بالكامل وبدون أي بيانات شخصية.
+            </p>
+          </div>
+
+          <div class="quick-picker-panel">
+            <label for="footer-gov-picker">اختر محافظتك للانتقال الفوري لنافذة التسجيل:</label>
+            <select id="footer-gov-picker" class="dark-select"></select>
+            <button type="button" class="btn btn-vermilion btn-lg" style="width:100%;" onclick="openRegistrationFromFooter()">
+              تأكيد حضوري في هذه المحافظة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- التذييل الرشيق (خلاصة الرؤية والمنصات الرسمية المعتمدة دون تعليقات مفتوحة) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--obsidian);font-family:'Readex Pro','TajawalLocal',sans-serif;">منظومة خريطة يوم الكرامة</strong>
+        <span style="margin-right:0.5rem;">— واجهة الاصطفاف الشعبي الآمن لمحافظات مصر</span>
+      </div>
+      <div class="footer-links">
+        <a href="#map-studio">خريطة المحافظات</a>
+        <a href="#why-change">لماذا التغيير؟</a>
+        <a href="#demands-sec">المطالب الوطنية</a>
+        <a href="#covenant-sec">ميثاق العهد</a>
+        <a href="#safety-sec">ضمانات الأمان</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- البطاقة العائمة للمحافظة على شاشات الهواتف عند لمس الخريطة -->
+  <div class="mobile-floating-bar" id="mobile-gov-bar" role="status" aria-live="polite">
+    <div class="mfb-info">
+      <strong id="mfb-gov-name">محافظة القاهرة</strong>
+      <span id="mfb-gov-pct">نسبة التقدم المرحلي: ٢٨٪</span>
+    </div>
+    <div style="display:flex;gap:0.45rem;align-items:center;">
+      <button type="button" class="btn btn-vermilion" style="padding:0.5rem 1rem;font-size:0.84rem;" onclick="openRegistrationModal(AppState.selectedGovId)">سجّل هنا</button>
+      <button type="button" class="ticker-nav-btn" onclick="dismissMobileBar()" aria-label="إغلاق الشريط">✕</button>
+    </div>
+  </div>
+
+  <!-- نافذة التسجيل المبسطة والخالية من التعقيد -->
+  <div class="modal-backdrop" id="registration-modal" role="dialog" aria-modal="true" aria-labelledby="reg-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" onclick="closeRegistrationModal()" aria-label="إغلاق">✕</button>
+      <div class="eyebrow" style="margin-bottom:0.3rem;">هوية رمزية محمية بالكامل</div>
+      <h2 id="reg-modal-title">تأكيد حضورك في محافظتك</h2>
+      <p class="modal-sub">اختر اسماً مستعاراً وكلمة مرور بسيطة يسهل عليك تذكرها، وسنمنحك فوراً رمز استرداد سرياً خاصاً بحسابك.</p>
+
+      <div class="alert-banner error" id="reg-error-banner"></div>
+
+      <form id="registration-form" class="form-grid">
+        <div>
+          <label class="field-label" for="reg-alias">الاسم الرمزي المستعار (لا تكتب اسمك الحقيقي):</label>
+          <input type="text" id="reg-alias" class="field-control" placeholder="مثال: فجر_المحروسة_٢٧" required minlength="3" maxlength="32" autocomplete="off" />
+        </div>
+
+        <div>
+          <label class="field-label" for="reg-pass">كلمة المرور المبسطة (٦ أحرف أو أرقام على الأقل):</label>
+          <input type="password" id="reg-pass" class="field-control" placeholder="أدخل ٦ أحرف أو أرقام سهلة التذكر" required minlength="6" autocomplete="new-password" />
+        </div>
+
+        <div class="form-row-2">
+          <div>
+            <label class="field-label" for="reg-gov">محافظتك:</label>
+            <select id="reg-gov" class="field-control" required></select>
+          </div>
+          <div>
+            <label class="field-label" for="reg-center">منطقتك (المركز أو الحي):</label>
+            <select id="reg-center" class="field-control" required></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="reg-age">الفئة العمرية:</label>
+          <select id="reg-age" class="field-control" required>
+            <option value="18-24">من ١٨ إلى ٢٤ سنة</option>
+            <option value="25-34">من ٢٥ إلى ٣٤ سنة</option>
+            <option value="35-44">من ٣٥ إلى ٤٤ سنة</option>
+            <option value="45+">٤٥ سنة فأكثر</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-vermilion btn-lg" style="width:100%;margin-top:0.35rem;">
+          تأكيد الحضور وإصدار رمز الاسترداد السري
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تهنئة ما بعد التعهد وحفظ رمز الاسترداد السري (ممهدة للمرحلة التفاعلية دون مسارات خارجية) -->
+  <div class="modal-backdrop" id="pledge-complete-modal" role="dialog" aria-modal="true" aria-labelledby="pledge-done-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" onclick="closePledgeCompleteModal()" aria-label="إغلاق">✕</button>
+
+      <div class="pledge-success-pill" id="pledge-gov-badge">✓ تم تثبيت حضورك في محافظة القاهرة بنجاح</div>
+      <h2 id="pledge-done-title">صوتك أضاف توهجاً جديداً لمحافظتك!</h2>
+      <p class="modal-sub" id="pledge-pct-summary" style="margin-bottom:0.5rem;">
+        وصلت نسبة التقدم المرحلي في محافظتك الآن إلى ٢٩٪.
+      </p>
+
+      <div class="recovery-vault-box">
+        <div class="recovery-vault-label">رمز الاسترداد السري الخاص بحسابك (احتفظ به لاستعادة حسابك في أي وقت):</div>
+        <div class="recovery-code-value" id="generated-recovery-code">كرامة-٤٨٢٩-٧٣١</div>
+        <button type="button" class="btn btn-outline" id="copy-recovery-btn" onclick="copyRecoveryCode()">
+          نسخ الرمز السري بضغطة واحدة
+        </button>
+      </div>
+
+      <div class="future-portal-note">
+        <strong>محطتك التفاعلية القادمة:</strong>
+        احتفظ باسمك المستعار وكلمة مرورك ورمز الاسترداد؛ فبمجرد انطلاق البوابة التفاعلية المكملة ستدخل بنفس الحساب لمتابعة المسارات الإرشادية والمستويات الخاصة بمنطقتك بأمان كامل.
+      </div>
+
+      <button type="button" class="btn btn-obsidian btn-lg" style="width:100%;" onclick="closePledgeCompleteModal()">
+        تم الحفظ — العودة لمتابعة الخريطة
+      </button>
+    </div>
+  </div>
+
+  <!-- نافذة استعادة الحساب برمز الاسترداد السري -->
+  <div class="modal-backdrop" id="recovery-modal" role="dialog" aria-modal="true" aria-labelledby="rec-modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn" onclick="closeRecoveryModal()" aria-label="إغلاق">✕</button>
+      <div class="eyebrow" style="margin-bottom:0.3rem;">استرداد آمن بلا وسطاء</div>
+      <h2 id="rec-modal-title">استعادة الحساب برمز الاسترداد</h2>
+      <p class="modal-sub">أدخل اسمك المستعار ورمز الاسترداد السري لتعيين كلمة مرور جديدة والدخول إلى حسابك فوراً.</p>
+
+      <div class="alert-banner error" id="rec-error-banner"></div>
+      <div class="alert-banner success" id="rec-success-banner"></div>
+
+      <form id="recovery-form" class="form-grid">
+        <div>
+          <label class="field-label" for="rec-alias">الاسم الرمزي المستعار:</label>
+          <input type="text" id="rec-alias" class="field-control" placeholder="اكتب الاسم الرمزي المسجّل" required />
+        </div>
+        <div>
+          <label class="field-label" for="rec-secret">رمز الاسترداد السري:</label>
+          <input type="text" id="rec-secret" class="field-control" placeholder="مثال: كرامة-٤٨٢٩-٧٣١" required />
+        </div>
+        <div>
+          <label class="field-label" for="rec-new-pass">كلمة المرور الجديدة:</label>
+          <input type="password" id="rec-new-pass" class="field-control" placeholder="٦ أحرف أو أرقام على الأقل" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-obsidian btn-lg" style="width:100%;">
+          تحديث كلمة المرور واستعادة الحساب
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/egypt-map-data.js"></script>
+  <script src="js/landing-app.js"></script>
+</body>
+</html>

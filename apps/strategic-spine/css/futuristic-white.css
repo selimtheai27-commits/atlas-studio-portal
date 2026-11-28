@@ -1,0 +1,2813 @@
+/* ==========================================================================
+   العصب الناظم — منظومة البناء الاستراتيجي
+   نظام التصميم المعماري الخزفي الأبيض الهادئ (العرض الهيكلي المتدرج + العرض العصبي المتشابك)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'TajawalLocal';
+  src: url('../assets/fonts/Tajawal-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TajawalLocal';
+  src: url('../assets/fonts/Tajawal-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TajawalLocal';
+  src: url('../assets/fonts/Tajawal-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-pure: #ffffff;
+  --bg-porcelain: #fbfcfe;
+  --bg-soft: #f4f7fb;
+  --bg-locked: rgba(241, 245, 249, 0.76);
+
+  --ink-obsidian: #0f172a;
+  --ink-deep: #1e293b;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --ink-whisper: #94a3b8;
+
+  --line-faint: rgba(15, 23, 42, 0.032);
+  --line-hair: rgba(15, 23, 42, 0.085);
+  --line-crisp: rgba(15, 23, 42, 0.16);
+
+  --pulse-crimson: #b91c1c;
+  --pulse-crimson-soft: rgba(185, 28, 28, 0.08);
+  --pulse-amber-soft: rgba(180, 83, 9, 0.08);
+
+  --shadow-card: 0 12px 34px rgba(15, 23, 42, 0.045), 0 2px 6px rgba(15, 23, 42, 0.025);
+  --shadow-elevated: 0 22px 54px rgba(15, 23, 42, 0.085), 0 4px 12px rgba(15, 23, 42, 0.035);
+
+  --font-main: 'Readex Pro', 'IBM Plex Sans Arabic', 'TajawalLocal', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body.no-transitions *,
+body.no-transitions *::before,
+body.no-transitions *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-porcelain);
+  color: var(--ink-obsidian);
+  font-family: var(--font-main);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   ١. الخلفية الخزفية البيضاء الفسيحة
+   ========================================================================== */
+.studio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f9fbfd 58%, #eef3f9 100%);
+  pointer-events: none;
+}
+
+.arch-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0 8vw;
+}
+
+.arch-col {
+  border-right: 1px solid var(--line-faint);
+  height: 100%;
+}
+
+.arch-col:last-child {
+  border-left: 1px solid var(--line-faint);
+}
+
+/* ==========================================================================
+   ٢. العلامة الركنية ومفتاح تبديل طريقة العرض الوحيد والهادئ
+   ========================================================================== */
+.minimal-topbar {
+  position: fixed;
+  top: 20px;
+  left: 32px;
+  right: 32px;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.minimal-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  opacity: 0.86;
+}
+
+.minimal-mark-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+}
+
+.minimal-corner-action {
+  pointer-events: auto;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  opacity: 0.78;
+}
+
+.minimal-corner-action:hover {
+  color: var(--ink-obsidian);
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--line-hair);
+  opacity: 1;
+}
+
+/* عند استقرار شاشة البوابة يختفي زر التخطي ليبقى زر الدخول الوحيد الأنيق دون زحام */
+body.intro-settled .minimal-corner-action {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* مفتاح التبديل الوحيد والهادئ أعلى منتصف الموقع */
+.space-mode-switcher {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 66;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-hair);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.past-intro .space-mode-switcher {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.space-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.22s ease;
+}
+
+.space-mode-btn:hover {
+  color: var(--ink-obsidian);
+}
+
+.space-mode-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-whisper);
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.space-mode-btn.active {
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.space-mode-btn.active .space-mode-dot {
+  background: #f87171;
+  transform: scale(1.15);
+}
+
+/* ==========================================================================
+   ٣. شاشة الدخول (البوابة الممهدة الهادئة + المراحل الأربع على الخيط الناظم)
+   ========================================================================== */
+#intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#intro-stage.exiting {
+  opacity: 0;
+  transform: scale(1.035);
+  pointer-events: none;
+}
+
+#scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
+
+#nodes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.floating-term {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+}
+
+.term-pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+
+.term-pin::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+}
+
+.term-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-obsidian);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.98), 0 0 8px rgba(255, 255, 255, 0.95);
+}
+
+.center-wave-whisper {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.wave-index-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-whisper);
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+}
+
+.wave-main-label {
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  letter-spacing: -0.02em;
+}
+
+/* الطبقة المستقرة للبوابة الهادئة */
+.settled-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.settled-layer.visible {
+  opacity: 1;
+}
+
+.settled-header {
+  position: absolute;
+  left: 50%;
+  top: 26%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(820px, 90vw);
+}
+
+.settled-title {
+  font-size: clamp(26px, 3.1vw, 40px);
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.settled-layer.visible .settled-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.settled-enigmatic-sub {
+  font-size: clamp(13px, 1.15vw, 15px);
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+
+.settled-layer.visible .settled-enigmatic-sub {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* مسميات المراحل الأربع على الخيط المستقيم (عند منتصف الارتفاع تماماً 50%) */
+.settled-stages-row {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.settled-stage-node {
+  position: absolute;
+  top: 50%;
+  transform: translateX(50%);
+  width: min(260px, 20.5vw);
+  text-align: center;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.85s ease 0.55s, transform 0.3s ease;
+}
+
+.settled-layer.visible .settled-stage-node {
+  opacity: 1;
+}
+
+.settled-node-pin {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: -8px auto 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(15, 23, 42, 0.34);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.85), 0 4px 12px rgba(15, 23, 42, 0.08);
+  position: relative;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.settled-node-pin::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.settled-stage-node.is-active .settled-node-pin {
+  border-color: var(--pulse-crimson);
+  box-shadow: 0 0 0 6px rgba(185, 28, 28, 0.08), 0 4px 14px rgba(185, 28, 28, 0.16);
+}
+
+.settled-stage-node.is-active .settled-node-pin::after {
+  background: var(--pulse-crimson);
+}
+
+.settled-stage-node:hover .settled-node-pin {
+  transform: scale(1.18);
+  border-color: var(--ink-obsidian);
+}
+
+.settled-stage-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.055);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.settled-stage-node.is-active .settled-stage-caption {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: var(--shadow-card);
+}
+
+.settled-stage-node:hover .settled-stage-caption {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: var(--shadow-card);
+}
+
+.settled-stage-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.settled-stage-node.is-active .settled-stage-num {
+  color: var(--pulse-crimson);
+}
+
+.settled-stage-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  line-height: 1.45;
+}
+
+.settled-stage-paren {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* الزر الوحيد الأنيق للدخول إلى قلب المنظومة */
+.settled-enter-cta {
+  position: absolute;
+  left: 50%;
+  top: 84%;
+  transform: translate(-50%, -40%);
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  transition: opacity 0.9s ease 0.95s, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.settled-layer.visible .settled-enter-cta {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.settled-enter-cta:hover {
+  background: #1e293b;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.22);
+  transform: translate(-50%, -53%);
+}
+
+.settled-cta-arrow {
+  font-size: 15px;
+  transition: transform 0.25s ease;
+}
+
+.settled-enter-cta:hover .settled-cta-arrow {
+  transform: translateX(-4px);
+}
+
+/* ==========================================================================
+   ٤. العرض الهيكلي المتدرج (البناء الهرمي المريح للعين — ٤ مستويات غوص)
+   ========================================================================== */
+#hierarchy-workspace {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  padding-top: 62px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#hierarchy-workspace.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* شريط المسار العلوي الدائم */
+.hv-breadcrumb-bar {
+  flex-shrink: 0;
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hv-breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.hv-crumb-link {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.hv-crumb-link:hover {
+  color: var(--ink-obsidian);
+  background: rgba(15, 23, 42, 0.045);
+}
+
+.hv-crumb-sep {
+  color: var(--ink-whisper);
+  font-size: 12px;
+}
+
+.hv-crumb-current {
+  color: var(--ink-obsidian);
+  font-weight: 700;
+  padding: 3px 6px;
+}
+
+.hv-breadcrumb-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.hv-tool-link {
+  border: 1px solid var(--line-hair);
+  background: #ffffff;
+  color: var(--ink-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hv-tool-link:hover {
+  border-color: var(--line-crisp);
+  color: var(--ink-obsidian);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.hv-tool-add-btn {
+  border: 1px solid var(--ink-obsidian);
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hv-tool-add-btn:hover {
+  background: #1e293b;
+}
+
+/* حاوية التمرير للمستويات المتدرجة */
+.hv-content-stage {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 0 68px;
+  scroll-behavior: smooth;
+}
+
+.hv-content-stage::-webkit-scrollbar {
+  width: 7px;
+}
+.hv-content-stage::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.14);
+  border-radius: 999px;
+}
+
+.hv-level-container {
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+}
+
+.hv-fade-in {
+  animation: hvFadeSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hvFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* رأس المستوى الأول وزر الفلسفة */
+.hv-intro-banner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding: 6px 4px 12px;
+  border-bottom: 1px solid var(--line-hair);
+}
+
+.hv-intro-copy {
+  max-width: 700px;
+}
+
+.hv-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pulse-crimson);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.hv-page-title {
+  font-size: clamp(21px, 2.2vw, 28px);
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.hv-page-lead {
+  font-size: 14px;
+  color: var(--ink-body);
+  line-height: 1.75;
+}
+
+.hv-page-lead.compact {
+  max-width: 780px;
+  margin-top: 4px;
+}
+
+.hv-philosophy-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--line-crisp);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: right;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.hv-philosophy-trigger:hover {
+  border-color: var(--ink-obsidian);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-2px);
+}
+
+.hv-phil-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--pulse-crimson);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.hv-phil-btn-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hv-phil-btn-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.hv-phil-btn-copy small {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.hv-phil-arrow {
+  color: var(--ink-muted);
+  font-size: 15px;
+  margin-right: 4px;
+}
+
+/* الألواح الأفقية الأربعة المتراصة تحت بعضها */
+.hv-slabs-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hv-stage-slab {
+  border-radius: 20px;
+  padding: 22px 26px;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* اللوح الأول النشط والمضاء */
+.hv-stage-slab.active-slab {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  border-right: 4px solid var(--ink-obsidian);
+  box-shadow: var(--shadow-elevated);
+  cursor: pointer;
+}
+
+.hv-stage-slab.active-slab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(15, 23, 42, 0.28);
+}
+
+/* الألواح ٢ و ٣ و ٤ المغلقة منهجياً بهيبة وهدوء */
+.hv-stage-slab.locked-slab {
+  background: var(--bg-locked);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.075);
+  border-right: 3px solid rgba(100, 116, 139, 0.34);
+}
+
+.hv-slab-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.hv-slab-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hv-slab-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.hv-slab-code.active {
+  background: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+.hv-slab-code.locked {
+  background: rgba(15, 23, 42, 0.065);
+  color: var(--ink-muted);
+}
+
+.hv-slab-stage-kicker {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.hv-slab-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.hv-slab-status-badge.live {
+  background: var(--pulse-crimson-soft);
+  color: var(--pulse-crimson);
+  border: 1px solid rgba(185, 28, 28, 0.18);
+}
+
+.hv-live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pulse-crimson);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16);
+}
+
+.hv-slab-status-badge.locked {
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--ink-muted);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.hv-lock-svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.hv-slab-main-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.hv-slab-main-text {
+  max-width: 860px;
+}
+
+.hv-slab-title {
+  font-size: clamp(17px, 1.65vw, 21px);
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  margin-bottom: 7px;
+  line-height: 1.38;
+}
+
+.locked-slab .hv-slab-title {
+  color: #334155;
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+
+.hv-slab-desc {
+  font-size: 13.5px;
+  color: var(--ink-body);
+  line-height: 1.78;
+}
+
+.locked-slab .hv-slab-desc {
+  color: var(--ink-muted);
+}
+
+.hv-enter-stage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.active-slab:hover .hv-enter-stage-btn {
+  background: var(--pulse-crimson);
+}
+
+.hv-slab-footer {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hv-wing-pills-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hv-stage-wing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+.hv-stage-wing-pill.matrix-pill {
+  background: rgba(185, 28, 28, 0.055);
+  border-color: rgba(185, 28, 28, 0.16);
+  color: var(--ink-obsidian);
+}
+
+.hv-pill-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+}
+
+.hv-pill-dot.crimson {
+  background: var(--pulse-crimson);
+}
+
+.hv-slab-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.hv-slab-metrics strong {
+  color: var(--ink-obsidian);
+}
+
+.hv-dot-sep {
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   المستوى الثاني: الأجنحة المرجعية الثلاثة + البطاقة التاجية لمصفوفة السياسات
+   ========================================================================== */
+.hv-stage1-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.hv-header-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.hv-back-btn {
+  border: 1px solid var(--line-crisp);
+  background: #ffffff;
+  color: var(--ink-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.hv-back-btn:hover {
+  border-color: var(--ink-obsidian);
+  color: var(--ink-obsidian);
+}
+
+.hv-primary-outline-btn {
+  border: 1px solid var(--ink-obsidian);
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.hv-primary-outline-btn:hover {
+  background: var(--pulse-crimson);
+  border-color: var(--pulse-crimson);
+}
+
+.hv-methodology-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line-hair);
+  margin-bottom: 20px;
+}
+
+.hv-meth-badge {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hv-meth-text {
+  font-size: 13px;
+  color: var(--ink-body);
+  line-height: 1.65;
+}
+
+.hv-wings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.hv-wing-card {
+  background: #ffffff;
+  border: 1px solid var(--line-hair);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hv-wing-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-crisp);
+  box-shadow: var(--shadow-elevated);
+}
+
+.hv-wing-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.hv-wing-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--ink-obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.hv-wing-kind {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.hv-wing-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.hv-wing-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pulse-crimson);
+  margin-bottom: 10px;
+}
+
+.hv-wing-summary {
+  font-size: 12.8px;
+  color: var(--ink-body);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.hv-wing-focus-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--pulse-amber-soft);
+  border: 1px solid rgba(180, 83, 9, 0.16);
+  margin-bottom: 14px;
+}
+
+.hv-focus-star {
+  color: #b45309;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.hv-focus-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 2px;
+}
+
+.hv-focus-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  line-height: 1.4;
+}
+
+.hv-wing-mini-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.hv-wing-mini-branch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--ink-body);
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.hv-wing-mini-branch.is-focus {
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.hv-mini-branch-mark {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.hv-wing-mini-branch.is-focus .hv-mini-branch-mark {
+  color: #b45309;
+}
+
+.hv-mini-branch-name {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.hv-mini-branch-count {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.hv-mini-branch-count.has-items {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--ink-obsidian);
+}
+
+.hv-mini-branch-count.is-vacant {
+  background: transparent;
+  border: 1px dashed rgba(100, 116, 139, 0.35);
+  color: var(--ink-muted);
+}
+
+.hv-wing-card-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.hv-wing-stat-txt {
+  color: var(--ink-muted);
+}
+
+.hv-wing-open-lbl {
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+/* البطاقة التاجية لمصفوفة السياسات والسنن المعتمدة */
+.hv-matrix-crown-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1.5px solid rgba(15, 23, 42, 0.16);
+  border-right: 5px solid var(--pulse-crimson);
+  border-radius: 22px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow-elevated);
+  cursor: pointer;
+  transition: all 0.26s ease;
+}
+
+.hv-matrix-crown-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink-obsidian);
+}
+
+.hv-matrix-crown-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.hv-matrix-crown-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pulse-crimson);
+}
+
+.hv-crown-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pulse-crimson);
+}
+
+.hv-crown-count-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.hv-matrix-crown-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.hv-matrix-crown-title {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  margin-bottom: 6px;
+}
+
+.hv-matrix-crown-desc {
+  font-size: 13.5px;
+  color: var(--ink-body);
+  line-height: 1.75;
+  max-width: 820px;
+}
+
+.hv-matrix-preview-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-hair);
+}
+
+.hv-matrix-preview-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-body);
+  background: #ffffff;
+  border: 1px solid var(--line-hair);
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.hv-matrix-preview-more {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pulse-crimson);
+  padding: 4px 8px;
+}
+
+/* ==========================================================================
+   المستوى الثالث: التفريعات الأربعة وبطاقات القوانين الحاكمة
+   ========================================================================== */
+.hv-branches-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hv-branch-block {
+  background: #ffffff;
+  border: 1px solid var(--line-hair);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.hv-branch-block.focus-branch {
+  border-color: rgba(180, 83, 9, 0.32);
+  border-right: 4px solid #b45309;
+}
+
+.hv-branch-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.hv-branch-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 740px;
+}
+
+.hv-branch-code {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--ink-obsidian);
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.hv-branch-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  margin-bottom: 4px;
+}
+
+.hv-branch-scope {
+  font-size: 13px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.hv-branch-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hv-branch-mode-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.hv-branch-mode-badge.focus {
+  background: var(--pulse-amber-soft);
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.22);
+}
+
+.hv-branch-mode-badge.ai-assist {
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  border: 1px solid var(--line-hair);
+}
+
+.hv-make-focus-btn,
+.hv-subtle-add-btn {
+  border: 1px solid var(--line-hair);
+  background: #ffffff;
+  color: var(--ink-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hv-make-focus-btn:hover,
+.hv-subtle-add-btn:hover {
+  border-color: var(--ink-obsidian);
+  color: var(--ink-obsidian);
+}
+
+.hv-branch-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.hv-item-card {
+  background: var(--bg-porcelain);
+  border: 1px solid var(--line-hair);
+  border-radius: 15px;
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.22s ease;
+}
+
+.hv-item-card:hover {
+  background: #ffffff;
+  border-color: var(--ink-obsidian);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.hv-item-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.hv-item-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pulse-crimson);
+}
+
+.hv-item-status-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.hv-item-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.48;
+  margin-bottom: 8px;
+}
+
+.hv-item-rule-preview {
+  font-size: 12.5px;
+  color: var(--ink-body);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 12px;
+}
+
+.hv-item-card-foot {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* الوعاء الشاغر الصادق بدون حشو */
+.hv-vacant-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(248, 250, 252, 0.85);
+  border: 1px dashed rgba(100, 116, 139, 0.34);
+  flex-wrap: wrap;
+}
+
+.hv-vacant-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.hv-vacant-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--ink-muted);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.hv-vacant-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-body);
+  margin-bottom: 2px;
+}
+
+.hv-vacant-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.hv-vacant-add-btn {
+  border: 1px solid var(--line-crisp);
+  background: #ffffff;
+  color: var(--ink-obsidian);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hv-vacant-add-btn:hover {
+  background: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+/* بطاقات مصفوفة القوانين الحاكمة */
+.hv-policies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.hv-policy-card {
+  background: #ffffff;
+  border: 1px solid var(--line-hair);
+  border-top: 3px solid var(--ink-obsidian);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.hv-policy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hv-policy-code {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.hv-policy-neural-btn {
+  border: 1px solid rgba(185, 28, 28, 0.24);
+  background: var(--pulse-crimson-soft);
+  color: var(--pulse-crimson);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hv-policy-neural-btn:hover {
+  background: var(--pulse-crimson);
+  color: #ffffff;
+}
+
+.hv-policy-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.42;
+}
+
+.hv-policy-rule-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.hv-box-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.hv-box-kicker.crimson {
+  color: var(--pulse-crimson);
+}
+
+.hv-policy-rule-box p,
+.hv-policy-mandate-box p {
+  font-size: 13px;
+  color: var(--ink-obsidian);
+  line-height: 1.7;
+}
+
+.hv-policy-refs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.hv-ref-cell {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: var(--bg-porcelain);
+  border: 1px solid rgba(15, 23, 42, 0.065);
+}
+
+.hv-ref-lbl {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.hv-ref-cell p {
+  font-size: 11.5px;
+  color: var(--ink-body);
+  line-height: 1.55;
+}
+
+.hv-policy-mandate-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(185, 28, 28, 0.04);
+  border: 1px solid rgba(185, 28, 28, 0.14);
+}
+
+.hv-policy-feeds-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line-hair);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.hv-feeds-arrow {
+  color: var(--pulse-crimson);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   المستوى الرابع: صحيفة القراءة الكاملة الهادئة
+   ========================================================================== */
+.hv-sheet-container {
+  max-width: 900px;
+}
+
+.hv-reading-sheet {
+  background: #ffffff;
+  border: 1px solid var(--line-hair);
+  border-radius: 24px;
+  padding: 36px 42px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.hv-sheet-header {
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line-hair);
+}
+
+.hv-sheet-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.hv-sheet-wing-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.hv-sheet-tag-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pulse-crimson-soft);
+  color: var(--pulse-crimson);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.hv-sheet-title {
+  font-size: clamp(22px, 2.3vw, 29px);
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.38;
+}
+
+.hv-sheet-section {
+  margin-bottom: 26px;
+}
+
+.hv-sheet-sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  margin-bottom: 11px;
+}
+
+.hv-sec-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--bg-soft);
+  color: var(--ink-obsidian);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+}
+
+.hv-witness-quote {
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+  border-right: 4px solid var(--ink-obsidian);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-obsidian);
+  line-height: 1.95;
+}
+
+.hv-analysis-prose {
+  font-size: 15.5px;
+  color: var(--ink-body);
+  line-height: 2.0;
+}
+
+.hv-sheet-verdict-box {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.055) 0%, rgba(15, 23, 42, 0.03) 100%);
+  border: 1.5px solid rgba(185, 28, 28, 0.22);
+}
+
+.hv-verdict-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--pulse-crimson);
+  margin-bottom: 9px;
+}
+
+.hv-verdict-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pulse-crimson);
+}
+
+.hv-verdict-rule-text {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  line-height: 1.85;
+}
+
+.hv-sheet-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hv-sheet-footer-right,
+.hv-sheet-pagination {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hv-doc-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-hair);
+  transition: all 0.2s ease;
+}
+
+.hv-doc-link:hover {
+  color: var(--ink-obsidian);
+  border-color: var(--ink-obsidian);
+}
+
+.hv-page-nav-btn {
+  border: 1px solid var(--line-crisp);
+  background: #ffffff;
+  color: var(--ink-obsidian);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hv-page-nav-btn.primary {
+  background: var(--ink-obsidian);
+  border-color: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+.hv-page-nav-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   ٥. العرض العصبي المتشابك المطور (أربعة مدارات استراتيجية بلا تكدس)
+   ========================================================================== */
+#neural-workspace {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#neural-workspace.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+#neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
+
+#neural-canvas.linking-cursor {
+  cursor: crosshair;
+}
+
+#neural-dom-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* شريط التصفية الهادئ تحت مفتاح تبديل الواجهة */
+.lens-whisper-bar {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 56;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-hair);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#neural-workspace.active .lens-whisper-bar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lens-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lens-btn:hover {
+  color: var(--ink-obsidian);
+}
+
+.lens-btn.active {
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--ink-obsidian);
+}
+
+/* لافتات المدار الأول والقطاعات */
+.nn-orbit1-header-tag {
+  position: absolute;
+  top: 8.8%;
+  right: 4.2%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--line-hair);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.nn-orbit1-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pulse-crimson);
+}
+
+.nn-sector-whisper {
+  position: absolute;
+  right: 4.5%;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+.nn-matrix-col-whisper {
+  position: absolute;
+  top: 15.8%;
+  left: 55.5%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pulse-crimson);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 28, 28, 0.16);
+  white-space: nowrap;
+}
+
+/* عُقد المدار الأول الحية */
+.nn-node-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045);
+  max-width: 226px;
+  transition: opacity 0.25s ease, transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nn-node-pill.status-vacant {
+  background: rgba(248, 250, 252, 0.9);
+  border-style: dashed;
+  border-color: rgba(100, 116, 139, 0.42);
+}
+
+.nn-node-pill.status-policy {
+  background: #ffffff;
+  border: 1.5px solid rgba(15, 23, 42, 0.28);
+  max-width: 236px;
+}
+
+.nn-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+  flex-shrink: 0;
+}
+
+.nn-node-pill.status-vacant .nn-node-dot {
+  background: transparent;
+  border: 1.5px solid var(--ink-muted);
+}
+
+.nn-node-pill.status-policy .nn-node-dot {
+  background: var(--pulse-crimson);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
+}
+
+.nn-node-label {
+  font-size: 11.2px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nn-node-pill.status-vacant .nn-node-label {
+  color: var(--ink-body);
+  font-weight: 600;
+}
+
+.nn-node-mini-state {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.nn-node-pill.status-policy .nn-node-mini-state {
+  background: var(--pulse-crimson-soft);
+  color: var(--pulse-crimson);
+}
+
+.nn-node-pill:hover,
+.nn-node-pill.is-connected {
+  border-color: var(--ink-obsidian);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
+  z-index: 12;
+}
+
+.nn-node-pill.is-selected {
+  background: var(--ink-obsidian);
+  border-color: var(--ink-obsidian);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
+  transform: translate(-50%, -50%) scale(1.04);
+  z-index: 15;
+}
+
+.nn-node-pill.is-selected .nn-node-label {
+  color: #ffffff;
+}
+
+.nn-node-pill.is-selected .nn-node-dot {
+  background: #f87171;
+  border-color: #f87171;
+}
+
+.nn-node-pill.is-selected .nn-node-mini-state {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.nn-node-pill.is-dimmed {
+  opacity: 0.28;
+}
+
+/* بطاقات المدارات الثلاثة الكامنة (المراحل ٢ و ٣ و ٤) */
+.nn-dormant-orbit-card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 224px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  background: rgba(248, 250, 252, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px dashed rgba(100, 116, 139, 0.34);
+  text-align: right;
+  transition: all 0.28s ease;
+}
+
+.nn-dormant-orbit-card.is-fed-target {
+  background: rgba(255, 255, 255, 0.96);
+  border-style: solid;
+  border-color: rgba(185, 28, 28, 0.42);
+  box-shadow: 0 12px 28px rgba(185, 28, 28, 0.08);
+}
+
+.nn-dormant-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.nn-dormant-code {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  background: rgba(15, 23, 42, 0.06);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.nn-dormant-orbit-card.is-fed-target .nn-dormant-code {
+  background: var(--pulse-crimson-soft);
+  color: var(--pulse-crimson);
+}
+
+.nn-dormant-lock {
+  width: 13px;
+  height: 13px;
+  color: var(--ink-whisper);
+}
+
+.nn-dormant-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.nn-dormant-sub {
+  font-size: 10.8px;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.nn-dormant-state {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-whisper);
+}
+
+.nn-dormant-orbit-card.is-fed-target .nn-dormant-state {
+  color: var(--pulse-crimson);
+}
+
+/* بطاقة الفحص الجانبية الهادئة للعقدة المختارة (أقصى اليسار دون حجب المدارات) */
+.nn-inspector-card {
+  position: fixed;
+  left: 18px;
+  top: 108px;
+  width: 274px;
+  max-height: calc(100vh - 175px);
+  overflow-y: auto;
+  z-index: 58;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-crisp);
+  border-radius: 18px;
+  padding: 16px 17px;
+  box-shadow: var(--shadow-elevated);
+  opacity: 0;
+  transform: translateX(-14px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#neural-workspace.active .nn-inspector-card.open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.nn-insp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.nn-insp-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--pulse-crimson);
+  line-height: 1.4;
+}
+
+.nn-insp-close {
+  border: none;
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.nn-insp-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.42;
+  margin-bottom: 7px;
+}
+
+.nn-insp-summary {
+  font-size: 12px;
+  color: var(--ink-body);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+
+.nn-insp-feeds-box {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--pulse-crimson-soft);
+  border: 1px solid rgba(185, 28, 28, 0.16);
+  margin-bottom: 12px;
+}
+
+.nn-insp-feeds-box p {
+  font-size: 11.5px;
+  color: var(--ink-obsidian);
+  line-height: 1.55;
+}
+
+.nn-insp-sec-lbl {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+}
+
+.nn-insp-sec-lbl.crimson {
+  color: var(--pulse-crimson);
+}
+
+.nn-insp-peers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.nn-insp-peer-chip {
+  border: 1px solid var(--line-hair);
+  background: var(--bg-porcelain);
+  border-radius: 9px;
+  padding: 6px 9px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--ink-obsidian);
+  cursor: pointer;
+  line-height: 1.4;
+  transition: all 0.18s ease;
+}
+
+.nn-insp-peer-chip:hover {
+  border-color: var(--ink-obsidian);
+  background: #ffffff;
+}
+
+.nn-peer-wing {
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.nn-open-hierarchy-btn {
+  width: 100%;
+  border: none;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nn-open-hierarchy-btn:hover {
+  background: var(--pulse-crimson);
+}
+
+/* شريط الإرشاد وأدوات العرض العصبي السفلية */
+.spatial-hint-whisper {
+  position: fixed;
+  bottom: 18px;
+  right: 28px;
+  z-index: 54;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-hair);
+}
+
+.spatial-whisper-dock {
+  position: fixed;
+  bottom: 16px;
+  left: 24px;
+  z-index: 56;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-hair);
+  box-shadow: var(--shadow-card);
+}
+
+.dock-action-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dock-action-btn:hover {
+  color: var(--ink-obsidian);
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.dock-action-btn.active-mode {
+  background: var(--pulse-crimson);
+  color: #ffffff;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line-hair);
+}
+
+/* ==========================================================================
+   ٦. النوافذ المنبثقة (فلسفة العصب الناظم + إضافة مادة أو قانون حاكم)
+   ========================================================================== */
+.spine-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.spine-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.spine-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(6px);
+}
+
+.spine-modal-sheet {
+  position: relative;
+  z-index: 2;
+  width: min(740px, 94vw);
+  max-height: 88vh;
+  background: #ffffff;
+  border: 1px solid var(--line-crisp);
+  border-radius: 24px;
+  box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.spine-modal-sheet.wide {
+  width: min(960px, 94vw);
+}
+
+.spine-modal-header {
+  padding: 20px 26px;
+  border-bottom: 1px solid var(--line-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.spine-modal-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pulse-crimson);
+  margin-bottom: 3px;
+}
+
+.spine-modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+}
+
+.spine-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-hair);
+  background: var(--bg-soft);
+  color: var(--ink-body);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.spine-modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+/* تنسيق محتوى نافذة فلسفة العصب الناظم */
+.phil-block {
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line-hair);
+}
+
+.phil-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.phil-sec-kicker {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--pulse-crimson);
+  margin-bottom: 6px;
+}
+
+.phil-sec-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  margin-bottom: 10px;
+}
+
+.phil-prose {
+  font-size: 14.5px;
+  color: var(--ink-body);
+  line-height: 1.9;
+}
+
+.phil-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.phil-pillar-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg-porcelain);
+  border: 1px solid var(--line-hair);
+}
+
+.phil-pillar-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  margin-bottom: 8px;
+}
+
+.phil-pillar-lead {
+  font-size: 13px;
+  color: var(--ink-body);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.phil-ranks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.phil-rank-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12.8px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.phil-rank-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.phil-chain-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--line-hair);
+}
+
+.phil-chain-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.phil-chain-idx {
+  color: var(--pulse-crimson);
+}
+
+.phil-chain-arrow {
+  color: var(--ink-whisper);
+  font-weight: 700;
+}
+
+.phil-stages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.phil-stage-row {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--bg-porcelain);
+  border: 1px solid var(--line-hair);
+}
+
+.phil-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-obsidian);
+  margin-bottom: 4px;
+}
+
+.phil-stage-code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.phil-stage-row p {
+  font-size: 12.8px;
+  color: var(--ink-body);
+  line-height: 1.7;
+}
+
+/* نماذج الإضافة */
+.spine-modal-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 26px 0;
+  border-bottom: 1px solid var(--line-hair);
+}
+
+.spine-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px 11px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.spine-tab-btn.active {
+  color: var(--ink-obsidian);
+  border-bottom-color: var(--pulse-crimson);
+}
+
+.spine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.spine-form-row.two-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.spine-form-row.three-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.spine-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.spine-field span {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.spine-field input,
+.spine-field select,
+.spine-field textarea {
+  border: 1px solid var(--line-crisp);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--ink-obsidian);
+  background: var(--bg-porcelain);
+}
+
+.spine-field input:focus,
+.spine-field select:focus,
+.spine-field textarea:focus {
+  outline: none;
+  border-color: var(--ink-obsidian);
+  background: #ffffff;
+}
+
+.spine-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.hv-submit-btn {
+  border: none;
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.hv-submit-btn:hover {
+  background: var(--pulse-crimson);
+}
+
+/* استجابة الشاشات الأصغر */
+@media (max-width: 1024px) {
+  .hv-wings-grid,
+  .hv-policies-grid,
+  .phil-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .hv-intro-banner,
+  .hv-slab-main-grid,
+  .hv-matrix-crown-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hv-policy-refs-grid,
+  .spine-form-row.two-cols,
+  .spine-form-row.three-cols {
+    grid-template-columns: 1fr;
+  }
+}

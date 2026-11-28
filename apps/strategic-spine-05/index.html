@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العصب الناظم للحراك المصري — نسخة ٠٥ (البناء التراكمي الموسّع)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/futuristic-white.css" />
+</head>
+<body>
+
+  <!-- الخلفية الخزفية البيضاء الهادئة -->
+  <div class="studio-backdrop"></div>
+  <div class="arch-grid" aria-hidden="true">
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+  </div>
+
+  <!-- علامة ركنية بالغة البساطة والهدوء -->
+  <header class="minimal-topbar">
+    <div class="minimal-mark">
+      <span class="minimal-mark-dot"></span>
+      <span>العصب الناظم</span>
+      <span class="minimal-version-tag">نسخة ٠٥</span>
+    </div>
+    <button id="minimal-corner-action" class="minimal-corner-action" type="button">تخطي ⟵</button>
+  </header>
+
+  <!-- ١. مسرح شاشة المدخل (البلورة الخزفية ثلاثية الأبعاد + الموجات الست المتدرجة) -->
+  <main id="intro-stage">
+    <canvas id="scene-canvas"></canvas>
+    <div id="nodes-layer"></div>
+
+    <div id="center-wave-whisper" class="center-wave-whisper">
+      <div id="wave-index-num" class="wave-index-num">٠١ — ٠٦</div>
+      <h1 id="wave-main-label" class="wave-main-label">مراجع عسكرية وحركية</h1>
+    </div>
+
+    <section id="settled-layer" class="settled-layer">
+      <div class="settled-header">
+        <h1 class="settled-title">العصب الناظم للحراك المصري</h1>
+        <p class="settled-enigmatic-sub">مِن شتاتِ المَصادرِ والوقائع… إلى انتظامِ الرؤية</p>
+      </div>
+
+      <button id="settled-enter-whisper" class="settled-transition-whisper" type="button">
+        يتسع المشهد الآن نحو الفضاء العصبي المدمج ⟵
+      </button>
+    </section>
+  </main>
+
+  <!-- ٢. الفضاء العصبي المدمج (عُقد بلورية ثلاثية الأبعاد + نبض كهربائي + رزم الغوص العميق الزجاجية) -->
+  <section id="neural-workspace" aria-label="الفضاء العصبي المدمج">
+
+    <!-- كبسولة التحكم العلوية الهادئة: مدخل المنظومة + المسارات الذهنية + عدسات التصفية -->
+    <nav id="top-unified-capsule" class="top-unified-capsule" aria-label="التنقل والمسارات والعدسات">
+      <button id="btn-open-onboarding" class="cap-pill-btn electric-pill" type="button" title="قراءة البطاقات التأسيسية لفهم المنظومة والمراحل الأربع">
+        <span>مدخل المنظومة</span>
+      </button>
+      <button id="btn-toggle-pathways" class="cap-pill-btn" type="button" title="فتح المسارات الذهنية المتراكبة أو بناء مسار جديد">
+        <span>المسارات الذهنية ▾</span>
+      </button>
+      <span class="cap-sep" aria-hidden="true"></span>
+      <div id="lens-inline-group" class="lens-inline-group"></div>
+    </nav>
+
+    <!-- القائمة الزجاجية المنسدلة للمسارات الذهنية -->
+    <div id="pathways-dropdown" class="pathways-dropdown" role="menu" aria-label="قائمة المسارات الذهنية">
+      <div class="pw-drop-head">
+        <span class="pw-drop-title">المسارات الذهنية المتراكبة</span>
+        <button id="pw-new-btn" class="pw-new-btn" type="button">+ بناء مسار جديد</button>
+      </div>
+      <div id="pw-list" class="pw-list"></div>
+    </div>
+
+    <!-- شريط بناء مسار ذهني تفاعلي بين العُقد -->
+    <div id="pathway-builder-banner" class="pathway-builder-banner">
+      <span id="pbb-count-txt">اختر العُقد بالترتيب (٠ مختارة):</span>
+      <input id="pbb-title-input" class="pbb-input" type="text" placeholder="اسم المسار الذهني الجديد…" />
+      <button id="pbb-save-btn" class="pbb-btn save" type="button">حفظ وفتح المسار</button>
+      <button id="pbb-cancel-btn" class="pbb-btn cancel" type="button">إلغاء</button>
+    </div>
+
+    <!-- لوحة الرسم المكانية للبلورات ثلاثية الأبعاد والنبضات الكهربائية الزرقاء -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- طبقة العُقد العضوية والفروع المدارية -->
+    <div id="neural-dom-layer"></div>
+
+    <!-- إرشاد هادئ في أسفل اليسار -->
+    <div id="spatial-hint-whisper" class="spatial-hint-whisper"></div>
+
+    <!-- شريط تحكم ركني هادئ -->
+    <div class="spatial-whisper-dock">
+      <button id="dock-btn-add-node" class="dock-action-btn" type="button">+ نقطة عصبية</button>
+      <span class="dock-sep"></span>
+      <button id="dock-btn-link-mode" class="dock-action-btn" type="button">سحب للربط ☍</button>
+      <span class="dock-sep"></span>
+      <button id="dock-btn-center" class="dock-action-btn" type="button">توسيط المشهد</button>
+    </div>
+
+    <!-- نافذة اختيار تصنيف الرابطة عند السحب المباشر بين نقطتين -->
+    <div id="link-picker-popover" class="link-picker-popover">
+      <div class="lp-header">
+        <span class="lp-title">تصنيف الرابطة العصبية</span>
+        <button id="lp-close-btn" class="lp-close" type="button">✕</button>
+      </div>
+      <div id="lp-endpoints-txt" class="lp-endpoints"></div>
+      <input id="lp-note-input" class="lp-note-input" type="text" placeholder="وجه الارتباط باختصار (اختياري)…" />
+      <div id="lp-cat-list" class="lp-cat-list"></div>
+    </div>
+  </section>
+
+  <!-- ٣. وضع الغوص العميق وسط الشاشة المغبشة + رزمة البطاقات الزجاجية المتراكبة -->
+  <div id="deep-dive-overlay" class="deep-dive-overlay" role="dialog" aria-modal="true" aria-label="وضع الغوص العميق">
+    <div class="dd-topbar">
+      <div class="dd-context-pill">
+        <span class="dd-context-dot"></span>
+        <span id="dd-context-label">مدخل فهم العصب الناظم</span>
+      </div>
+      <button id="dd-close-btn" class="dd-close-btn" type="button">
+        <span>إغلاق والعودة للفضاء العصبي</span>
+        <span>✕</span>
+      </button>
+    </div>
+
+    <div class="dd-deck-stage">
+      <!-- البطاقة الزجاجية الرئيسية المفتوحة في المركز -->
+      <article id="dd-primary-card" class="dd-primary-card">
+        <div id="dd-card-scroll" class="dd-card-scroll"></div>
+        <footer class="dd-card-footer">
+          <div id="dd-dots" class="dd-dots"></div>
+          <div class="dd-footer-btns">
+            <button id="dd-prev-btn" class="dd-nav-btn" type="button">السابق</button>
+            <button id="dd-next-btn" class="dd-nav-btn primary" type="button">البطاقة التالية ⟵</button>
+          </div>
+        </footer>
+      </article>
+
+      <!-- الرزمة الزجاجية المتراكبة أسفل البطاقة الرئيسية (تتلاشى وتتغبش مع حافة الشاشة السفلية) -->
+      <div id="dd-stacked-peek-wrap" class="dd-stacked-peek-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ٤. اللوح الزجاجي الجانبي العائم للعُقد التفصيلية (مع زر التوسيط والغوص العميق) -->
+  <aside id="node-detail-drawer" class="node-detail-drawer" aria-label="تفاصيل النقطة العصبية"></aside>
+
+  <!-- ٥. نافذة إيداع نقطة عصبية جديدة في الفضاء -->
+  <div id="new-node-modal" class="deposit-modal-backdrop">
+    <div class="deposit-modal-box">
+      <div style="font-size:15px;font-weight:700;color:var(--ink-obsidian);">إيداع نقطة عصبية جديدة في الفضاء</div>
+      <input id="nn-title-input" class="idf-input" type="text" placeholder="عنوان الوثيقة أو الجناح أو القاعدة…" />
+      <input id="nn-kind-input" class="idf-input" type="text" placeholder="التصنيف الفرعي (مثال: وثيقة تأصيل، قاعدة حاكمة، شاهد ميداني)…" />
+      <select id="nn-tier-select" class="idf-select">
+        <option value="deep-doc">عقدة وثيقة أو جناح تفصيلي غزير</option>
+        <option value="detail" selected>عقدة تفصيلية متوسطة</option>
+        <option value="axiom">عقدة قاعدة أو قرار صافٍ مفرد</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-body);cursor:pointer;">
+        <input id="nn-deepdive-check" type="checkbox" />
+        <span>فتح فوري في وضع الغوص العميق وسط الشاشة المغبشة</span>
+      </label>
+      <textarea id="nn-summary-input" class="idf-textarea" placeholder="ملخصها ومضمونها الأساسي…"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button id="nn-cancel-btn" class="btn-quiet-deposit" type="button">إلغاء</button>
+        <button id="nn-confirm-btn" class="btn-calm-enter" type="button">غرس في الشبكة</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine-3d.js"></script>
+  <script src="js/neural-canvas.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const m = params.get('mode');
+      if (m === 'network') {
+        window.__setSpineDebugTime(0, 'network', {
+          deck: params.get('deck') || 'none',
+          pathway: params.get('pathway') || null,
+          select: params.get('select') || null,
+          lens: params.get('lens') || 'all'
+        });
+      } else if (params.has('t')) {
+        window.__setSpineDebugTime(parseFloat(params.get('t')), 'intro');
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2068 @@
+/* ==========================================================================
+   العصب الناظم (نسخة ٠٣) — التصميم الخزفي التجريدي المدمج + الرزم الزجاجية المتراكبة
+   Pure Porcelain Minimalism • 3D Crystal Hubs • Electric Synaptic Heartbeat • Stacked Glass Deck
+   ========================================================================== */
+
+@font-face {
+  font-family: 'TajawalLocal';
+  src: url('../assets/fonts/Tajawal-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TajawalLocal';
+  src: url('../assets/fonts/Tajawal-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TajawalLocal';
+  src: url('../assets/fonts/Tajawal-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-pure: #ffffff;
+  --bg-porcelain: #fbfcfe;
+  --bg-edge: #f1f5f9;
+
+  --ink-obsidian: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --ink-whisper: #94a3b8;
+
+  --line-faint: rgba(15, 23, 42, 0.032);
+  --line-hair: rgba(15, 23, 42, 0.085);
+  --line-crisp: rgba(15, 23, 42, 0.16);
+
+  --electric-blue: #0284c7;
+  --electric-bright: #38bdf8;
+  --pulse-crimson: #b91c1c;
+
+  --font-main: 'Readex Pro', 'IBM Plex Sans Arabic', 'TajawalLocal', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-porcelain);
+  color: var(--ink-obsidian);
+  font-family: var(--font-main);
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   1. SERENE PORCELAIN BACKDROP (Vast Negative Space)
+   ========================================================================== */
+.studio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 50% 46%, #ffffff 0%, #f9fbfd 58%, #eef3f8 100%);
+  pointer-events: none;
+}
+
+.arch-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0 9vw;
+}
+
+.arch-col {
+  border-right: 1px solid var(--line-faint);
+  height: 100%;
+}
+.arch-col:last-child {
+  border-left: 1px solid var(--line-faint);
+}
+
+/* ==========================================================================
+   2. ULTRA-MINIMAL CORNER MARKS & UNIFIED TOP BAR
+   ========================================================================== */
+.minimal-topbar {
+  position: fixed;
+  top: 24px;
+  left: 34px;
+  right: 34px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.minimal-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  opacity: 0.86;
+}
+
+.minimal-mark-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
+}
+
+.minimal-version-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-whisper);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-hair);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.minimal-corner-action {
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+  opacity: 0.82;
+}
+
+.minimal-corner-action:hover {
+  color: var(--ink-obsidian);
+  background: rgba(15, 23, 42, 0.04);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. INTRO STAGE (Untouched Pure Aesthetic)
+   ========================================================================== */
+#intro-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1), transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#intro-stage.exiting {
+  opacity: 0;
+  transform: scale(1.045);
+  pointer-events: none;
+}
+
+#scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+}
+
+#nodes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.floating-term {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+}
+
+.term-pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 6px 10px 18px rgba(15, 23, 42, 0.09);
+  flex-shrink: 0;
+}
+
+.term-pin::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+}
+
+.term-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-obsidian);
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.98), 0 0 8px rgba(255, 255, 255, 0.95);
+}
+
+.center-wave-whisper {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.wave-index-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-whisper);
+  letter-spacing: 0.14em;
+  margin-bottom: 8px;
+}
+
+.wave-main-label {
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  letter-spacing: -0.02em;
+}
+
+.settled-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.settled-layer.visible {
+  opacity: 1;
+}
+
+.settled-header {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(720px, 88vw);
+}
+
+.settled-title {
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1.0s cubic-bezier(0.16, 1, 0.3, 1), transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.settled-layer.visible .settled-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.settled-enigmatic-sub {
+  font-size: clamp(13px, 1.2vw, 15px);
+  font-weight: 400;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.78s, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.78s;
+}
+
+.settled-layer.visible .settled-enigmatic-sub {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.settled-transition-whisper {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translate(-50%, -44%);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+  pointer-events: auto;
+  cursor: pointer;
+  border: 1px solid var(--line-hair);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 9px 22px;
+  opacity: 0;
+  transition: opacity 1.0s ease 1.5s, transform 1.0s cubic-bezier(0.16, 1, 0.3, 1) 1.5s, color 0.25s ease, border-color 0.25s ease;
+}
+
+.settled-layer.visible .settled-transition-whisper {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.settled-transition-whisper:hover {
+  color: var(--ink-obsidian);
+  border-color: var(--line-crisp);
+}
+
+/* ==========================================================================
+   4. UNIFIED NEURAL + SPATIAL GLASS WORKSPACE
+   ========================================================================== */
+#neural-workspace {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#neural-workspace.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+#neural-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  cursor: grab;
+  transition: filter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#neural-canvas.panning {
+  cursor: grabbing;
+}
+
+#neural-canvas.linking-cursor {
+  cursor: crosshair;
+}
+
+#neural-dom-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  transition: filter 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+}
+
+/* عند فتح وضع الغوص العميق تتغبش الشبكة الخلفية بنعومة زجاجية وتهدأ حركتها */
+#neural-workspace.deep-dive-open #neural-canvas,
+#neural-workspace.deep-dive-open #neural-dom-layer {
+  filter: blur(11px) saturate(0.92);
+  opacity: 0.46;
+}
+
+/* ==========================================================================
+   5. TOP WHISPER NAVIGATION BAR (المسارات الذهنية + العدسات بهدوء تام)
+   ========================================================================== */
+.top-unified-capsule {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 62;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.11), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+#neural-workspace.active .top-unified-capsule {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cap-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.cap-pill-btn:hover {
+  color: var(--ink-obsidian);
+  background: rgba(15, 23, 42, 0.045);
+}
+
+.cap-pill-btn.active {
+  background: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+.cap-pill-btn.electric-pill {
+  color: var(--ink-obsidian);
+  background: rgba(14, 165, 233, 0.085);
+}
+
+.cap-pill-btn.electric-pill:hover {
+  background: rgba(14, 165, 233, 0.15);
+}
+
+.cap-sep {
+  width: 1px;
+  height: 15px;
+  background: var(--line-hair);
+  margin: 0 2px;
+}
+
+.lens-inline-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.lens-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* قائمة المسارات الذهنية المنسدلة الزجاجية */
+.pathways-dropdown {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px) scale(0.97);
+  z-index: 66;
+  width: min(430px, 92vw);
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 26px 60px -16px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pathways-dropdown.open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.pw-drop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 10px;
+  border-bottom: 1px solid var(--line-hair);
+  margin-bottom: 10px;
+}
+
+.pw-drop-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.pw-new-btn {
+  border: 1px solid rgba(14, 165, 233, 0.30);
+  background: rgba(14, 165, 233, 0.07);
+  color: #0369a1;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pw-new-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.pw-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+
+.pw-item {
+  width: 100%;
+  text-align: right;
+  border: 1px solid var(--line-hair);
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 14px;
+  padding: 11px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.pw-item:hover {
+  background: #ffffff;
+  border-color: rgba(14, 165, 233, 0.45);
+  transform: translateX(-2px);
+}
+
+.pw-item-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  margin-bottom: 3px;
+}
+
+.pw-item-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.pw-item-count {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--electric-blue);
+  background: rgba(14, 165, 233, 0.09);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+/* شريط بناء مسار ذهني تفاعلي */
+.pathway-builder-banner {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 65;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-size: 12px;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.28);
+}
+
+.pathway-builder-banner.active {
+  display: inline-flex;
+}
+
+.pbb-input {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11.5px;
+  width: 185px;
+  outline: none;
+}
+
+.pbb-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.pbb-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pbb-btn.save {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.pbb-btn.cancel {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   6. ABSTRACT MINIMALIST NODE DIFFERENTIATION (التمايز التجريدي الأنيق للعُقد)
+   ========================================================================== */
+.neural-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease;
+}
+
+.neural-node.dimmed {
+  opacity: 0.15;
+}
+
+.neural-node.dragging {
+  cursor: grabbing;
+  z-index: 35;
+}
+
+.n-core-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- أ) العقد المركزية البلورية ثلاثية الأبعاد (تُرسم بلورتها في Canvas وتحتفظ هنا بهالة التفاعل والزر العائم) --- */
+.neural-node.tier-central-crystal .n-core {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.neural-node.tier-central-crystal .n-core-nucleus {
+  display: none;
+}
+
+.crystal-stage-code {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 2px 8px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.neural-node.tier-central-crystal.is-locked {
+  opacity: 0.56;
+}
+
+.neural-node.tier-central-crystal.is-locked:hover {
+  opacity: 0.78;
+}
+
+/* الزر الذكي العائم فوق اسم العقدة المركزية عند الضغط عليها (لا تفتح الكرت فوراً) */
+.central-enter-pill {
+  position: absolute;
+  bottom: calc(100% + 22px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.95);
+  white-space: nowrap;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--ink-obsidian);
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.18), 0 0 0 3px rgba(14, 165, 233, 0.08);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, color 0.2s ease;
+  z-index: 28;
+}
+
+.neural-node.tier-central-crystal.selected:not(.is-locked) .central-enter-pill {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.central-enter-pill:hover {
+  background: var(--ink-obsidian);
+  border-color: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+/* همس الحالة المغلقة للمراحل ٢ و ٣ و ٤ عند لمسها */
+.locked-stage-whisper {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  width: max-content;
+  max-width: 260px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.5;
+  padding: 7px 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-crisp);
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+  z-index: 28;
+}
+
+.neural-node.is-locked.locked-peek .locked-stage-whisper,
+.neural-node.is-locked:hover .locked-stage-whisper {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- ب) عُقد المسارات الموازية (Pathway Hubs) --- */
+.neural-node.tier-pathway-hub .n-core {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f0f9ff 68%, #e0f2fe 100%);
+  border: 1.2px solid rgba(2, 132, 199, 0.42);
+  box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.18), 0 0 0 5px rgba(14, 165, 233, 0.06);
+}
+
+.neural-node.tier-pathway-hub .n-core::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(2, 132, 199, 0.28);
+  pointer-events: none;
+}
+
+.neural-node.tier-pathway-hub .n-core-nucleus {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--electric-blue);
+}
+
+/* --- ج) عُقد الوثائق والأجنحة التفصيلية الغزيرة (Deep Doc Nodes) --- */
+.neural-node.tier-deep-doc .n-core {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #f5f7fa 68%, #e4eaf2 100%);
+  border: 1.2px solid rgba(15, 23, 42, 0.26);
+  box-shadow: 8px 14px 26px -4px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+/* حلقة مدارية خارجية رفيعة كالشعرة تميز العقد الغزيرة بتجريد ناعم */
+.neural-node.tier-deep-doc .n-core::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  pointer-events: none;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.neural-node.tier-deep-doc:hover .n-core::before {
+  transform: scale(1.08);
+  border-color: rgba(14, 165, 233, 0.38);
+}
+
+.neural-node.tier-deep-doc .n-core-nucleus {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+}
+
+/* --- د) عُقد التفاصيل البسيطة (Detail Nodes) --- */
+.neural-node.tier-detail .n-core {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffffff 0%, #f6f8fb 72%, #e9eef5 100%);
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  box-shadow: 6px 11px 20px -4px rgba(15, 23, 42, 0.11);
+}
+
+.neural-node.tier-detail .n-core-nucleus {
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: var(--ink-body);
+}
+
+/* --- هـ) عُقد القواعد والقرارات الصافية المفردة (Minimal Luminous Pins) --- */
+.neural-node.tier-axiom .n-core {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(185, 28, 28, 0.34);
+  box-shadow: 0 6px 14px rgba(185, 28, 28, 0.10), 0 0 0 3px rgba(185, 28, 28, 0.04);
+}
+
+.neural-node.tier-axiom .n-core-nucleus {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pulse-crimson);
+}
+
+/* التفاعلات المشتركة النقية للعقد */
+.n-core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.neural-node:not(.tier-central-crystal):hover .n-core {
+  transform: scale(1.14);
+  border-color: var(--ink-obsidian);
+}
+
+.neural-node:not(.tier-central-crystal).selected .n-core {
+  transform: scale(1.2);
+  border-color: var(--electric-blue);
+  box-shadow: 0 0 0 5px rgba(14, 165, 233, 0.13), 10px 18px 28px -6px rgba(15, 23, 42, 0.2);
+}
+
+.neural-node.link-target .n-core {
+  transform: scale(1.25);
+  border-color: var(--electric-blue);
+  box-shadow: 0 0 0 6px rgba(14, 165, 233, 0.16);
+}
+
+/* شارة رقم الترتيب عند بناء مسار جديد */
+.pathway-step-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--electric-blue);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
+  z-index: 8;
+}
+
+/* مقبض السحب للربط المباشر (+) */
+.n-port {
+  position: absolute;
+  top: -5px;
+  left: -7px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.24);
+  color: var(--ink-obsidian);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: crosshair;
+  opacity: 0;
+  transform: scale(0.82);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.10);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  z-index: 5;
+}
+
+.neural-node:not(.is-locked):hover .n-port,
+.neural-node:not(.is-locked).selected .n-port,
+#neural-workspace.link-mode .neural-node:not(.is-locked) .n-port {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.n-port:hover {
+  background: var(--electric-blue);
+  border-color: var(--electric-blue);
+  color: #ffffff;
+  transform: scale(1.16) !important;
+}
+
+/* تسمية العقدة بدون صناديق مزعجة */
+.n-caption {
+  margin-top: 9px;
+  text-align: center;
+  max-width: 205px;
+  pointer-events: none;
+}
+
+.neural-node.tier-central-crystal .n-caption {
+  margin-top: 12px;
+  max-width: 235px;
+}
+
+.n-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.98), 0 0 6px rgba(255, 255, 255, 0.96);
+}
+
+.neural-node.tier-central-crystal .n-title {
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.neural-node.tier-axiom .n-title {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.n-kind {
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-whisper);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.96);
+}
+
+/* الفروع المدارية للعقدة المختارة */
+.neural-subnode {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 18;
+  will-change: transform, opacity;
+}
+
+.neural-subnode.side-right { flex-direction: row-reverse; }
+.neural-subnode.side-left { flex-direction: row; }
+.neural-subnode.side-top { flex-direction: column-reverse; gap: 5px; }
+
+.sn-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.26);
+  box-shadow: 4px 8px 14px rgba(15, 23, 42, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.sn-pin::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink-obsidian);
+}
+
+.neural-subnode:hover .sn-pin,
+.neural-subnode.highlighted .sn-pin {
+  transform: scale(1.2);
+  border-color: var(--electric-blue);
+}
+
+.neural-subnode:hover .sn-pin::after,
+.neural-subnode.highlighted .sn-pin::after {
+  background: var(--electric-blue);
+}
+
+.sn-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-body);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* ==========================================================================
+   7. DEEP DIVE FROSTED GLASS OVERLAY + STACKED CARDS DECK (وسط الشاشة المغبشة)
+   ========================================================================== */
+.deep-dive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+  background: radial-gradient(circle at 50% 42%, rgba(248, 250, 253, 0.56) 0%, rgba(236, 242, 249, 0.78) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: clamp(54px, 7.5vh, 84px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.deep-dive-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* شريط التحكم العلوي الهادئ لوضع الغوص العميق */
+.dd-topbar {
+  width: min(760px, 92vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.dd-context-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+.dd-context-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--electric-blue);
+}
+
+.dd-close-btn {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-obsidian);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+  transition: all 0.22s ease;
+}
+
+.dd-close-btn:hover {
+  background: var(--ink-obsidian);
+  border-color: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+/* مسرح الرزمة المتراكبة (الكرت الرئيسي + الكروت المتراصة تحته والمغبشة بنهاية الشاشة) */
+.dd-deck-stage {
+  position: relative;
+  width: min(760px, 92vw);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  /* تلاشي وتغبيش انسيابي عند حافة الشاشة السفلية كما في الصور المرجعية */
+  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 82%, rgba(0,0,0,0.35) 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 0%, #000000 82%, rgba(0,0,0,0.35) 93%, transparent 100%);
+}
+
+/* البطاقة الزجاجية الرئيسية المفتوحة في الواجهة */
+.dd-primary-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-height: min(65vh, 575px);
+  border-radius: 26px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.93) 0%, rgba(250, 252, 255, 0.84) 100%);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 28px 68px -18px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  user-select: text;
+}
+
+.deep-dive-overlay.open .dd-primary-card {
+  transform: translateY(0) scale(1);
+}
+
+.dd-card-scroll {
+  padding: clamp(24px, 3.2vw, 36px) clamp(24px, 3.6vw, 40px) 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.dd-card-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.dd-card-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dd-card-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+}
+
+.dd-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--electric-blue);
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.dd-title {
+  font-size: clamp(21px, 2.3vw, 28px);
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+
+.dd-lead {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-obsidian);
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.dd-body-p {
+  font-size: 14px;
+  color: var(--ink-body);
+  line-height: 1.9;
+  margin-bottom: 12px;
+  max-width: 68ch;
+}
+
+.dd-axiom-box {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 15px;
+  background: rgba(15, 23, 42, 0.035);
+  border-right: 3px solid var(--electric-blue);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  line-height: 1.7;
+}
+
+.dd-subnodes-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.dd-sub-chip {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line-hair);
+}
+
+.dd-sub-chip-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  margin-bottom: 4px;
+}
+
+.dd-sub-chip-note {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.dd-attachments-row {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dd-att-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid var(--line-crisp);
+  color: var(--ink-obsidian);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.dd-att-pill:hover {
+  border-color: var(--electric-blue);
+  transform: translateY(-1px);
+}
+
+/* شريط التنقل أسفل البطاقة الزجاجية الرئيسية */
+.dd-card-footer {
+  padding: 13px 28px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  background: rgba(255, 255, 255, 0.58);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.dd-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dd-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.16);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.dd-dot.active {
+  width: 22px;
+  background: var(--ink-obsidian);
+}
+
+.dd-footer-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dd-nav-btn {
+  border: 1px solid var(--line-crisp);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink-obsidian);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dd-nav-btn.primary {
+  background: var(--ink-obsidian);
+  border-color: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+.dd-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* الرزمة المتراكبة أسفل البطاقة الرئيسية (يظهر الجزء العلوي من أول بطاقة تالية والرصّة تحتها ثم تتغبش) */
+.dd-stacked-peek-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.dd-peek-card {
+  width: 95%;
+  border-radius: 22px 22px 16px 16px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 14px 34px -12px rgba(15, 23, 42, 0.11), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  padding: 15px 24px 20px;
+  cursor: pointer;
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
+}
+
+.dd-peek-card.peek-1 {
+  z-index: 6;
+  width: 95.5%;
+}
+
+.dd-peek-card.peek-1:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.90);
+}
+
+.dd-peek-card.peek-2 {
+  z-index: 5;
+  width: 90.5%;
+  margin-top: -12px;
+  padding: 12px 22px;
+  opacity: 0.62;
+  filter: blur(1px);
+}
+
+.dd-peek-card.peek-3 {
+  z-index: 4;
+  width: 85%;
+  margin-top: -14px;
+  padding: 10px 20px;
+  opacity: 0.34;
+  filter: blur(2.4px);
+}
+
+.dd-peek-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dd-peek-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.dd-peek-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  margin-top: 3px;
+}
+
+.dd-peek-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--electric-blue);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   8. SIDE FROSTED GLASS DRAWER (الكرت الجانبي العائم مع زر التوسيط والغوص)
+   ========================================================================== */
+.node-detail-drawer {
+  position: fixed;
+  top: 72px;
+  bottom: 24px;
+  left: 24px;
+  width: min(400px, calc(100vw - 48px));
+  z-index: 64;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 22px;
+  box-shadow: 0 26px 60px -16px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-28px);
+  pointer-events: none;
+  transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: text;
+}
+
+.node-detail-drawer.open {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.drawer-topbar {
+  padding: 16px 20px 13px;
+  border-bottom: 1px solid var(--line-hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.drawer-kind-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--electric-blue);
+}
+
+.drawer-top-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drawer-center-expand-btn {
+  border: 1px solid rgba(14, 165, 233, 0.32);
+  background: rgba(14, 165, 233, 0.08);
+  color: var(--ink-obsidian);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.drawer-center-expand-btn:hover {
+  background: var(--ink-obsidian);
+  border-color: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+.drawer-mini-btn {
+  border: 1px solid var(--line-hair);
+  background: #ffffff;
+  color: var(--ink-body);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.drawer-mini-btn:hover {
+  border-color: var(--ink-obsidian);
+  color: var(--ink-obsidian);
+}
+
+.drawer-close-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drawer-close-btn:hover {
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--ink-obsidian);
+}
+
+.drawer-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer-node-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink-obsidian);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.drawer-summary-text {
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--ink-body);
+  white-space: pre-line;
+}
+
+.drawer-section {
+  border-top: 1px solid var(--line-hair);
+  padding-top: 15px;
+}
+
+.drawer-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.drawer-sec-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.media-stack, .subnodes-stack, .connections-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.video-card {
+  border: 1px solid var(--line-hair);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-porcelain);
+}
+
+.video-card video {
+  width: 100%;
+  max-height: 175px;
+  display: block;
+}
+
+.video-card-cap {
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.attachment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line-hair);
+  background: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  color: var(--ink-obsidian);
+  transition: border-color 0.2s ease;
+}
+
+.attachment-row:hover {
+  border-color: var(--electric-blue);
+}
+
+.att-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.att-type-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-whisper);
+}
+
+.att-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-obsidian);
+}
+
+.subnode-card, .conn-card {
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line-hair);
+  background: rgba(255, 255, 255, 0.72);
+  transition: border-color 0.2s ease;
+}
+
+.conn-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.conn-card:hover, .subnode-card:hover {
+  border-color: var(--ink-obsidian);
+  background: #ffffff;
+}
+
+.subnode-card-title, .conn-peer-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+}
+
+.subnode-card-note, .conn-note {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.conn-del-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-whisper);
+  cursor: pointer;
+  padding: 2px 5px;
+}
+.conn-del-btn:hover { color: var(--pulse-crimson); }
+
+/* ==========================================================================
+   9. QUIET BOTTOM DOCK, LINK PICKER & NEW NODE MODAL
+   ========================================================================== */
+.spatial-whisper-dock {
+  position: fixed;
+  bottom: 24px;
+  right: 32px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--line-hair);
+  box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.10);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+#neural-workspace.active:not(.deep-dive-open) .spatial-whisper-dock {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dock-action-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dock-action-btn:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: var(--ink-obsidian);
+}
+
+.dock-action-btn.active {
+  background: var(--ink-obsidian);
+  color: #ffffff;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line-hair);
+}
+
+.spatial-hint-whisper {
+  position: fixed;
+  bottom: 29px;
+  left: 34px;
+  z-index: 40;
+  font-size: 11px;
+  color: var(--ink-whisper);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#neural-workspace.active:not(.drawer-open):not(.deep-dive-open) .spatial-hint-whisper {
+  opacity: 0.85;
+}
+
+.link-picker-popover {
+  position: fixed;
+  z-index: 78;
+  width: 290px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--line-crisp);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.18);
+  opacity: 0;
+  transform: translate(-50%, -46%) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-picker-popover.open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+.lp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.lp-title { font-size: 12.5px; font-weight: 700; }
+.lp-close { border: none; background: transparent; cursor: pointer; color: var(--ink-whisper); }
+.lp-endpoints { font-size: 11px; color: var(--ink-muted); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line-hair); }
+.lp-note-input { width: 100%; border: 1px solid var(--line-hair); background: var(--bg-porcelain); border-radius: 8px; padding: 7px 10px; font-size: 11.5px; margin-bottom: 10px; outline: none; }
+.lp-cat-list { display: flex; flex-direction: column; gap: 5px; }
+.lp-cat-btn { width: 100%; text-align: right; border: 1px solid var(--line-hair); background: #ffffff; border-radius: 10px; padding: 8px 10px; cursor: pointer; display: flex; align-items: flex-start; gap: 9px; }
+.lp-cat-btn:hover { border-color: var(--electric-blue); }
+.lp-cat-swatch { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.lp-cat-name { display: block; font-size: 12px; font-weight: 700; color: var(--ink-obsidian); }
+.lp-cat-desc { display: block; font-size: 10.5px; color: var(--ink-muted); }
+
+.deposit-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(248, 250, 252, 0.76);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.deposit-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.deposit-modal-box {
+  width: min(460px, 92vw);
+  background: #ffffff;
+  border: 1px solid var(--line-crisp);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.idf-input, .idf-textarea, .idf-select {
+  width: 100%;
+  border: 1px solid var(--line-crisp);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 12px;
+  color: var(--ink-obsidian);
+  background: #ffffff;
+  outline: none;
+}
+
+.idf-textarea {
+  min-height: 74px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.inline-drawer-form {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid var(--line-hair);
+}
+
+.inline-drawer-form.open {
+  display: flex;
+}
+
+.idf-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.drawer-inline-edit-btn {
+  margin-top: 10px;
+  border: 1px dashed rgba(15, 23, 42, 0.18);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.drawer-inline-edit-btn:hover {
+  border-color: var(--ink-obsidian);
+  color: var(--ink-obsidian);
+  background: rgba(15, 23, 42, 0.03);
+}
+
+.drawer-axiom-callout {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(14, 165, 233, 0.055);
+  border-right: 2.5px solid var(--electric-blue);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-obsidian);
+  line-height: 1.65;
+}
+
+.subnode-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.subnode-card-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-whisper);
+}
+
+.subnode-card.highlighted {
+  border-color: var(--electric-blue);
+  background: #ffffff;
+}
+
+.conn-cat-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.drawer-sec-count {
+  font-size: 10.5px;
+  color: var(--ink-whisper);
+}
+
+.image-card {
+  border: 1px solid var(--line-hair);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-porcelain);
+}
+
+.image-card img {
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.n-media-spark {
+  position: absolute;
+  bottom: -2px;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--electric-blue);
+  box-shadow: 0 0 0 2.5px #ffffff;
+  pointer-events: none;
+}
+
+.sn-port {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  color: var(--ink-obsidian);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: crosshair;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.neural-subnode:hover .sn-port,
+#neural-workspace.link-mode .neural-subnode .sn-port {
+  opacity: 1;
+}
+
+.sn-port:hover {
+  background: var(--electric-blue);
+  border-color: var(--electric-blue);
+  color: #ffffff;
+}
+
+.dd-primary-card.card-stepping {
+  animation: ddCardStepIn 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ddCardStepIn {
+  0% {
+    opacity: 0.55;
+    transform: translateY(22px) scale(0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dd-video-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.btn-calm-enter {
+  border: 1px solid var(--ink-obsidian);
+  background: var(--ink-obsidian);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-quiet-deposit {
+  border: 1px solid var(--line-crisp);
+  background: transparent;
+  color: var(--ink-obsidian);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+body.no-transitions *,
+body.no-transitions *::before,
+body.no-transitions *::after {
+  transition: none !important;
+}
+
+@media (max-width: 960px) {
+  .lens-inline-group {
+    display: none;
+  }
+  .node-detail-drawer {
+    top: auto;
+    height: 60vh;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    bottom: 14px;
+  }
+}

@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العصب الناظم للحراك المصري — الواجهة الزجاجية والشبكة العصبية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/futuristic-white.css" />
+</head>
+<body>
+
+  <!-- الخلفية الخزفية البيضاء الهادئة -->
+  <div class="studio-backdrop"></div>
+  <div class="arch-grid" aria-hidden="true">
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+    <div class="arch-col"></div>
+  </div>
+
+  <!-- علامة ركنية بالغة البساطة والهدوء -->
+  <header class="minimal-topbar">
+    <div class="minimal-mark">
+      <span class="minimal-mark-dot"></span>
+      <span>العصب الناظم</span>
+    </div>
+    <button id="minimal-corner-action" class="minimal-corner-action" type="button">تخطي ⟵</button>
+  </header>
+
+  <!-- مبدّل الواجهتين الزجاجي العائم أعلى المنتصف -->
+  <nav id="space-mode-switcher" class="space-mode-switcher" aria-label="تبديل واجهة العرض">
+    <button class="space-mode-btn active" data-switch-space="conviction" type="button">
+      <span class="space-mode-dot"></span>
+      <span>الواجهة الزجاجية</span>
+    </button>
+    <button class="space-mode-btn" data-switch-space="network" type="button">
+      <span class="space-mode-dot"></span>
+      <span>فضاء العُقد العصبية</span>
+    </button>
+  </nav>
+
+  <!-- ١. مسرح شاشة المدخل (عناصر متدرجة القراءة + استقرار شاشة العصب الناظم ٦ ثوانٍ قبل الاتساع) -->
+  <main id="intro-stage">
+    <canvas id="scene-canvas"></canvas>
+    <div id="nodes-layer"></div>
+
+    <!-- عنوان الموجة الهادئ في المركز -->
+    <div id="center-wave-whisper" class="center-wave-whisper">
+      <div id="wave-index-num" class="wave-index-num">٠١ — ٠٦</div>
+      <h1 id="wave-main-label" class="wave-main-label">مراجع عسكرية وحركية</h1>
+    </div>
+
+    <!-- المشهد المستقر فوق الخيط الناظم الصامت (دون أي مراحل مكتوبة فوق الخيط) -->
+    <section id="settled-layer" class="settled-layer">
+      <div class="settled-header">
+        <h1 class="settled-title">العصب الناظم للحراك المصري</h1>
+        <p class="settled-enigmatic-sub">مِن شتاتِ المَصادرِ والوقائع… إلى انتظامِ الرؤية</p>
+      </div>
+
+      <button id="settled-enter-whisper" class="settled-transition-whisper" type="button">
+        يتسع المشهد الآن نحو الواجهة الزجاجية للعصب ⟵
+      </button>
+    </section>
+  </main>
+
+  <!-- ٢. الواجهة الزجاجية المتناسقة — نوافذ شفافة وأرقام متحركة ومجسمات ضوئية -->
+  <section id="conviction-workspace" aria-label="الواجهة الزجاجية المتناسقة">
+    <!-- خلفية الاستوديو الضوئية البانورما والهالة اللونية الهادئة -->
+    <div class="glass-cyclorama-bg">
+      <div id="glass-ambient-glow" class="glass-ambient-glow"></div>
+    </div>
+
+    <!-- مسرح المجسم ثلاثي الأبعاد والقرص الشعاعي الدقيق في قلب المشهد -->
+    <div id="glass-art-stage" class="glass-art-stage">
+      <div class="glass-art-imgs-wrap">
+        <img id="glass-art-img-a" class="glass-art-img active" alt="مجسم استراتيجي ثلاثي الأبعاد" />
+        <img id="glass-art-img-b" class="glass-art-img" alt="" />
+      </div>
+
+      <!-- القرص الشعاعي المدرج (٧٢ علامة قياس) وخطوط الإشارة البصرية الرفيعة -->
+      <svg id="glass-radial-svg" class="glass-radial-svg" viewBox="0 0 620 620" aria-hidden="true">
+        <defs>
+          <linearGradient id="glassHairlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(15,23,42,0.03)" />
+            <stop offset="50%" stop-color="rgba(15,23,42,0.28)" />
+            <stop offset="100%" stop-color="rgba(15,23,42,0.03)" />
+          </linearGradient>
+        </defs>
+        <circle cx="310" cy="310" r="254" fill="none" stroke="rgba(15,23,42,0.06)" stroke-width="1" stroke-dasharray="3 5" />
+        <circle cx="310" cy="310" r="218" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="1.2" />
+        <g id="glass-dial-ticks"></g>
+
+        <!-- خطا إشارة بصريان رفيعان يربطان قلب المجسم باللوحين الزجاجيين -->
+        <line x1="94" y1="244" x2="12" y2="210" stroke="url(#glassHairlineGrad)" stroke-width="1" />
+        <circle cx="94" cy="244" r="4.5" fill="rgba(255,255,255,0.9)" stroke="rgba(15,23,42,0.32)" stroke-width="1.1" />
+        <circle id="glass-pin-left" cx="94" cy="244" r="2" fill="#d93829" />
+
+        <line x1="526" y1="266" x2="608" y2="234" stroke="url(#glassHairlineGrad)" stroke-width="1" />
+        <circle cx="526" cy="266" r="4.5" fill="rgba(255,255,255,0.9)" stroke="rgba(15,23,42,0.32)" stroke-width="1.1" />
+        <circle id="glass-pin-right" cx="526" cy="266" r="2" fill="#0f172a" />
+      </svg>
+
+      <!-- كبسولة زجاجية عائمة أسفل القرص الشعاعي تعرض نسبة المؤشر الحي -->
+      <div id="glass-dial-floating-badge" class="glass-dial-floating-badge">
+        <span id="glass-dial-dot" class="glass-dial-dot"></span>
+        <span id="glass-dial-pct-txt" class="glass-dial-pct-txt">٩٦٪</span>
+        <span class="glass-dial-caption">قراءة القرص الشعاعي</span>
+      </div>
+    </div>
+
+    <!-- الشريط العلوي للنوافذ الأربع وزر التدفق الذكي -->
+    <div class="glass-top-subbar">
+      <div id="glass-scenes-strip" class="glass-scenes-strip" role="tablist" aria-label="النوافذ الاستراتيجية"></div>
+    </div>
+
+    <button id="glass-autoflow-btn" class="glass-autoflow-btn active" type="button" title="تبديل التدفق الذكي التلقائي">
+      <svg class="autoflow-ring-svg" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="1.8" />
+        <circle id="autoflow-ring-prog" cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="59.7" stroke-dashoffset="59.7" transform="rotate(-90 12 12)" />
+      </svg>
+      <span id="glass-autoflow-label">تدفق ذكي</span>
+    </button>
+
+    <!-- اللوح الزجاجي المصنفر الأيمن: السرد الاستراتيجي، المعاينة الدائرية، والوثائق -->
+    <aside id="glass-narrative-slab" class="glass-narrative-slab">
+      <div class="glass-shimmer-sweep" aria-hidden="true"></div>
+
+      <div class="gs-slab-top">
+        <div id="gs-tags-wrap" class="gs-tags-wrap"></div>
+        <div class="gs-orb-preview" aria-hidden="true">
+          <img id="gs-orb-img" alt="" />
+          <span class="gs-orb-ring"></span>
+        </div>
+      </div>
+
+      <div class="gs-kicker-row">
+        <span id="gs-window-code" class="gs-window-code">٠١ / ٠٤</span>
+        <span class="gs-kicker-sep">•</span>
+        <span id="gs-window-navtitle" class="gs-window-navtitle">مشرط المسارات المنفردة</span>
+      </div>
+
+      <h2 id="gs-headline" class="gs-headline"></h2>
+      <p id="gs-narrative" class="gs-narrative"></p>
+
+      <div id="gs-verdict-card" class="gs-verdict-card">
+        <span class="gs-verdict-pin"></span>
+        <p id="gs-verdict-text" class="gs-verdict-text"></p>
+      </div>
+
+      <div class="gs-evidence-block">
+        <div class="gs-ev-label">الوثائق والعروض المرتبطة (اضغط للمعاينة المنزلقة)</div>
+        <div id="gs-ev-chips" class="gs-ev-chips"></div>
+      </div>
+
+      <div class="gs-slab-footer">
+        <div id="gs-step-dots" class="gs-step-dots"></div>
+        <div class="gs-nav-btns">
+          <button id="gs-prev-btn" class="gs-nav-btn ghost" type="button">السابق</button>
+          <button id="gs-next-btn" class="gs-nav-btn primary" type="button">النافذة التالية ⟵</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- المكدس الزجاجي الأيسر متعدد الأعماق: زجاج مصنفر فاتح + زجاج مدخّن بموجة حية + كبسولة ثلجية -->
+    <div id="glass-telemetry-stack" class="glass-telemetry-stack">
+      <!-- بطاقة ١: زجاج مصنفر فاتح وأعمدة نبض متحركة -->
+      <div class="glass-metric-card light-frost">
+        <div class="gmc-head">
+          <span class="gmc-tag">مؤشر الارتكاز الأول</span>
+          <span id="gmc-tone-pill-1" class="gmc-live-pill">رصد خلل منفرد</span>
+        </div>
+        <div class="gmc-number-row">
+          <span id="gmc-val-1" class="gmc-giant-num">٩٦</span>
+          <span id="gmc-suf-1" class="gmc-num-suffix">٪</span>
+        </div>
+        <div id="gmc-bars-1" class="gmc-pulse-bars" aria-hidden="true"></div>
+        <p id="gmc-lbl-1" class="gmc-desc"></p>
+      </div>
+
+      <!-- بطاقة ٢: زجاج مدخّن داكن مع موجة ترددية حية -->
+      <div class="glass-metric-card smoked-frost">
+        <div class="gmc-head">
+          <span class="gmc-tag">النبض الميداني والانتشار</span>
+          <span class="gmc-live-dot-wrap"><span class="gmc-live-dot"></span><span>حي</span></span>
+        </div>
+        <div class="gmc-number-row">
+          <span id="gmc-val-2" class="gmc-giant-num">٤</span>
+          <span id="gmc-suf-2" class="gmc-num-suffix">٪</span>
+        </div>
+        <div class="gmc-wave-wrap">
+          <canvas id="glass-wave-canvas"></canvas>
+        </div>
+        <p id="gmc-lbl-2" class="gmc-desc"></p>
+      </div>
+
+      <!-- بطاقة ٣: كبسولة زجاجية ثلجية مع قوس قياس دائري -->
+      <div class="glass-metric-card ice-frost">
+        <div class="gmc-ice-grid">
+          <div class="gmc-ice-main">
+            <span class="gmc-tag">معامل الضبط المعماري</span>
+            <div class="gmc-number-row compact">
+              <span id="gmc-val-3" class="gmc-giant-num">١</span>
+              <span id="gmc-suf-3" class="gmc-num-suffix"> بؤرة</span>
+            </div>
+          </div>
+          <svg class="gmc-mini-ring" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="21" fill="none" stroke="rgba(15,23,42,0.09)" stroke-width="2.6" />
+            <circle id="gmc-mini-arc" cx="26" cy="26" r="21" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="40" transform="rotate(-90 26 26)" />
+          </svg>
+        </div>
+        <p id="gmc-lbl-3" class="gmc-desc"></p>
+      </div>
+    </div>
+
+    <!-- بطاقات العدسات الزجاجية المتداخلة أسفل المجسم (تغير الأرقام والمؤشرات لحظياً) -->
+    <div id="glass-lenses-dock" class="glass-lenses-dock" role="region" aria-label="عدسات التفكيك والمقارنة"></div>
+  </section>
+
+  <!-- ٣. فضاء الشبكة العصبية الحية والربط المباشر بين النقاط -->
+  <section id="neural-workspace" aria-label="فضاء الشبكة العصبية الحية">
+    <!-- عدسات القراءة والوضوح -->
+    <nav id="lens-whisper-bar" class="lens-whisper-bar" aria-label="عدسات القراءة"></nav>
+
+    <!-- لوحة الرسم المكانية للروابط المنحنية والنبضات والخيط الكامن -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- طبقة العُقد العضوية والنقاط المندرجة المتفرعة -->
+    <div id="neural-dom-layer"></div>
+
+    <!-- إرشاد هادئ في أسفل اليسار -->
+    <div id="spatial-hint-whisper" class="spatial-hint-whisper"></div>
+
+    <!-- شريط تحكم ركني هادئ وغير مزدحم -->
+    <div class="spatial-whisper-dock">
+      <button id="dock-btn-add-node" class="dock-action-btn" type="button">+ نقطة عصبية</button>
+      <span class="dock-sep"></span>
+      <button id="dock-btn-link-mode" class="dock-action-btn" type="button">سحب للربط ☍</button>
+      <span class="dock-sep"></span>
+      <button id="dock-btn-center" class="dock-action-btn" type="button">توسيط المشهد</button>
+    </div>
+
+    <!-- نافذة اختيار تصنيف الرابطة عند السحب المباشر بين نقطتين -->
+    <div id="link-picker-popover" class="link-picker-popover">
+      <div id="lp-header" class="lp-header">
+        <span class="lp-title">تصنيف الرابطة العصبية</span>
+        <button id="lp-close-btn" class="lp-close" type="button">✕</button>
+      </div>
+      <div id="lp-endpoints-txt" class="lp-endpoints"></div>
+      <input id="lp-note-input" class="lp-note-input" type="text" placeholder="وجه الارتباط باختصار (اختياري)…" />
+      <div id="lp-cat-list" class="lp-cat-list"></div>
+    </div>
+  </section>
+
+  <!-- النافذة الجانبية المنزلقة لتفاصيل النقطة العصبية -->
+  <aside id="node-detail-drawer" class="node-detail-drawer" aria-label="تفاصيل النقطة العصبية"></aside>
+
+  <!-- نافذة هادئة لإضافة نقطة عصبية جديدة في الفضاء -->
+  <div id="new-node-modal" class="deposit-modal-backdrop">
+    <div class="deposit-modal-box">
+      <div style="font-size:15px;font-weight:700;color:var(--ink-obsidian);">إيداع نقطة عصبية جديدة في الفضاء</div>
+      <input id="nn-title-input" class="idf-input" type="text" placeholder="عنوان الوثيقة أو الفكرة أو المعضلة…" />
+      <input id="nn-kind-input" class="idf-input" type="text" placeholder="نوع النقطة (مثال: مذكرة تأصيل، أداة ميدانية، مخاطرة)…" />
+      <textarea id="nn-summary-input" class="idf-textarea" placeholder="ملخصها ومضمونها الأساسي…"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button id="nn-cancel-btn" class="btn-quiet-deposit" type="button">إلغاء</button>
+        <button id="nn-confirm-btn" class="btn-calm-enter" type="button">غرس في الشبكة</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine-3d.js"></script>
+  <script src="js/neural-canvas.js"></script>
+  <script src="js/conviction-journey.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const m = params.get('mode');
+      if (m === 'network') {
+        window.__setSpineDebugTime(0, 'network', {
+          select: params.get('select') || null,
+          lens: params.get('lens') || 'all'
+        });
+      } else if (m === 'glass' || m === 'conviction' || m === 'conviction-preview') {
+        window.__setSpineDebugTime(0, 'conviction', {
+          stage: params.has('scene') ? parseInt(params.get('scene'), 10) : 0,
+          lens: params.has('lens') ? parseInt(params.get('lens'), 10) : 0
+        });
+      } else if (params.has('t')) {
+        window.__setSpineDebugTime(parseFloat(params.get('t')), 'intro');
+      }
+    })();
+  </script>
+</body>
+</html>

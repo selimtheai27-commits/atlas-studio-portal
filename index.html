@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <style id="auth-hide">body{visibility:hidden}</style>
+  <script>
+    (function () {
+      var APP_VER = '20261127h';
+      try {
+        var tok = localStorage.getItem('atlas_portal_token') || '';
+        var p = tok.split('.')[0];
+        if (!p) throw 0;
+        var s = p.replace(/-/g, '+').replace(/_/g, '/');
+        while (s.length % 4) s += '=';
+        var bytes = Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); });
+        var d = JSON.parse(new TextDecoder().decode(bytes));
+        if (!d || typeof d.exp !== 'number' || d.exp <= Math.floor(Date.now() / 1000)) throw 0;
+        var st = document.getElementById('auth-hide');
+        if (st) st.parentNode.removeChild(st);
+      } catch (_) {
+        window.location.replace('./login/');
+        return;
+      }
+      try {
+        var u = new URL(window.location.href);
+        if (u.searchParams.has('_v')) {
+          u.searchParams.delete('_v');
+          window.history.replaceState({}, '', u.toString());
+        }
+      } catch (_) {}
+      function checkVer() {
+        fetch('./version.json?_t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !d.version || d.version === APP_VER) return;
+            try {
+              if (sessionStorage.getItem('portal_ver_reload') === d.version) return;
+              sessionStorage.setItem('portal_ver_reload', d.version);
+            } catch (_) {}
+            var nu = new URL(window.location.href);
+            nu.searchParams.set('_v', d.version);
+            window.location.replace(nu.toString());
+          }).catch(function () {});
+      }
+      checkVer();
+      window.addEventListener('pageshow', function (ev) { if (ev.persisted) checkVer(); });
+    })();
+  </script>
+  <title>البوابة القيادية الموحدة — مركز المنصات والإصدارات</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./portal.css?v=20261127h" />
+</head>
+<body>
+
+  <!-- الشريط العلوي الثابت -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <div class="brand-emblem" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-titles">
+          <h1>البوابة القيادية الموحدة</h1>
+          <p>نقطة الوصول المركزية المؤمّنة لكافة المنصات والمواقع وسجل الإصدارات</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="user-display" class="user-pill">متصل بأمان</span>
+        <button type="button" id="open-pass-modal" class="btn-ghost">تغيير كلمة المرور</button>
+        <button type="button" id="logout-btn" class="btn-ghost btn-logout">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="portal-main">
+
+    <!-- لوحة الترحيب والبحث والإحصاءات -->
+    <section class="hero-panel">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">غرفة الوصول الموحدة لكافة المسارات</div>
+        <h2>جميع مواقعك ومنصاتك وإصداراتها المتعاقبة في مكان واحد</h2>
+        <p>
+          اضغط على أي فئة لاستعراض سجل النسخ السابقة والحالية بالكامل والمقارنة بينها فورياً داخل عارض البوابة المدمج، أو افتح أحدث نسخة معتمدة بضغطة واحدة.
+        </p>
+      </div>
+
+      <div class="hero-controls">
+        <div class="search-box">
+          <input id="portal-search" type="search" placeholder="ابحث عن موقع أو نسخة أو إصدار سابق..." autocomplete="off" />
+          <button type="button" id="search-clear" class="search-clear">مسح</button>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-chip">
+            <strong id="stat-categories">٤</strong>
+            <span>منظومات رئيسية</span>
+          </div>
+          <div class="metric-chip">
+            <strong id="stat-versions">٢٢</strong>
+            <span>موقعاً وإصداراً</span>
+          </div>
+          <div class="metric-chip">
+            <strong>مشفرة</strong>
+            <span>حماية عند الحافة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط التحكم بالفئات -->
+    <div class="section-bar">
+      <div>
+        <h3>فئات المنصات وسجل الإصدارات</h3>
+        <p class="section-bar-hint">انقر على بطاقة أي منظومة لإظهار أو إخفاء جميع النسخ السابقة المرتبطة بها</p>
+      </div>
+      <div class="section-bar-btns">
+        <button type="button" id="expand-all-btn" class="btn-ghost">فتح كل الفئات</button>
+        <button type="button" id="collapse-all-btn" class="btn-ghost">طي كل الفئات</button>
+      </div>
+    </div>
+
+    <!-- حاوية الفئات -->
+    <section id="categories-mount" class="categories-stack"></section>
+
+    <div id="empty-search" class="empty-search">
+      لا توجد منصات أو إصدارات مطابقة لعبارة البحث الحالية.
+    </div>
+
+  </main>
+
+  <!-- العارض المدمج الكامل مع مبدّل النسخ الفوري -->
+  <section id="viewer-overlay" class="viewer-overlay" aria-hidden="true">
+    <div class="viewer-bar">
+      <div class="viewer-bar-right">
+        <button type="button" id="viewer-back-btn" class="btn-viewer-back">العودة للبوابة الموحدة</button>
+        <span id="viewer-title" class="viewer-current-title"></span>
+      </div>
+      <div class="viewer-bar-left">
+        <select id="viewer-switcher" class="viewer-switcher" aria-label="التبديل السريع بين نسخ هذه الفئة"></select>
+        <a id="viewer-ext-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-viewer-ext">فتح في تبويب مستقل ↗</a>
+      </div>
+    </div>
+    <iframe id="viewer-frame" class="viewer-frame" src="about:blank" title="عارض المنصة"></iframe>
+  </section>
+
+  <!-- نافذة تغيير كلمة المرور -->
+  <div id="pass-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <h4>تحديث كلمة مرور البوابة</h4>
+      <p>يتم تشفير كلمة المرور الجديدة وحفظها مباشرة في قاعدة البيانات السحابية المؤمّنة.</p>
+
+      <div id="pass-modal-msg" class="modal-msg"></div>
+
+      <form id="pass-form">
+        <div class="modal-field">
+          <label for="current-pass">كلمة المرور الحالية</label>
+          <input id="current-pass" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="modal-field">
+          <label for="new-pass">كلمة المرور الجديدة (ثمانية أحرف على الأقل)</label>
+          <input id="new-pass" type="password" autocomplete="new-password" required />
+        </div>
+        <div class="modal-field">
+          <label for="confirm-pass">تأكيد كلمة المرور الجديدة</label>
+          <input id="confirm-pass" type="password" autocomplete="new-password" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="close-pass-modal" class="btn-ghost">إلغاء</button>
+          <button type="submit" id="save-pass-btn" class="btn-primary-launch">حفظ كلمة المرور</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./portal.js?v=20261127h"></script>
+</body>
+</html>

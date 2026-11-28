@@ -1,0 +1,1350 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script>(function(){try{var t=localStorage.getItem("atlas_portal_token")||"";var p=t.split(".")[0];if(!p)throw 0;var s=p.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bytes=Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});var d=JSON.parse(new TextDecoder().decode(bytes));if(!d||typeof d.exp!=="number"||d.exp<=Math.floor(Date.now()/1000))throw 0;}catch(_){window.location.replace("/atlas-studio-portal/login/?next="+encodeURIComponent(window.location.pathname+window.location.search));}})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وثيقة العصب الناظم — الإطار الاستراتيجي الحاكم لمنظومات الحراك والتغيير | ميدان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'TajawalLocal';
+      src: url('assets/fonts/Tajawal-Medium.ttf') format('truetype');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'TajawalLocal';
+      src: url('assets/fonts/Tajawal-Bold.ttf') format('truetype');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'TajawalLocal';
+      src: url('assets/fonts/Tajawal-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+    }
+
+    :root {
+      --maydan-red: #b8292f;
+      --maydan-red-soft: #fdf2f2;
+      --maydan-red-line: #eec4c6;
+      --maydan-green: #143628;
+      --maydan-green-mid: #1d4b38;
+      --maydan-green-soft: #eef5f1;
+      --maydan-green-line: #bfd6c9;
+      --maydan-gold: #d9822b;
+      --maydan-gold-soft: #fdf6ec;
+      --maydan-gold-line: #ebd0ab;
+      --ink-primary: #14181f;
+      --ink-body: #232a35;
+      --ink-secondary: #4a5565;
+      --ink-muted: #727d8f;
+      --surface-subtle: #f7f8fa;
+      --rule: #e3e7ef;
+      --rule-strong: #cbd2df;
+      --white: #ffffff;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      background: #e9ecf2;
+      color: var(--ink-primary);
+      font-family: 'IBM Plex Sans Arabic', 'TajawalLocal', sans-serif;
+      direction: rtl;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media screen {
+      body {
+        padding: 20px 0 40px;
+      }
+      .page {
+        margin: 0 auto 22px;
+        box-shadow: 0 16px 42px rgba(20, 24, 31, 0.12);
+      }
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        background: var(--white);
+        padding: 0;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 12mm 14.5mm 10mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      page-break-after: always;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* الشريط العلوي الرسمي لهوية ميدان */
+    .brand-ribbon {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3.2mm;
+      display: flex;
+    }
+    .brand-ribbon-red { width: 58%; background: var(--maydan-red); }
+    .brand-ribbon-green { width: 28%; background: var(--maydan-green); }
+    .brand-ribbon-gold { width: 14%; background: var(--maydan-gold); }
+
+    /* ==================== صفحة الغلاف ==================== */
+    .cover-page {
+      padding: 14mm 16mm 12mm;
+      background:
+        radial-gradient(circle at 12% 88%, rgba(184, 41, 47, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(217, 130, 43, 0.05) 0%, transparent 40%),
+        linear-gradient(to left, rgba(20, 54, 40, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 54, 40, 0.025) 1px, transparent 1px),
+        var(--white);
+      background-size: 100% 100%, 100% 100%, 18mm 18mm, 18mm 18mm;
+    }
+
+    .cover-side-spine {
+      position: absolute;
+      top: 3.2mm;
+      bottom: 0;
+      right: 0;
+      width: 3.2mm;
+      background: linear-gradient(180deg, var(--maydan-red) 0%, var(--maydan-green) 62%, var(--maydan-gold) 100%);
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 5mm;
+      border-bottom: 1.5px solid var(--rule-strong);
+    }
+
+    .cover-org-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cover-org-kicker {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 9pt;
+      font-weight: 800;
+      color: var(--maydan-red);
+      letter-spacing: 0.1px;
+    }
+
+    .cover-org-sub {
+      font-size: 8.8pt;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .cover-logo {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .cover-hero-box {
+      background: linear-gradient(140deg, #102b20 0%, #163b2c 68%, #1d4836 100%);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 11mm 11mm 10.5mm;
+      position: relative;
+      border-right: 5.5px solid var(--maydan-gold);
+      box-shadow: 0 14px 32px rgba(20, 54, 40, 0.16);
+      overflow: hidden;
+    }
+
+    .cover-hero-box::before {
+      content: '';
+      position: absolute;
+      left: -25mm;
+      top: -25mm;
+      width: 90mm;
+      height: 90mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 130, 43, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: rgba(217, 130, 43, 0.18);
+      border: 1px solid rgba(217, 130, 43, 0.55);
+      color: #fbd39b;
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.6pt;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 99px;
+      margin-bottom: 5mm;
+    }
+
+    .cover-main-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 27pt;
+      font-weight: 900;
+      line-height: 1.22;
+      color: var(--white);
+      margin-bottom: 2.5mm;
+    }
+
+    .cover-sub-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      line-height: 1.42;
+      color: #f3c27e;
+      margin-bottom: 5mm;
+    }
+
+    .cover-lead {
+      font-size: 10pt;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 4.5mm;
+      text-align: justify;
+    }
+
+    .cover-index-wrap {
+      background: var(--white);
+      border: 1px solid var(--rule-strong);
+      border-radius: 9px;
+      padding: 5.5mm 6.5mm;
+    }
+
+    .cover-index-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3.8mm;
+      padding-bottom: 2.5mm;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cover-index-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .cover-index-note {
+      font-size: 8.2pt;
+      font-weight: 600;
+      color: var(--maydan-red);
+      background: var(--maydan-red-soft);
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 1px solid var(--maydan-red-line);
+    }
+
+    .cover-axis-list {
+      display: grid;
+      gap: 2.6mm;
+    }
+
+    .cover-axis-item {
+      display: grid;
+      grid-template-columns: 22mm 1fr 18mm;
+      align-items: center;
+      gap: 3.5mm;
+      padding: 2.4mm 3.2mm;
+      background: var(--surface-subtle);
+      border-radius: 6px;
+      border-right: 3px solid var(--maydan-green);
+    }
+
+    .cover-axis-item.red-bar { border-right-color: var(--maydan-red); }
+    .cover-axis-item.gold-bar { border-right-color: var(--maydan-gold); }
+
+    .cover-axis-num {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.4pt;
+      font-weight: 800;
+      color: var(--maydan-green);
+    }
+    .cover-axis-item.red-bar .cover-axis-num { color: var(--maydan-red); }
+    .cover-axis-item.gold-bar .cover-axis-num { color: #9a5815; }
+
+    .cover-axis-name {
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: var(--ink-body);
+      line-height: 1.42;
+    }
+
+    .cover-axis-page {
+      text-align: left;
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3mm;
+      padding-top: 4mm;
+      border-top: 1.5px solid var(--ink-primary);
+    }
+
+    .cover-meta-cell {
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 2.5mm 3.2mm;
+    }
+
+    .cover-meta-label {
+      font-size: 7.4pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    .cover-meta-val {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    /* ==================== الصفحات الداخلية (١ إلى ٥) ==================== */
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3.1mm;
+    }
+
+    .running-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2.3mm;
+      border-bottom: 1.3px solid var(--ink-primary);
+      margin-bottom: 0.8mm;
+      position: relative;
+    }
+
+    .running-header::after {
+      content: '';
+      position: absolute;
+      bottom: -1.3px;
+      right: 0;
+      width: 30%;
+      height: 2.2px;
+      background: var(--maydan-red);
+    }
+
+    .rh-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rh-doc {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .rh-sub {
+      font-size: 7.8pt;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .rh-logo {
+      height: 31px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ترويسات المحاور الرئيسية */
+    .axis-banner {
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule-strong);
+      border-right: 4.5px solid var(--maydan-red);
+      border-radius: 6px;
+      padding: 2.4mm 3.8mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .axis-banner.green { border-right-color: var(--maydan-green); background: var(--maydan-green-soft); border-color: var(--maydan-green-line); }
+    .axis-banner.gold { border-right-color: var(--maydan-gold); background: var(--maydan-gold-soft); border-color: var(--maydan-gold-line); }
+
+    .axis-kicker {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 7.7pt;
+      font-weight: 800;
+      color: var(--maydan-red);
+    }
+    .axis-banner.green .axis-kicker { color: var(--maydan-green); }
+    .axis-banner.gold .axis-kicker { color: #9a5815; }
+
+    .axis-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 11.4pt;
+      font-weight: 900;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .axis-num-pill {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8pt;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--white);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* العناوين الفرعية والفقرات */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.6mm;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: var(--ink-primary);
+      color: var(--white);
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 7.8pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .sec-badge.red { background: var(--maydan-red); }
+    .sec-badge.green { background: var(--maydan-green); }
+    .sec-badge.gold { background: var(--maydan-gold); }
+
+    .sec-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 9.8pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .prose {
+      font-size: 8.85pt;
+      line-height: 1.62;
+      color: var(--ink-body);
+      text-align: justify;
+    }
+
+    .prose strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* الصناديق المرجعية والبطاقات والجداول */
+    .rule-box {
+      background: var(--maydan-red-soft);
+      border: 1px solid var(--maydan-red-line);
+      border-right: 3.8px solid var(--maydan-red);
+      border-radius: 6px;
+      padding: 2.5mm 3.5mm;
+    }
+
+    .rule-box.green {
+      background: var(--maydan-green-soft);
+      border-color: var(--maydan-green-line);
+      border-right-color: var(--maydan-green);
+    }
+
+    .rule-box.gold {
+      background: var(--maydan-gold-soft);
+      border-color: var(--maydan-gold-line);
+      border-right-color: var(--maydan-gold);
+    }
+
+    .rule-box-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.6pt;
+      font-weight: 800;
+      color: var(--maydan-red);
+      margin-bottom: 1mm;
+    }
+    .rule-box.green .rule-box-title { color: var(--maydan-green); }
+    .rule-box.gold .rule-box-title { color: #965310; }
+
+    .rule-box p {
+      font-size: 8.55pt;
+      line-height: 1.56;
+      color: var(--ink-body);
+      text-align: justify;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.8mm;
+    }
+
+    .info-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-top: 2.5px solid var(--ink-primary);
+      border-radius: 6px;
+      padding: 2.5mm 3.2mm;
+    }
+
+    .info-card.red-top { border-top-color: var(--maydan-red); background: var(--maydan-red-soft); border-color: var(--maydan-red-line); }
+    .info-card.green-top { border-top-color: var(--maydan-green); background: var(--maydan-green-soft); border-color: var(--maydan-green-line); }
+    .info-card.gold-top { border-top-color: var(--maydan-gold); background: var(--maydan-gold-soft); border-color: var(--maydan-gold-line); }
+
+    .info-card h4 {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.7pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 1mm;
+    }
+
+    .info-card p {
+      font-size: 8.3pt;
+      line-height: 1.54;
+      color: var(--ink-body);
+      text-align: justify;
+    }
+
+    /* شريط المراحل الأربع */
+    .steps-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.2mm;
+    }
+
+    .step-cell {
+      background: var(--white);
+      border: 1px solid var(--rule-strong);
+      border-radius: 6px;
+      padding: 2.2mm 2.6mm;
+      position: relative;
+    }
+
+    .step-cell-num {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 7.4pt;
+      font-weight: 800;
+      color: var(--maydan-red);
+      margin-bottom: 0.6mm;
+    }
+
+    .step-cell-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.3pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 0.8mm;
+      line-height: 1.3;
+    }
+
+    .step-cell-desc {
+      font-size: 7.75pt;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    /* الجداول المرجعية */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      border: 1px solid var(--rule-strong);
+    }
+
+    .comp-table th {
+      background: var(--maydan-green);
+      color: var(--white);
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.2pt;
+      font-weight: 800;
+      text-align: right;
+      padding: 2mm 2.8mm;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .comp-table td {
+      padding: 1.95mm 2.8mm;
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      color: var(--ink-body);
+      line-height: 1.48;
+      vertical-align: top;
+    }
+
+    .comp-table tr:nth-child(even) td {
+      background: var(--surface-subtle);
+    }
+
+    /* شبكة الفجوات الست */
+    .gaps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.2mm;
+    }
+
+    .gap-item {
+      background: var(--surface-subtle);
+      border: 1px solid var(--rule);
+      border-right: 3px solid var(--maydan-gold);
+      border-radius: 5px;
+      padding: 2mm 2.8mm;
+    }
+
+    .gap-item strong {
+      display: block;
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.35pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+      margin-bottom: 0.4mm;
+    }
+
+    .gap-item span {
+      font-size: 7.95pt;
+      line-height: 1.46;
+      color: var(--ink-body);
+      display: block;
+    }
+
+    /* خريطة المراحل الـ ١٢ */
+    .twelve-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.2mm;
+    }
+
+    .twelve-col {
+      border: 1px solid var(--rule-strong);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .twelve-col-head {
+      background: var(--maydan-green);
+      color: var(--white);
+      padding: 2.2mm 3.2mm;
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.6pt;
+      font-weight: 800;
+    }
+
+    .twelve-col.phase-two .twelve-col-head {
+      background: var(--maydan-red);
+    }
+
+    .stage-row {
+      display: grid;
+      grid-template-columns: 6.5mm 1fr;
+      gap: 2mm;
+      padding: 1.85mm 2.8mm;
+      border-top: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .stage-row.highlight-gold {
+      background: var(--maydan-gold-soft);
+    }
+
+    .st-idx {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 8.1pt;
+      font-weight: 900;
+      color: var(--maydan-green);
+      padding-top: 0.3mm;
+    }
+
+    .twelve-col.phase-two .st-idx { color: var(--maydan-red); }
+    .stage-row.highlight-gold .st-idx { color: #9a5815; }
+
+    .st-text {
+      font-size: 8pt;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+
+    .st-text strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    /* صندوق الميثاق الختامي */
+    .charter-box {
+      background: var(--maydan-green);
+      color: var(--white);
+      border-radius: 7px;
+      padding: 3.2mm 4.2mm;
+      border-right: 4.5px solid var(--maydan-gold);
+    }
+
+    .charter-title {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: #fbd39b;
+      margin-bottom: 1.2mm;
+    }
+
+    .charter-text {
+      font-size: 8.45pt;
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.93);
+      text-align: justify;
+    }
+
+    /* التذييل الموحد */
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2.2mm;
+      border-top: 1px solid var(--rule-strong);
+      font-size: 7.7pt;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .page-num {
+      font-family: 'Cairo', 'TajawalLocal', sans-serif;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== صفحة الغلاف المستقلة بهوية ميدان ==================== -->
+  <section class="page cover-page">
+    <div class="brand-ribbon">
+      <div class="brand-ribbon-red"></div>
+      <div class="brand-ribbon-green"></div>
+      <div class="brand-ribbon-gold"></div>
+    </div>
+    <div class="cover-side-spine"></div>
+
+    <header class="cover-top">
+      <div class="cover-org-block">
+        <div class="cover-org-kicker">حركة ميدان — القسم الاستراتيجي</div>
+        <div class="cover-org-sub">سلسلة وثائق الحوكمة والتأصيل الاستراتيجي للمنظومات الميدانية</div>
+      </div>
+      <img class="cover-logo" src="assets/maydan_logo.png" alt="شعار حركة ميدان" />
+    </header>
+
+    <div class="cover-hero-box">
+      <div class="cover-badge">وثيقة تأسيسية مرجعية • إطار الانطلاق المحصّن</div>
+      <h1 class="cover-main-title">وثيقة «العصب الناظم»</h1>
+      <div class="cover-sub-title">الإطار الاستراتيجي الحاكم لمنظومات الحراك والتغيير</div>
+      <p class="cover-lead">
+        تأطير المرجعية الهندسية الموحدة التي تضبط بناء الأدوات والمشاريع الميدانية لمرة واحدة محكمة، وتفكك السقف البنيوي للمسارات المنفردة، وتؤصّل «المزيج المرحلي الهجين» وخارطة المراحل الاثنتي عشرة في تقاطعها مع مسارات التشغيل والإعلام والخطاب السياسي، بما يحقق التوازي الآمن بين سرعة الحركة التنفيذية وصلابة التخطيط الاستراتيجي.
+      </p>
+    </div>
+
+    <div class="cover-index-wrap">
+      <div class="cover-index-head">
+        <div class="cover-index-title">البنية المحورية للوثيقة وخريطة التدرج البرهاني</div>
+        <div class="cover-index-note">٥ محاور متسلسلة • ٥ صفحات متن</div>
+      </div>
+      <div class="cover-axis-list">
+        <div class="cover-axis-item red-bar">
+          <div class="cover-axis-num">المحور الأول</div>
+          <div class="cover-axis-name">ماهية «العصب الناظم» وضرورته العملية + المنهجية الرباعية وأنبوب الاستيعاب</div>
+          <div class="cover-axis-page">ص ١ – ٢</div>
+        </div>
+        <div class="cover-axis-item">
+          <div class="cover-axis-num">المحور الثاني</div>
+          <div class="cover-axis-name">برهان عجز المسارات المنفردة ومعضلة اختلال الترتيب الزمني</div>
+          <div class="cover-axis-page">ص ٢ – ٣</div>
+        </div>
+        <div class="cover-axis-item gold-bar">
+          <div class="cover-axis-num">المحور الثالث</div>
+          <div class="cover-axis-name">تصور استراتيجي لاحتياجات المرحلة وحتمية «التزمين» والمزيج الهجين</div>
+          <div class="cover-axis-page">ص ٣ – ٤</div>
+        </div>
+        <div class="cover-axis-item red-bar">
+          <div class="cover-axis-num">المحور الرابع</div>
+          <div class="cover-axis-name">الفرضية المرجعية الأولية ذات الاثنتي عشرة مرحلة والمسارات الموازية والتحصين</div>
+          <div class="cover-axis-page">ص ٤ – ٥</div>
+        </div>
+        <div class="cover-axis-item">
+          <div class="cover-axis-num">المحور الخامس</div>
+          <div class="cover-axis-name">تصور الخطط التنفيذية المتوازية وميثاق «إطار الانطلاق المحصّن»</div>
+          <div class="cover-axis-page">ص ٥</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="cover-meta-grid">
+      <div class="cover-meta-cell">
+        <div class="cover-meta-label">الجهة المُصدِرة</div>
+        <div class="cover-meta-val">القسم الاستراتيجي — ميدان</div>
+      </div>
+      <div class="cover-meta-cell">
+        <div class="cover-meta-label">طبيعة الوثيقة</div>
+        <div class="cover-meta-val">مرجعية حاكمة للقرار والتنفيذ</div>
+      </div>
+      <div class="cover-meta-cell">
+        <div class="cover-meta-label">نطاق التغطية</div>
+        <div class="cover-meta-val">التأصيل المنهجي والمراحل الـ ١٢</div>
+      </div>
+      <div class="cover-meta-cell">
+        <div class="cover-meta-label">تاريخ الإصدار</div>
+        <div class="cover-meta-val">نوفمبر ٢٠٢٦</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== الصفحة ١ من ٥ ==================== -->
+  <section class="page">
+    <div class="brand-ribbon">
+      <div class="brand-ribbon-red"></div>
+      <div class="brand-ribbon-green"></div>
+      <div class="brand-ribbon-gold"></div>
+    </div>
+
+    <div class="page-body">
+      <header class="running-header">
+        <div class="rh-right">
+          <div class="rh-doc">وثيقة «العصب الناظم» — الإطار الاستراتيجي الحاكم لمنظومات الحراك والتغيير</div>
+          <div class="rh-sub">المحور الأول: ماهية العصب الناظم، جدواه العملياتية، ومعادلة الإنجاز المركّز</div>
+        </div>
+        <img class="rh-logo" src="assets/maydan_logo.png" alt="ميدان" />
+      </header>
+
+      <div class="axis-banner">
+        <div>
+          <div class="axis-kicker">المحور الأول</div>
+          <div class="axis-title">ماهية «العصب الناظم» وضرورته قبل الأدوات + المنهجية الرباعية وضوابط التقطير والحصانة</div>
+        </div>
+        <div class="axis-num-pill">٠١ / التأسيس والمنهجية</div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge red">١</span>
+        <h3 class="sec-title">ماهية «العصب الناظم»: الفارق بين المرجعية الحاكمة والمشاريع المتفرقة</h3>
+      </div>
+      <p class="prose">
+        يمثل <strong>«العصب الناظم»</strong> البنية المرجعية والهندسية الواحدة التي تضبط إيقاع التخطيط والتحرك الميداني من الغاية الكلية حتى المهمة الجزئية. وينطلق هذا التأسيس من حقيقة ميدانية وتقنية قاطعة: في سياق التدافع مع الأنظمة القمعية الباطشة، <strong>لا توجد أداة تواصل أو مبادرة محايدة</strong>؛ فكل منصة رقمية أو حملة ميدانية تحمل في تصميمها عقيدة حركة ضمنية، وتفرض على المشاركين فيها نمط سلوك ومستوى مخاطرة محددين سواء قصد مصمموها ذلك أم غفلوا عنه.
+      </p>
+      <p class="prose">
+        إن إطلاق مشاريع متفرقة بمعزل عن مرجعية جامعة يعني أن تبدأ كل مبادرة من الصفر، وتخاطب الجمهور بمنطق منقطع عما سبقها وعما يليها، فتتحول المشاريع إلى غايات في ذاتها تتنازع طاقة الفريق وتشتت وعي الشارع. أما بناء «العصب الناظم» فيرسخ قاعدة <strong>«التأسيس لمرة واحدة»</strong> عبر الفصل الصارم بين <strong>الأصل الاستراتيجي الثابت</strong> الذي يحسم قوانين الحركة والأمان والفرز، وبين <strong>الأدوات والمشاريع التابعة</strong> التي تُفصَّل لاحقاً على مقاسه كحلقات متتابعة تبني حالة زخم تراكمي دون إعادة الجدل التأسيسي عند كل خطوة.
+      </p>
+
+      <div class="sec-head">
+        <span class="sec-badge red">٢</span>
+        <h3 class="sec-title">الجدوى العملية المباشرة: لماذا يُعد هذا البناء صمام أمان تشغيلياً لا تنظيراً معطِّلاً؟</h3>
+      </div>
+      <p class="prose">
+        الإصرار على حسم الإطار الحاكم قبل التوسع في بناء الأدوات ليس ترفاً فكرياً ولا إبطاءً لعجلة العمل، بل هو معالجة استباقية لأخطر آفة تضرب العمل التنفيذي وهي <strong>«التفويض الإجباري القاصر»</strong>؛ إذ إن إغفال الأسئلة الاستراتيجية والأمنية الكبرى بدعوى الاستعجال لا يلغي هذه الأسئلة من أرض الواقع، بل ينقل عبء الفصل فيها قسراً إلى المبرمج أو المنفذ الميداني ليحسمها بافتراضات صماء، أو يؤجل انفجارها إلى لحظة الصدام مع الأمن. وهنا تبرز التفرقة الهندسية الفاصلة بين نوعين من التعديلات أثناء العمل:
+      </p>
+
+      <div class="two-col">
+        <div class="info-card green-top">
+          <h4>أ. التعديلات التشغيلية (منخفضة الكلفة)</h4>
+          <p>تغييرات مرنة في الواجهات أو صياغة الرسائل أو جدولة النشر؛ يمكن إجراؤها وتصويبها في أي وقت أثناء التشغيل دون مساس بسلامة المنظومة أو إرباك مسارها.</p>
+        </div>
+        <div class="info-card red-top">
+          <h4>ب. التغييرات في عقيدة الأداة (كلفة الهدم الكامل)</h4>
+          <p>اكتشاف خلل في وظيفة الأداة أو بنيتها الأمنية بعد إطلاقها يستحيل ترقيعه تشغيلياً؛ لأن بنية «حشد عام مفتوح» تختلف جذرياً عن بنية «فرز ومهمات»، مما يفرض هدم المشروع من الصفر وحرق ثقة الجمهور.</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge green">٣</span>
+        <h3 class="sec-title">معادلة الكفاءة المركزة: كيف تنجز وحدة رشيقة في أسابيع ما تعثرت فيه كيانات كبرى لسنوات؟</h3>
+      </div>
+      <p class="prose">
+        يثور تساؤل مشروع: كيف لوحدة تخطيط صغيرة وبإمكانات محدودة أن تبني في أسابيع قليلة إطاراً استراتيجياً متماسكاً عجزت عن إخراجه أحزاب وهياكل عريضة طوال سنوات؟ والجواب لا يكمن في ادعاء تفوق فردي، بل في <strong>تغيير آلية الإنتاج المعرفي ذاتها</strong> عبر ثلاث مزايا حاسمة افتقدتها الهياكل التقليدية:
+      </p>
+
+      <div class="three-col">
+        <div class="info-card">
+          <h4>١. التحرر من الشلل الحزبي</h4>
+          <p>الكيانات الضخمة لم تعجز لنقص العقول، بل لأن الترهل البيروقراطي وحسابات الفصائل حوّلا التخطيط إلى بيانات ترضية عامة خالية من أي قرار هندسي حاسم.</p>
+        </div>
+        <div class="info-card gold-top">
+          <h4>٢. المحاكاة البحثية المُطعّمة</h4>
+          <p>دمج أمهات العقائد العسكرية وتجارب الثورات وأدوات التحليل المتقدمة مع التوجيهات القيادية الكلية المجردة ضمن عزل معرفي تام يختصر شهور الاستقصاء التقليدي.</p>
+        </div>
+        <div class="info-card">
+          <h4>٣. الاقتصار على ما يغيّر البناء</h4>
+          <p>نحن لا نؤلف دراسات تاريخية مطولة، بل نستنطق التجارب في نقاط محددة تتحول مباشرةً إلى شروط أمان ومعايير تصميم قابلة للتشغيل بأقل الموارد.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>حركة ميدان — القسم الاستراتيجي • وثيقة الإطار الاستراتيجي للعصب الناظم</span>
+      <span class="page-num">صفحة ١ من ٥</span>
+    </footer>
+  </section>
+
+  <!-- ==================== الصفحة ٢ من ٥ ==================== -->
+  <section class="page">
+    <div class="brand-ribbon">
+      <div class="brand-ribbon-red"></div>
+      <div class="brand-ribbon-green"></div>
+      <div class="brand-ribbon-gold"></div>
+    </div>
+
+    <div class="page-body">
+      <header class="running-header">
+        <div class="rh-right">
+          <div class="rh-doc">وثيقة «العصب الناظم» — الإطار الاستراتيجي الحاكم لمنظومات الحراك والتغيير</div>
+          <div class="rh-sub">تتمة المحور الأول (المنهجية وأنبوب الاستيعاب) + المحور الثاني (برهان عجز المسارات المنفردة)</div>
+        </div>
+        <img class="rh-logo" src="assets/maydan_logo.png" alt="ميدان" />
+      </header>
+
+      <div class="sec-head">
+        <span class="sec-badge green">٤</span>
+        <h3 class="sec-title">المنهجية الرباعية لبناء العصب وضوابط «التقطير الفوري» المانعة لاستنزاف الوقت</h3>
+      </div>
+      <p class="prose">
+        يسير بناء العصب الناظم عبر أربع محطات متسلسلة تمنع القفز إلى تفصيل المشاريع قبل استيعاب القوانين الحاكمة وحقائق الأرض، مع إخضاع العمل داخلها لثلاثة ضوابط صارمة تقطع الطريق على الاستغراق النظري المفتوح:
+      </p>
+
+      <div class="steps-strip">
+        <div class="step-cell">
+          <div class="step-cell-num">المحطة الأولى</div>
+          <div class="step-cell-title">تأصيل السنن والقواعد</div>
+          <div class="step-cell-desc">استقراء سنن التدافع الشرعية وميزان المآلات مع خلاصة العقائد العسكرية والتجارب المقارنة.</div>
+        </div>
+        <div class="step-cell">
+          <div class="step-cell-num">المحطة الثانية</div>
+          <div class="step-cell-title">تشريح الواقع والقوى</div>
+          <div class="step-cell-desc">فحص قدرات الخصم وثغراته وتضارب أجهزته مقابل شرائح المجتمع ومعوقات حركته الفعلية.</div>
+        </div>
+        <div class="step-cell">
+          <div class="step-cell-num">المحطة الثالثة</div>
+          <div class="step-cell-title">هندسة المسارات</div>
+          <div class="step-cell-desc">تركيب المزيج المرحلي وضبط استجابات الميدان عبر مصفوفة المتغيرات الحاكمة لا السرد المفتوح.</div>
+        </div>
+        <div class="step-cell">
+          <div class="step-cell-num">المحطة الرابعة</div>
+          <div class="step-cell-title">التجسيد والتجربة</div>
+          <div class="step-cell-desc">تحويل المحددات إلى مشاريع ومهام محمية، وفحصها بتجربة محدودة جافة قبل أي تعميم.</div>
+        </div>
+      </div>
+
+      <div class="rule-box green">
+        <div class="rule-box-title">الضوابط الحاكمة لمنع حرق الوقت والجهد أثناء البناء والتشغيل</div>
+        <p>
+          <strong>١. فلتر التقطير الفوري:</strong> لا تُعتمد أي فكرة أو قراءة إلا إذا أثمرت قاعدة تغيّر التصميم الميداني فعلياً وتصمد أمام الضربة الأمنية المضادة. &nbsp;|&nbsp;
+          <strong>٢. حظر المتابعة البشرية الفردية (واحد لواحد):</strong> الاستغناء التام عن شبكات التواصل الشخصي المرهقة والمكشوفة أمنياً لصالح مسارات توجيه وفرز مؤتمتة قابلة للتوسع. &nbsp;|&nbsp;
+          <strong>٣. العقيدة السلوكية قبل الأداة والتجربة الجافة قبل الإطلاق:</strong> ترسيخ مبادئ التصرف الذاتي الآمن لدى الفرد عند انقطاع الاتصال، واختبار كل آلية على عينة مصغرة آمنة لكشف الأعطال قبل فتحها للعامة.
+        </p>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge gold">٥</span>
+        <h3 class="sec-title">فلسفة «أنبوب الاستيعاب المتصل»: حفظ الزخم وتوظيف كل شريحة على قدر سعتها</h3>
+      </div>
+      <p class="prose">
+        يرتكز العصب الناظم في تعامله مع الجمهور على هندسة <strong>«أنبوب استيعاب متصل»</strong> يحكم رحلة المواطن من لحظة تفاعله الأولى حتى أقصى مراتب العطاء الميداني، ويحقق قاعدتين جوهريتين في آنٍ واحد: <strong>الأولى منع التسرب</strong>؛ باشتراط أن تكون كل حلقة تالية مبنيةً وجاهزةً لاستلام المتفاعل قبل نشر الحلقة التي تسبقها، فلا يدخل المواطن بوابة الحشد ليجد نفسه في غرفة انتظار صامتة تبرد فيها جذوته خلال أيام. <strong>والثانية استثمار كل الداخلين بلا إهدار</strong>؛ فالأنبوب لا يشترط وصول الجميع إلى مخرجه الأخير، بل يضع لكل محطة وظيفة استراتيجية منتجة تناسب طاقة أصحابها: فمن يتوقف عند عتبة التسجيل الرقمي يخدم <em>«كسر وهم العزلة وصناعة الثقل البصري»</em>، ومن يواظب على المهمات الآمنة يبني <em>«الرصد التشاركي واللياقة التنظيمية»</em>، ومن يبلغ نهاية الأنبوب يشكّل <em>«الطليعة الميدانية الموثقة»</em> — فلا يُحمَّل الجمهور العام ما لا يطيق ولا يضيع أثر أحد.
+      </p>
+
+      <div class="axis-banner" style="margin-top:1mm;">
+        <div>
+          <div class="axis-kicker">المحور الثاني</div>
+          <div class="axis-title">برهان عجز المسارات المنفردة ومعضلة اختلال الترتيب الزمني</div>
+        </div>
+        <div class="axis-num-pill">٠٢ / الميزان المقارن</div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge red">١</span>
+        <h3 class="sec-title">السقف البنيوي للمسارات الأربعة المطروحة عند الاعتماد على أيٍّ منها منفرداً</h3>
+      </div>
+      <p class="prose">
+        تُظهر القراءة الموضوعية لتجارب العقد الأخير في مصر أن كافة المسارات المتداولة في الساحة تحمل عناصر قوة حقيقية، غير أن الرهان على أي مسار منها <strong>بمفرده</strong> يصطدم بسقف هندسي وأمني حتمي يمنعه من إحداث التغيير الجذري وحده:
+      </p>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:23%;">المسار المنفرد</th>
+            <th style="width:34%;">مكمن القوة الجزئية فيه</th>
+            <th style="width:43%;">السقف البنيوي والأمني الذي يوقفه إذا سار وحده</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>١. التعبئة والشحن الإعلامي</strong></td>
+            <td>يرفع الوعي بالمظالم ويكشف فشل المؤسسات ويراكم السخط العام.</td>
+            <td>يظل حبيس الشاشات بلا أداة حركة، ويتحول مع طول الأمد إلى «تنفيس شعوري بديل» يفرّغ الغضب رقمياً دون أثر ميداني.</td>
+          </tr>
+          <tr>
+            <td><strong>٢. النداء العام المركزي المعلن</strong></td>
+            <td>بساطة الحشد حول موعد وميدان رمزي معروف للجميع.</td>
+            <td>يمنح الخصم المتفوق تسليحياً أثمن ميزتين مسبقاً (الزمان والمكان)، فيحوّل الميادين والمحاور إلى كمائن إغلاق واعتقال استباقي.</td>
+          </tr>
+          <tr>
+            <td><strong>٣. التنظيم البشري المباشر</strong></td>
+            <td>عمق الالتزام والتربية الفردية داخل الخلايا الضيقة.</td>
+            <td>عجز كمي حاد عن استيعاب مئات الآلاف، وهشاشة أمنية بالغة أمام الرصد الشبكي الحديث حيث يكشف خرق حلقة واحدة سلسلة متصلة.</td>
+          </tr>
+          <tr>
+            <td><strong>٤. الفعل الثوري الملهم وحده</strong></td>
+            <td>صدمة نفسية عالية تكسر هيبة السلطة وتوقظ الأمل الكامن.</td>
+            <td>تتبدد طاقته الجماهيرية سريعاً إذا سقط فوق شارع مفكك يفتقر إلى «بنية التلقف المسبقة» التي تحوّل الإعجاب إلى التحاق منظم.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="page-footer">
+      <span>حركة ميدان — القسم الاستراتيجي • وثيقة الإطار الاستراتيجي للعصب الناظم</span>
+      <span class="page-num">صفحة ٢ من ٥</span>
+    </footer>
+  </section>
+
+  <!-- ==================== الصفحة ٣ من ٥ ==================== -->
+  <section class="page">
+    <div class="brand-ribbon">
+      <div class="brand-ribbon-red"></div>
+      <div class="brand-ribbon-green"></div>
+      <div class="brand-ribbon-gold"></div>
+    </div>
+
+    <div class="page-body">
+      <header class="running-header">
+        <div class="rh-right">
+          <div class="rh-doc">وثيقة «العصب الناظم» — الإطار الاستراتيجي الحاكم لمنظومات الحراك والتغيير</div>
+          <div class="rh-sub">خاتمة المحور الثاني + المحور الثالث (احتياجات المرحلة وحتمية التزمين والمزيج الهجين)</div>
+        </div>
+        <img class="rh-logo" src="assets/maydan_logo.png" alt="ميدان" />
+      </header>
+
+      <div class="sec-head">
+        <span class="sec-badge red">٢</span>
+        <h3 class="sec-title">معضلة اختلال الترتيب الزمني: لماذا تحترق أقوى الأوراق حين تسبق تهيئة أرضيتها؟</h3>
+      </div>
+      <p class="prose">
+        لا يتوقف فشل المسار المنفرد على نقص أدواته فحسب، بل يظهر بأشد صوره وضوحاً حين تُقدَّم خطوة صحيحة في <strong>ترتيب زمني معكوس</strong>. ويقدم المشهد المعاصر لحدث «طوفان الأقصى» أوضح برهان استراتيجي على هذه القاعدة؛ فلم يشهد الجيل الحالي فعلاً أشد إلهاماً ولا أعمق كسراً لهيبة الخصم ولا أوسع استثارةً لمشاعر الملايين في مصر والمنطقة منه، ومع ذلك لم تتحول تلك الذروة القصوى من الإلهام والغليان الشعبي تلقائياً إلى حراك ميداني منظم وممتد. لم يكن القصور في قوة الشرارة ذاتها، وإنما في غياب الأوعية الممهَّدة على الأرض التي تلتقط الفرد الغاضب وتمنحه خطوةً أولى آمنة وموصولة بغيره قبل أن تبرد الصدمة وتستحيل إلى شعور مضاعف بالعجز.
+      </p>
+
+      <div class="rule-box">
+        <div class="rule-box-title">الخلاصة البرهانية المحايدة (تجاوز وهم الأداة السحرية الواحدة دون سجال جانبي)</div>
+        <p>
+          لسنا في مقام تخطئة أنصار أي مسار أو الانتقاص من ضرورته، بل أمام حقيقة هندسية محايدة: الحالة المصرية المركبة يستحيل فتحها بـ«حل سحري منفرد»؛ فما يعجز عنه الإعلام يسده المسار التدرجي الآمن، وما يفتقده التدرج الهادئ من زخم وصدمة يصنعه الفعل الملهم حين يأتي في توقيته، ولا مخرج جذرياً إلا بتركيب هذه العناصر في سبيكة متعاقبة يمهّد كل طور فيها للذي يليه.
+        </p>
+      </div>
+
+      <div class="axis-banner gold" style="margin-top:0.8mm;">
+        <div>
+          <div class="axis-kicker">المحور الثالث</div>
+          <div class="axis-title">تصور استراتيجي لاحتياجات المرحلة وحتمية «التزمين» والمزيج الهجين</div>
+        </div>
+        <div class="axis-num-pill">٠٣ / الفجوات والتزمين</div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge gold">١</span>
+        <h3 class="sec-title">تشريح الفجوات الست الفعلية التي تحكم سلوك الشارع المصري والجيل الشاب اليوم</h3>
+      </div>
+      <p class="prose">
+        لفهم احتياجات المرحلة الراهنة بدقة بعيداً عن التمنيات، يتعين تشخيص الحواجز الستة الحقيقية التي تفصل بين «السخط الكامن الواسع» وبين «الفعل الميداني المؤثر»، وهي الفجوات التي يتعين على منظومتنا ردمها هندسياً بالتدريج:
+      </p>
+
+      <div class="gaps-grid">
+        <div class="gap-item">
+          <strong>١. الفجوة الذهنية (العجز المتعلم وانفصال المشاهد)</strong>
+          <span>تراكم القمع رسّخ شعوراً بعدم الجدوى يجعل الفرد يصفق للأحداث الكبرى من مقعد المتفرج العاجز دون شعور بالأهلية الشخصية للتأثير.</span>
+        </div>
+        <div class="gap-item">
+          <strong>٢. الفجوة المخيالية (غياب صورة الخطوة الأولى والغد)</strong>
+          <span>العقل البشري يشلّه المجهول الهلامي؛ وما لم يرَ المواطن خطوة أولى ملموسة ومأمونة تتصل بخطوات تالية واضحة، فسيؤثر البقاء في مكانه.</span>
+        </div>
+        <div class="gap-item">
+          <strong>٣. الفجوة التدريبية السلوكية (ضمور عضلة الفعل الجمعي)</strong>
+          <span>عقد كامل من الانقطاع ودخول جيل شاب لم يمارس العمل الجماعي المنظم يجعل القفز المفاجئ من السكون الصفري إلى المواجهة الكبرى مستحيلاً بلا تدرج.</span>
+        </div>
+        <div class="gap-item">
+          <strong>٤. فجوة وهم العزلة (غياب الإحساس بجزء من كل)</strong>
+          <span>ينجح النظام حين يقنع كل ساخط أنه وحيد في محيطه؛ فيخشى الفرد المبادرة المنفردة ما لم يرَ مرآةً بصرية صادقة تثبت له حجم الكتلة المستعدة في منطقته.</span>
+        </div>
+        <div class="gap-item">
+          <strong>٥. الفجوة التجهيزية والرصدية (انعدام بنية التلقف الآمنة)</strong>
+          <span>غياب قنوات التوجيه المعزولة الهوية وخرائط تقدير الموقف قبل لحظة الاستنفار الأمني يجعل توجيه الناس أثناء الأزمة متعذراً وعالي الكلفة.</span>
+        </div>
+        <div class="gap-item">
+          <strong>٦. غياب الوعاء الاستراتيجي الناظم (تبخر الشحنات)</strong>
+          <span>أي موجة غضب أو حدث ملهم له عمر زمني قصير؛ وبغير وعاء ناظم يحوّل الشحنة فوراً إلى مهام والتزامات تراكمية، تتبخر الطاقة وتورث إحباطاً أعمق.</span>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge green">٢</span>
+        <h3 class="sec-title">قوام «المزيج الهجين» وحتمية التزمين الصحيح للفعل الملهم ومؤشرات العبور</h3>
+      </div>
+      <p class="prose">
+        تفرض هذه الفجوات الست الانتقال الحتمي إلى عقيدة <strong>«المزيج الاستراتيجي الهجين والمرتب مرحلياً»</strong>؛ بحيث يبدأ العمل ببناء الكثافة البصرية لكسر العزلة، متبوعاً فوراً بمهام مصغرة آمنة تعيد بناء عضلة الالتزام وتفرز الجادين، ثم الرصد التشاركي وتأهيل الطليعة، وهنا تحديداً — <strong>في قلب مرحلة التحول لا في نقطة الصفر الباردة</strong> — يأتي التزمين الصحيح لـ<strong>«الفعل الثوري الملهم»</strong> ليصادف آلافاً مؤهلة ومئات آلاف موصولة بقنوات توجيه جاهزة فتحصد الشرارة ثمرتها الكاملة. ويُضبط الإيقاع بين التقدم والتمهل عبر <strong>مؤشرات جاهزية موضوعية</strong> بدلاً من التواريخ الجامدة: ثبات معدل العودة الدورية للمتفاعلين، ونمو الكتلة المفروزة بإنجاز المهمات الفعلية لا بمجرد النقرات العاطفية، واكتمال جاهزية كل وعاء لاحق أمنياً وتشغيلياً قبل فتح ما يسبقه.
+      </p>
+    </div>
+
+    <footer class="page-footer">
+      <span>حركة ميدان — القسم الاستراتيجي • وثيقة الإطار الاستراتيجي للعصب الناظم</span>
+      <span class="page-num">صفحة ٣ من ٥</span>
+    </footer>
+  </section>
+
+  <!-- ==================== الصفحة ٤ من ٥ ==================== -->
+  <section class="page">
+    <div class="brand-ribbon">
+      <div class="brand-ribbon-red"></div>
+      <div class="brand-ribbon-green"></div>
+      <div class="brand-ribbon-gold"></div>
+    </div>
+
+    <div class="page-body">
+      <header class="running-header">
+        <div class="rh-right">
+          <div class="rh-doc">وثيقة «العصب الناظم» — الإطار الاستراتيجي الحاكم لمنظومات الحراك والتغيير</div>
+          <div class="rh-sub">المحور الرابع: الفرضية المرجعية الأولية للحراك ذات الاثنتي عشرة مرحلة</div>
+        </div>
+        <img class="rh-logo" src="assets/maydan_logo.png" alt="ميدان" />
+      </header>
+
+      <div class="axis-banner">
+        <div>
+          <div class="axis-kicker">المحور الرابع</div>
+          <div class="axis-title">الفرضية المرجعية الأولية للحراك ذات الاثنتي عشرة مرحلة والمسارات الموازية</div>
+        </div>
+        <div class="axis-num-pill">٠٤ / خارطة المراحل</div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge green">١</span>
+        <h3 class="sec-title">المنطق العام الحاكم للتدرج الاثنا عشري: الفصل الصارم بين «طور البناء» و«طور الحسم»</h3>
+      </div>
+      <p class="prose">
+        تُجسّد الفرضية المرجعية الأولية ترجمةً عملية للمزيج الهجين عبر <strong>اثنتي عشرة محطة متتالية</strong> لحركة الشارع على الأرض، تحكمها قاعدة ذهبية صارمة: <strong>عدم خلط مرحلة «تكوين القوة وفرزها تحت الرادار» بمرحلة «كشف القوة والاشتباك الواسع»</strong>. ولذلك تعمل المحطات الست الأولى بأدنى كلفة أمنية لبناء الكتلة وفرز الطليعة وتكوين البصيرة الميدانية، بينما تستثمر المحطات الست التالية هذا الرصيد دفعةً واحدة عند لحظة التحول لكسر هيبة السيطرة ومنع التجمع الساكن المستباح، مع إرجاء المعالجات التقنية والأمنية التفصيلية للمحطات المتقدمة لتُنضج تباعاً مع تقدم العمل ومعطيات الواقع دون إثقال هذا الإطار التأسيسي بها الآن.
+      </p>
+
+      <div class="sec-head">
+        <span class="sec-badge red">٢</span>
+        <h3 class="sec-title">المعالم التعريفية الموجزة للمراحل الاثنتي عشرة على الأرض</h3>
+      </div>
+
+      <div class="twelve-wrap">
+        <div class="twelve-col">
+          <div class="twelve-col-head">الشطر الأول: ما قبل ساعة الصفر (البناء، التدرج، الرصد، والفرز)</div>
+          <div class="stage-row">
+            <div class="st-idx">٠١</div>
+            <div class="st-text"><strong>حشد شعبي ثوري بصري:</strong> تحويل السخط المعزول إلى ثقل جغرافي مرئي يكسر وهم الوحدة ويبني عقد الاستعداد الضمني في المحافظات.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">٠٢</div>
+            <div class="st-text"><strong>مهمات مصغرة آمنة بمتابعة مباشرة:</strong> استلام المتفاعل فور حشده في تكليفات صفرية المخاطرة تكسر الرهبة الأولى وتدشن ارتباطاً ذكياً متواصلاً.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">٠٣</div>
+            <div class="st-text"><strong>رفع مستوى المهمات وتحديد الفاعلين:</strong> تدرج عبر نظام مستويات تصاعدي يلائم الجيل الشاب ويفرز العناصر الجادة بالأفعال والالتزام لا بالأقوال.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">٠٤</div>
+            <div class="st-text"><strong>جمع البيانات لرصد المخاطر والردع:</strong> بناء بصيرة جغرافية وميدانية تشاركية آمنة ترصد الكمائن والثغرات وتغذي بنك ردع التهديدات.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">٠٥</div>
+            <div class="st-text"><strong>أفعال ذات رمزية ثورية خاطفة:</strong> اختبارات ميدانية موضعية محسوبة تقيس سرعة استجابة الأمن وتبث إشارة حياة ملموسة في الأرض.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">٠٦</div>
+            <div class="st-text"><strong>تسليم التطبيق الميداني لآلاف الموثقين جزئياً:</strong> إيداع أداة التوجيه الميداني في يد الطليعة المجربة التي اجتازت المستويات قبل فتحها للعامة.</div>
+          </div>
+        </div>
+
+        <div class="twelve-col phase-two">
+          <div class="twelve-col-head">الشطر الثاني: ساعة الصفر وما بعدها (كسر الهيبة، التزمين، وحرب المهمات)</div>
+          <div class="stage-row">
+            <div class="st-idx">٠٧</div>
+            <div class="st-text"><strong>توجيه أفعال متزامنة لكسر هيبة الدولة:</strong> تحريك مئات النقاط المرصودة سلفاً في توقيت متوازٍ يصيب قدرة الأجهزة الأمنية على التركيز بالشلل.</div>
+          </div>
+          <div class="stage-row highlight-gold">
+            <div class="st-idx">٠٨</div>
+            <div class="st-text"><strong>عمل فعل ثوري ضخم يلفت انتباه الجميع:</strong> منارة الإشعال الكبرى في توقيتها الصحيح فوق حاضنة التلقف الجاهزة لإدخال الكتلة الواسعة للمشهد.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">٠٩</div>
+            <div class="st-text"><strong>رسائل سياسية مباشرة للثورة:</strong> اقتران الصدمة الميدانية ببوصلة سياسية حاسمة تحسم الاتجاه وتطمئن الكتلة الرمادية المترددة.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">١٠</div>
+            <div class="st-text"><strong>إطلاق القائمة السوداء لقوات البطش:</strong> توظيف حصاد الرصد المسبق لفرض ردع شخصي عكسي ينقل عناصر القمع إلى حسابات النجاة الفردية.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">١١</div>
+            <div class="st-text"><strong>نشر التطبيق للجميع وطلب آلاف المهمات:</strong> استبدال التظاهر الساكن المنتظر للبطش بحرب مهمات حركية موزعة تستنزف الخصم وتمنع حصارها.</div>
+          </div>
+          <div class="stage-row">
+            <div class="st-idx">١٢</div>
+            <div class="st-text"><strong>توجيه وإدارة بالأهداف من غرفة مؤمنة ومعزولة:</strong> قيادة تحدد الغايات وتترك مرونة التكتيك للميدان مسنوداً بعقيدة تصرف ذاتي عند قطع الشبكة.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-box gold" style="margin-top:0.6mm;">
+        <div class="rule-box-title">طبيعة المعالم الاثنتي عشرة وعلاقتها ببنية التخطيط الشامل</div>
+        <p>
+          تمثل هذه المحطات الاثنتا عشرة <strong>«خط المعالم الحركية على الأرض»</strong>، لا كامل المشهد؛ فالحركة على الأرض لا تولد من ذاتها، بل تُصنع وتُحمى عبر منظومة مسارات موازية تتقاطع معها بمرونة عالية، وهو ما يفصّله القسم التالي لضمان تكامل الأدوات والإعلام والخطاب السياسي تحت سقف واحد.
+        </p>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>حركة ميدان — القسم الاستراتيجي • وثيقة الإطار الاستراتيجي للعصب الناظم</span>
+      <span class="page-num">صفحة ٤ من ٥</span>
+    </footer>
+  </section>
+
+  <!-- ==================== الصفحة ٥ من ٥ ==================== -->
+  <section class="page">
+    <div class="brand-ribbon">
+      <div class="brand-ribbon-red"></div>
+      <div class="brand-ribbon-green"></div>
+      <div class="brand-ribbon-gold"></div>
+    </div>
+
+    <div class="page-body">
+      <header class="running-header">
+        <div class="rh-right">
+          <div class="rh-doc">وثيقة «العصب الناظم» — الإطار الاستراتيجي الحاكم لمنظومات الحراك والتغيير</div>
+          <div class="rh-sub">تتمة المحور الرابع (المسارات الموازية والتحصين) + المحور الخامس (تصور الخطط التنفيذية والميثاق الختامي)</div>
+        </div>
+        <img class="rh-logo" src="assets/maydan_logo.png" alt="ميدان" />
+      </header>
+
+      <div class="sec-head">
+        <span class="sec-badge green">٣</span>
+        <h3 class="sec-title">مصفوفة المسارات الموازية المتقاطعة مع معالم الحركة على الأرض</h3>
+      </div>
+      <p class="prose">
+        في مقابل معالم الحراك الاثنتي عشرة على الأرض، تعمل ثلاث خطط مرحلية موازية تتقاطع معها <strong>تقاطعاً وظيفياً مرناً لا تطابقاً رقمياً جامداً</strong>؛ فقد تمتد حملة إعلامية كبرى واحدة لتغطي أربع مراحل حركية متتالية، وبالمقابل قد تستدعي مرحلة حركية مفصلية واحدة إطلاق خمس حملات إعلانية متزامنة وثلاث رسائل سياسية متوازية في آنٍ واحد:
+      </p>
+
+      <div class="three-col">
+        <div class="info-card green-top">
+          <h4>١. خطة مراحل المشاريع والتشغيل</h4>
+          <p>هندسة الأدوات الرقمية والميدانية وتطويرها المرحلي المتصل؛ بحيث تغطي كل أداة محطتها المستهدفة وتسلّم مخرجاتها المصفّاة للأداة الأعلى جاهزيةً دون انقطاع.</p>
+        </div>
+        <div class="info-card gold-top">
+          <h4>٢. خطة مراحل الإعلام وتفعيل المؤثرين</h4>
+          <p>إدارة موجات الحشد الجغرافي والنفسي المتجددة، وبناء خطط متدرجة لتفعيل المؤثرين والمنصات للوصول إلى الشرائح الأوسع خارج الدوائر المسيسة المعتادة.</p>
+        </div>
+        <div class="info-card red-top">
+          <h4>٣. خطة الخطابات السياسية والاستراتيجية</h4>
+          <p>مواكبة كل طور بخطابه المناسب؛ بدءاً من تثوير عاطفة الكرامة وحق المجتمع، وصولاً إلى رسائل الحسم وتفكيك تماسك جبهة الخصم وتحييد الكتلة الرمادية.</p>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge red">٤</span>
+        <h3 class="sec-title">منظومة التحصين الاستباقي للمراحل والمشاريع ضد الهجمات السياسية والشائعات</h3>
+      </div>
+      <p class="prose">
+        لمنع إجهاض المراحل بحملات الشيطنة الرسمية أو الشائعات المربكة أو التجاذبات الجانبية، يُبنى خط تحصين استباقي ملازم لكل مشروع عبر أربعة مرتكزات: <strong>(أ) سحب ذرائع التخوين</strong> بتأطير المراحل التأسيسية في استرداد الكرامة وحماية المجتمع لا الصدام الصفري المبكر؛ <strong>(ب) تفكيك سردية اليأس والتشكيك</strong> بإبراز ثمار التراكم المرحلي أولاً بأول لمنع تسرب الإحباط؛ <strong>(ج) العزل الإحصائي والأمني</strong> بفصل مؤشرات التفاعل الحقيقية الموثقة بالأداء عن حملات الإغراق والتزييف الإلكتروني؛ <strong>(د) تثبيت المرجعية المسبقة</strong> للجمهور لقطع الطريق على الأوامر المزيفة أو الشائعات وقت الأزمات وانقطاع الشبكة.
+      </p>
+
+      <div class="axis-banner green" style="margin-top:0.8mm;">
+        <div>
+          <div class="axis-kicker">المحور الخامس</div>
+          <div class="axis-title">تصور الخطط التنفيذية المتوازية وميثاق «إطار الانطلاق المحصّن»</div>
+        </div>
+        <div class="axis-num-pill">٠٥ / التنفيذ والميثاق</div>
+      </div>
+
+      <div class="sec-head">
+        <span class="sec-badge green">١</span>
+        <h3 class="sec-title">معادلة التوازي الآمن: كيف تنطلق المشاريع التنفيذية الآن دون مخاطرة بالهدم اللاحق؟</h3>
+      </div>
+      <p class="prose">
+        تلبيةً لمقتضى السرعة الميدانية واقتناص الزخم الراهن دون التفريط في إحكام العصب الناظم، تُدار الخطط التنفيذية الفورية — بدءاً من مشروعي الحشد البصري التفاعلي وبوابة المهمات المصغرة الآمنة الملتصقة به — وفق قاعدة <strong>«البناء ذي الطبقتين»</strong>:
+      </p>
+
+      <div class="two-col">
+        <div class="info-card green-top">
+          <h4>الطبقة الأولى: النواة التشغيلية الثابتة (تُنفَّذ فوراً)</h4>
+          <p>البنية الأساسية اللازمة في كافة السيناريوهات: واجهة الحشد الجغرافي الموزون، والحساب الرمزي صفري المعرفة بدون كشف هوية، ومحرك عرض المهمات وتقييمها المؤتمت؛ وهذه تُبنى وتُختبر جافاً وتنطلق دون أي خوف من هدمها مستقبلاً.</p>
+        </div>
+        <div class="info-card gold-top">
+          <h4>الطبقة الثانية: الأوزان والمعايير المرنة (تُعايَر تباعاً)</h4>
+          <p>مضمون المهمات المرحلية، ومعادلات ترجيح الجاهزية بين الأقاليم، وشروط العبور للمستويات الأعلى؛ وتُصمم كمدخلات مرنة تُضبط وتُرقّى باستمرار على ضوء استكمال فصول العصب ونتائج الاستجابة الفعلية على الأرض.</p>
+        </div>
+      </div>
+
+      <div class="charter-box" style="margin-top:0.8mm;">
+        <div class="charter-title">الميثاق الحاكم للوثيقة: «إطار الانطلاق المحصّن» وخريطة الاستكمال المواكب للتنفيذ</div>
+        <p class="charter-text">
+          تُقرّ هذه الوثيقة بوصفها <strong>«إطار الانطلاق المحصّن»</strong> الذي يثبّت القواعد المرجعية المشتركة، ويمنح فرق العمل التنفيذية والإعلامية والأمنية أرضيةً صلبة للتحرك المتوازي الفوري بلا ارتجال ولا تضارب، <strong>وهي ليست نهاية التخطيط الاستراتيجي ولا بديلاً عن استكماله</strong>. فبالتوازي المباشر مع تشغيل المحطتين الأولى والثانية على الأرض وقياس تفاعل الجمهور الحقيقي فيهما، يتواصل العمل المنهجي المنتظم على كتابة وإنضاج التفصيلات الاستراتيجية والأمنية والتشغيلية الكاملة لبقية محطات العصب الناظم (من المحطة الثالثة حتى الثانية عشرة)، ليتكامل البناء التأسيسي والنبض الميداني الحي في صرح واحد محكم بإذن الله.
+        </p>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>حركة ميدان — القسم الاستراتيجي • وثيقة الإطار الاستراتيجي للعصب الناظم</span>
+      <span class="page-num">صفحة ٥ من ٥</span>
+    </footer>
+  </section>
+
+</body>
+</html>
